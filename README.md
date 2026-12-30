@@ -63,6 +63,15 @@
   - 대시보드 `오늘 다음 업무` · 오늘 업무 수 · 종료 알림에도 캘린더 일정이 포함되며, 다음 업무가 캘린더 일정이면 `📅 캘린더` 가 붙습니다(시간 알림으로 “다 하셨어요?”를 묻는 대상에서는 제외).
 - 개인·가족 일정(`연수` …, `가평`, `여유네`, `뮤엠`, `생일` 등)은 서버 필터에서 제외되며 공개 `index.html` 에는 한 건도 들어가지 않습니다(빌드 후 grep 0건 확인).
 
+## v5 — 2027년 행정연수 운영 계획 카드 + 한 줄 순환 안내
+
+- **🎓 2027년 행정연수 운영 계획 카드**(`#trainingCard`) — `⚡ 한 줄로 일정 추가` 카드 **바로 위**.
+  - 데이터: `data/admin_training_2027.json` — 강원특별자치도교육청 행정연수부 `2027년 행정연수 운영 계획`(기본 3 · 장기훈련 1 · 현지맞춤형 2행 · 전문 46 = 52행 / 합계 **66과정 · 2,903명 · 303일 · 1,855시간**). 빌드 때 `TRAINING_2027` 로 내장됩니다.
+  - **다음 달 요약**: 오늘 기준 다음 달(예: 2026-12-30 → **`2027년 1월 행정연수`**)에 시작·진행하는 과정을 보여줍니다. 일자가 정해진 단기 과정은 과정명·기간·대상·인원/시수·운영방식 배지(`실시간온라인`/`집합(합숙)`/`집합(비합숙)`/`공모`)로, `1월~6월` 같은 상시·장기 과정은 보조 칩으로 표시합니다. 2027년 12월 이후에는 `2027년 행정연수 마무리` 로 12월 과정을 보여줍니다.
+  - **전체 66과정 보기** 버튼 → `#trainingModal` (2027년 1월~12월 + 전체 월 필터, 과정명·대상 검색, 52행 전체 목록, 합계·출처·비고).
+  - **접기/펼치기** 버튼(`#trainingToggleBtn`) — 상태는 `localStorage.mc_training_open`(기본 펼침, 접어도 한 줄 전광판은 그대로 보입니다).
+- **한 줄 순환 안내**(`#trainingTicker`) — 카드 맨 아래 한 줄. LED 검정 배경이 아닌 앱 톤의 일반 글씨로, 다음 달 과정이 **3.6초마다 부드럽게 페이드/슬라이드되며 계속 바뀝니다**. 마우스를 올리거나 터치하면 일시정지, `‹`/`›` 버튼으로 이전·다음, 전광판을 누르면 전체 과정 모달이 열립니다. 모바일(390px)에서도 한 줄·말줄임(ellipsis) 유지.
+
 ## 구분 색 · 필터
 
 - 달력 칸: 파랑=기본·전년도, 초록=편람 19-1, 스카이=📅 캘린더, 주황=📄 작년문서, 보라=직접 추가, 노란 별=중요, `↻ 매월 n`= 그 날짜에 걸리는 매월 업무 수
@@ -76,6 +85,7 @@
 `GAS_API_URL` 이 있으면 같은 내용이 비공개 Google Sheet(**만천초_업무달력_DB**)로도 자동 동기화됩니다(위 v3 절).
 v2 설정 키: `mc_work_times`(출퇴근 시각), `mc_dash_open`(대시보드 펼침), `mc_quit_state`(퇴근 알림/스누즈 날짜별 상태).
 v4 캐시 키: `mc_gcal_cache`(구글 캘린더 업무 일정 — 서버가 내려준 목록 그대로, 오프라인 표시용).
+v5 설정 키: `mc_training_open`(행정연수 카드 펼침 상태, 기본 `1`).
 `💾 백업`의 JSON 내보내기/불러오기는 그대로 있습니다.
 
 ## 배포 (GitHub Pages)
@@ -96,10 +106,12 @@ LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_v2.py    # Playwright v2 (134항목)
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_v3.py    # Playwright v3 (127항목 — 작년문서·동기화 모킹)
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_v4.py    # Playwright v4 (127항목 — 구글 캘린더 캐시·칩·읽기전용·중복방지·모킹·필터 단위·라이브 API)
+LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_v5.py    # Playwright v5 (170항목 — 행정연수 카드 위치·다음 달 요약·순환 안내·전체 모달·날짜별 케이스)
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_live.py  # 실제 배포된 /exec 로 라이브 동기화 (12항목, 시트 상태 변경 → 원복)
 ```
 
-- `tools/app_template.html`: 앱 본문 템플릿(자리표시자 `__HANDBOOK_DATA__`, `__BASE_TASKS__`, `__MUSE_IMG__`)
+- `tools/app_template.html`: 앱 본문 템플릿(자리표시자 `__HANDBOOK_DATA__`, `__BASE_TASKS__`, `__MUSE_IMG__`, `__TRAINING_DATA__`)
+- `data/admin_training_2027.json`: 2027년 행정연수 운영 계획(강원특별자치도교육청 행정연수부) — `TRAINING_2027` 으로 내장
 - `tools/muse_image.txt`: 홍뮤즈 캐릭터 이미지(data URI, 원본 홍뮤즈 일정표의 1장 그대로)
 - 개인·가족 일정(원본 `GOOGLE_EVENTS` 57건)과 외부 CDN 링크는 넣지 않았습니다.
 

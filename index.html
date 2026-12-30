@@ -1193,8 +1193,71 @@
       .wk-title { font-size: 12.5px; }
       .wk-meta { font-size: 10.5px; }
     }
+    /* v5 — 2027년 행정연수 운영 계획 카드 + 한 줄 순환 안내 */
+    .training-card { padding: 12px 13px; }
+    .tr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tr-titlewrap { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; min-width: 0; flex: 1 1 auto; }
+    .tr-kicker { font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+    .tr-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.2px; }
+    .tr-sub { font-size: 11px; color: var(--muted); }
+    .tr-actions { display: flex; gap: 5px; flex: none; margin-left: auto; }
+    .tr-actions .btn { padding: 5px 9px; font-size: 11.5px; }
+    #trainingBody[hidden] { display: none; }
+    .tr-list { display: flex; flex-direction: column; gap: 6px; }
+    .tr-item { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); min-width: 0; }
+    .tr-when { flex: none; font-size: 11.5px; font-weight: 800; color: var(--navy); background: var(--navy-soft); border-radius: 7px; padding: 2px 7px; white-space: nowrap; }
+    .tr-main { flex: 1; min-width: 0; }
+    .tr-name { font-size: 13px; font-weight: 800; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+    .tr-meta { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+    .tr-mode { flex: none; font-size: 10px; font-weight: 800; border-radius: 999px; padding: 2px 7px; white-space: nowrap; align-self: flex-start; margin-top: 1px; }
+    .tr-mode.online { background: var(--sky-soft); color: var(--sky); }
+    .tr-mode.board { background: var(--violet-soft); color: var(--violet); }
+    .tr-mode.day { background: var(--accent-soft); color: var(--accent); }
+    .tr-mode.open { background: var(--warn-soft); color: var(--warn); }
+    .tr-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .tr-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; font-size: 11px; font-weight: 700; border: 1px dashed var(--line); border-radius: 999px; padding: 2px 9px; color: var(--ink); background: var(--paper); overflow: hidden; white-space: nowrap; }
+    .tr-chip b { font-weight: 800; color: var(--navy); font-size: 10px; flex: none; }
+    .tr-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tr-empty { font-size: 12px; color: var(--muted); padding: 3px 0; }
+    .tr-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 10px; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin-top: 8px; }
+    .tr-foot b { color: var(--ink); font-weight: 800; }
+    .tr-note { font-size: 10.5px; color: var(--muted); }
+    .tr-tickerwrap { display: flex; align-items: center; gap: 5px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line); min-width: 0; }
+    .tr-tickerlab { flex: none; font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+    .tr-ticker { flex: 1; min-width: 0; height: 22px; line-height: 22px; overflow: hidden; cursor: pointer; }
+    .tr-ticker-item { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; font-weight: 700; color: var(--ink); transition: opacity 0.32s ease, transform 0.32s ease; }
+    .tr-ticker-item.out { opacity: 0; transform: translateX(-14px); }
+    .tr-ticker-item.pre { opacity: 0; transform: translateX(14px); transition: none; }
+    .tr-nav { flex: none; width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; line-height: 1; padding: 0; cursor: pointer; }
+    .tr-nav:active { transform: translateY(1px); }
+    @media (max-width: 560px) {
+      .tr-actions { width: 100%; margin-left: 0; }
+      .tr-actions .btn { flex: 1; }
+      .tr-item { padding: 7px 8px; gap: 6px; }
+      .tr-when { font-size: 11px; padding: 2px 6px; }
+    }
+    /* v5 모달 */
+    #trainingModal .modal-box { width: min(760px, 100%); }
+    .tr-modal-top { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 11.5px; color: var(--muted); margin-bottom: 9px; }
+    .tr-modal-top b { color: var(--navy); }
+    .tr-mfilter { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .tr-mfilter .chip { padding: 4px 8px; font-size: 11px; }
+    .tr-searchrow { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .tr-searchrow .input { flex: 1; min-width: 0; }
+    .tr-count { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .tr-rows { display: flex; flex-direction: column; gap: 6px; }
+    .tr-row { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 7px 9px; min-width: 0; }
+    .tr-rowtop { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 2px; }
+    .tr-rowtop .tr-mode { margin-top: 0; margin-left: auto; }
+    .tr-group { font-size: 10px; font-weight: 800; color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+    .tr-no { font-size: 10px; color: var(--muted); }
+    .tr-row .tr-name { font-size: 12.5px; }
+    .tr-rowmeta { font-size: 11px; color: var(--muted); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+    .tr-rowmeta b { color: var(--navy); font-weight: 800; }
+    .tr-rows-empty { font-size: 12px; color: var(--muted); padding: 12px 0; text-align: center; }
     @media (prefers-reduced-motion: reduce) {
       #muse, #muse .bob, .alert, #clockMain.quit { transition: none; animation: none; }
+      .tr-ticker-item { transition: none; }
     }
   </style>
 </head>
@@ -1308,6 +1371,33 @@
         </div>
       </div>
     </section>
+
+    <div class="card training-card" id="trainingCard" aria-label="2027년 행정연수 운영 계획">
+      <div class="tr-head">
+        <div class="tr-titlewrap">
+          <span class="tr-kicker">🎓 행정연수</span>
+          <strong class="tr-title" id="trainingTitle">2027년 행정연수</strong>
+          <span class="tr-sub" id="trainingSub"></span>
+        </div>
+        <div class="tr-actions">
+          <button class="btn" id="trainingAllBtn" type="button" onclick="openTrainingModal()">전체 66과정 보기</button>
+          <button class="btn" id="trainingToggleBtn" type="button" aria-expanded="true" aria-controls="trainingBody" onclick="toggleTrainingCard()">접기</button>
+        </div>
+      </div>
+      <div id="trainingBody">
+        <div class="tr-list" id="trainingList"></div>
+        <div class="tr-chips" id="trainingChips"></div>
+        <div class="tr-foot" id="trainingSummary"></div>
+      </div>
+      <div class="tr-tickerwrap" id="trainingTickerWrap">
+        <span class="tr-tickerlab">🎓 연수</span>
+        <div class="tr-ticker" id="trainingTicker" role="button" tabindex="0" aria-label="행정연수 안내 — 누르면 전체 과정 보기" title="누르면 전체 과정 보기" onclick="openTrainingModal()">
+          <span class="tr-ticker-item" id="trainingTickerItem"></span>
+        </div>
+        <button class="tr-nav" id="trainingPrevBtn" type="button" aria-label="이전 연수 과정" onclick="stepTrainingTicker(-1)">‹</button>
+        <button class="tr-nav" id="trainingNextBtn" type="button" aria-label="다음 연수 과정" onclick="stepTrainingTicker(1)">›</button>
+      </div>
+    </div>
 
     <div class="card nl-card" aria-label="한 줄로 일정 추가">
       <div class="nl-head">
@@ -1542,6 +1632,26 @@
       <div class="modal-foot">
         <button class="btn" onclick="closeModal()">취소</button>
         <button class="btn btn-primary" onclick="saveEdit()">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="trainingModal" onclick="if(event.target===this) closeTrainingModal()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="trainingModalTitle">
+      <div class="modal-head">
+        <strong id="trainingModalTitle">🎓 2027년 행정연수 운영 계획</strong>
+        <button class="icon-btn" type="button" onclick="closeTrainingModal()" aria-label="닫기">✕</button>
+      </div>
+      <div class="tr-modal-top" id="trainingModalTop">—</div>
+      <div class="tr-mfilter" id="trainingMonthFilter"></div>
+      <div class="tr-searchrow">
+        <input type="search" id="trainingSearch" class="input" placeholder="과정명·대상 검색 (예: 계약, 회계, 6급)" autocomplete="off">
+        <span class="tr-count" id="trainingCount">—</span>
+      </div>
+      <div class="tr-rows" id="trainingRows"></div>
+      <div class="modal-foot" style="justify-content:space-between; flex-wrap:wrap; gap:6px;">
+        <span class="tr-note" id="trainingModalNote">※ 추진 상황에 따라 일부 과정은 변동될 수 있습니다.</span>
+        <button class="btn" type="button" onclick="closeTrainingModal()">닫기</button>
       </div>
     </div>
   </div>
@@ -3027,6 +3137,827 @@
  }
 ];
 
+
+    /* ------------------------------------------------------------ 2027년 행정연수 운영 계획 (v5) */
+    const TRAINING_2027 = {
+ "title": "2027년 행정연수 운영 계획",
+ "source": "행정연수부",
+ "note": "※ 추진 상황에 따라 일부 과정은 변동될 수 있습니다.",
+ "summary": {
+  "basic": {
+   "courses": 3,
+   "people": 210,
+   "days": 20,
+   "hours": 133
+  },
+  "longTerm": {
+   "courses": 1,
+   "people": 16,
+   "days": 116,
+   "hours": 840
+  },
+  "onSite": {
+   "courses": 16,
+   "people": 160,
+   "days": 48,
+   "hours": 100
+  },
+  "specialized": {
+   "courses": 46,
+   "people": 2517,
+   "days": 119,
+   "hours": 782
+  },
+  "total": {
+   "courses": 66,
+   "people": 2903,
+   "days": 303,
+   "hours": 1855
+  }
+ },
+ "courses": [
+  {
+   "group": "기본교육과정",
+   "no": "1",
+   "name": "지방공무원 신규임용자 과정",
+   "target": "지방공무원 신규임용예정자(교육행정 등)",
+   "people": 150,
+   "days": 10,
+   "hours": 67,
+   "period": "8.23.(월)~9.3.(금)",
+   "month": 8,
+   "endMonth": 9,
+   "start": "2027-08-23",
+   "end": "2027-09-03",
+   "mode": "집합(합숙+비합숙)"
+  },
+  {
+   "group": "기본교육과정",
+   "no": "2",
+   "name": "5급 승진대비 소양 과정(1기)",
+   "target": "지방공무원 6급",
+   "people": 30,
+   "days": 5,
+   "hours": 33,
+   "period": "4.5.(월)~4.9.(금)",
+   "month": 4,
+   "endMonth": 4,
+   "start": "2027-04-05",
+   "end": "2027-04-09",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "기본교육과정",
+   "no": "3",
+   "name": "5급 승진대비 소양 과정(2기)",
+   "target": "지방공무원 6급",
+   "people": 30,
+   "days": 5,
+   "hours": 33,
+   "period": "6.14.(월)~6.18.(금)",
+   "month": 6,
+   "endMonth": 6,
+   "start": "2027-06-14",
+   "end": "2027-06-18",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "장기훈련교육과정",
+   "no": "1",
+   "name": "6급 미래인재 양성과정(상반기)",
+   "target": "지방공무원 6급",
+   "people": 16,
+   "days": 116,
+   "hours": 840,
+   "period": "1월~6월",
+   "month": 1,
+   "endMonth": 6,
+   "start": null,
+   "end": null,
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "현지맞춤형",
+   "no": "1~8",
+   "name": "찾아가는 현지맞춤형 직무연수",
+   "target": "지방공무원",
+   "people": 80,
+   "days": 24,
+   "hours": 50,
+   "period": "1월~6월",
+   "month": 1,
+   "endMonth": 6,
+   "start": null,
+   "end": null,
+   "mode": "공모"
+  },
+  {
+   "group": "현지맞춤형",
+   "no": "9~16",
+   "name": "찾아가는 현지맞춤형 직무연수",
+   "target": "지방공무원",
+   "people": 80,
+   "days": 24,
+   "hours": 50,
+   "period": "7월~12월",
+   "month": 7,
+   "endMonth": 12,
+   "start": null,
+   "end": null,
+   "mode": "공모"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "1",
+   "name": "하루에 끝내는 직무맞춤 과정(4대보험과 세무)",
+   "target": "지방공무원(교육행정, 사무운영) 6급이하",
+   "people": 120,
+   "days": 1,
+   "hours": 6,
+   "period": "1.5.(화)",
+   "month": 1,
+   "endMonth": 1,
+   "start": "2027-01-05",
+   "end": "2027-01-05",
+   "mode": "실시간온라인"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "2",
+   "name": "하루에 끝내는 직무맞춤 과정(교육공무직 보수관리)",
+   "target": "지방공무원(교육행정, 사무운영) 6급이하",
+   "people": 120,
+   "days": 1,
+   "hours": 6,
+   "period": "2.2.(화)",
+   "month": 2,
+   "endMonth": 2,
+   "start": "2027-02-02",
+   "end": "2027-02-02",
+   "mode": "실시간온라인"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "3",
+   "name": "조리업무 담당자 과정(1기)",
+   "target": "지방공무원(조리), 교육공무직(조리사, 조리실무사)",
+   "people": 40,
+   "days": 3,
+   "hours": 20,
+   "period": "2.3.(수)~2.5.(금)",
+   "month": 2,
+   "endMonth": 2,
+   "start": "2027-02-03",
+   "end": "2027-02-05",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "4",
+   "name": "<현업적용도 측정>교육공무직업무 담당자 과정(1기)",
+   "target": "지방공무원(교육행정, 사무운영) 6급이하",
+   "people": 30,
+   "days": 2,
+   "hours": 14,
+   "period": "2.4.(목)~2.5.(금)",
+   "month": 2,
+   "endMonth": 2,
+   "start": "2027-02-04",
+   "end": "2027-02-05",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "5",
+   "name": "6급 미래인재 양성과정-열린강좌(1기)",
+   "target": "지방공무원 6급",
+   "people": 20,
+   "days": 5,
+   "hours": 33,
+   "period": "2.15.(월)~2.19.(금)",
+   "month": 2,
+   "endMonth": 2,
+   "start": "2027-02-15",
+   "end": "2027-02-19",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "6",
+   "name": "안전운전 실무자 과정",
+   "target": "지방공무원(운전), 교육공무직(통학차량운전원)",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "2.24.(수)~2.26.(금)",
+   "month": 2,
+   "endMonth": 2,
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "7",
+   "name": "감사업무 담당자 과정",
+   "target": "(우선선발) 교육지원청 및 도교육청 감사담당공무원, 협력감사관 / (희망자) 지방공무원(교육행정, 시설, 전산, 식품위생) 6~7급",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "3.10.(수)~3.12.(금)",
+   "month": 3,
+   "endMonth": 3,
+   "start": "2027-03-10",
+   "end": "2027-03-12",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "8",
+   "name": "하루에 끝내는 직무맞춤 과정(재산, 물품관리)",
+   "target": "지방공무원 6급이하",
+   "people": 120,
+   "days": 1,
+   "hours": 6,
+   "period": "3.16.(화)",
+   "month": 3,
+   "endMonth": 3,
+   "start": "2027-03-16",
+   "end": "2027-03-16",
+   "mode": "실시간온라인"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "9",
+   "name": "민원업무담당자 심리치유 과정",
+   "target": "(우선선발) 교육지원청·직속기관·도교육청 민원 및 고충민원담당공무원 / (희망자) 지방공무원 6급 이하, 교육공무직",
+   "people": 30,
+   "days": 2,
+   "hours": 14,
+   "period": "3.18.(목)~3.19.(금)",
+   "month": 3,
+   "endMonth": 3,
+   "start": "2027-03-18",
+   "end": "2027-03-19",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "10",
+   "name": "<필수>신규공무원 직무역량강화 과정(1기)",
+   "target": "지방공무원(교육행정) '26년 신규임용교육이수자 ★도교육청 필수과정 지정",
+   "people": 30,
+   "days": 5,
+   "hours": 33,
+   "period": "3.22.(월)~3.26.(금)",
+   "month": 3,
+   "endMonth": 3,
+   "start": "2027-03-22",
+   "end": "2027-03-26",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "11",
+   "name": "학교회계 세입보수 과정",
+   "target": "지방공무원(교육행정, 사무운영) 6급이하, 교육공무직(업무담당자)",
+   "people": 30,
+   "days": 2,
+   "hours": 14,
+   "period": "3.25.(목)~3.26.(금)",
+   "month": 3,
+   "endMonth": 3,
+   "start": "2027-03-25",
+   "end": "2027-03-26",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "12",
+   "name": "학교회계 실무 과정(1기)",
+   "target": "지방공무원(교육행정 7급이하, 사무운영 6급이하)",
+   "people": 40,
+   "days": 2,
+   "hours": 14,
+   "period": "4.1.(목)~4.2.(금)",
+   "month": 4,
+   "endMonth": 4,
+   "start": "2027-04-01",
+   "end": "2027-04-02",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "13",
+   "name": "신규 사서직 역량강화 과정",
+   "target": "지방공무원(사서) 8~9급",
+   "people": 30,
+   "days": 2,
+   "hours": 14,
+   "period": "4.15.(목)~4.16.(금)",
+   "month": 4,
+   "endMonth": 4,
+   "start": "2027-04-15",
+   "end": "2027-04-16",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "14",
+   "name": "6급 미래인재 양성과정-열린강좌(2기)",
+   "target": "지방공무원 6급",
+   "people": 20,
+   "days": 5,
+   "hours": 33,
+   "period": "4.19.(월)~4.23.(금)",
+   "month": 4,
+   "endMonth": 4,
+   "start": "2027-04-19",
+   "end": "2027-04-23",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "15",
+   "name": "급식업무 역량강화 과정",
+   "target": "지방공무원(식품위생) 6급이하, 교육공무직(영양사)",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "4.28.(수)~4.30.(금)",
+   "month": 4,
+   "endMonth": 4,
+   "start": "2027-04-28",
+   "end": "2027-04-30",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "16",
+   "name": "계약실무 과정(1기)",
+   "target": "지방공무원(교육행정) 6~7급",
+   "people": 40,
+   "days": 2,
+   "hours": 14,
+   "period": "4.29.(목)~4.30.(금)",
+   "month": 4,
+   "endMonth": 4,
+   "start": "2027-04-29",
+   "end": "2027-04-30",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "17",
+   "name": "6급 중간관리자 역량강화 과정",
+   "target": "지방공무원 6급",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "5.10.(월)~5.12.(수)",
+   "month": 5,
+   "endMonth": 5,
+   "start": "2027-05-10",
+   "end": "2027-05-12",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "18",
+   "name": "<위탁>재난안전 과정",
+   "target": "지방공무원 5급이하, 교육공무직",
+   "people": 30,
+   "days": 3,
+   "hours": 15,
+   "period": "5.10.(월)~5.12.(수)",
+   "month": 5,
+   "endMonth": 5,
+   "start": "2027-05-10",
+   "end": "2027-05-12",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "19",
+   "name": "교육공무직 역량강화 과정(1기)",
+   "target": "교육공무직",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "5.19.(수)~5.21.(금)",
+   "month": 5,
+   "endMonth": 5,
+   "start": "2027-05-19",
+   "end": "2027-05-21",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "20",
+   "name": "회복탄력성 향상 과정(1기)",
+   "target": "지방공무원",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "5.26.(수)~5.28.(금)",
+   "month": 5,
+   "endMonth": 5,
+   "start": "2027-05-26",
+   "end": "2027-05-28",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "21",
+   "name": "<현업적용도 측정>8·9급 학교행정 실무 과정",
+   "target": "지방공무원(교육행정) 8~9급",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "6.2.(수)~6.4.(금)",
+   "month": 6,
+   "endMonth": 6,
+   "start": "2027-06-02",
+   "end": "2027-06-04",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "22",
+   "name": "소통 공감 과정",
+   "target": "지방공무원 6급이하",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "6.8.(화)~6.10.(목)",
+   "month": 6,
+   "endMonth": 6,
+   "start": "2027-06-08",
+   "end": "2027-06-10",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "23",
+   "name": "핵심 계약코칭 과정(계약일반)",
+   "target": "지방공무원(교육행정, 사무운영) 6급이하",
+   "people": 120,
+   "days": 1,
+   "hours": 6,
+   "period": "6.22.(화)",
+   "month": 6,
+   "endMonth": 6,
+   "start": "2027-06-22",
+   "end": "2027-06-22",
+   "mode": "실시간온라인"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "24",
+   "name": "공무원 퇴직준비 과정",
+   "target": "지방공무원[연수시작일기준 만55세이상자(퇴직준비교육자 포함)]",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "6.23.(수)~6.25.(금)",
+   "month": 6,
+   "endMonth": 6,
+   "start": "2027-06-23",
+   "end": "2027-06-25",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "25",
+   "name": "<필수>신규공무원 직무역량강화 과정(2기)",
+   "target": "지방공무원(교육행정) '26년 신규임용교육이수자 ★도교육청 필수과정 지정",
+   "people": 30,
+   "days": 5,
+   "hours": 33,
+   "period": "7.5.(월)~7.9.(금)",
+   "month": 7,
+   "endMonth": 7,
+   "start": "2027-07-05",
+   "end": "2027-07-09",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "26",
+   "name": "초임 행정실장 역량강화 과정",
+   "target": "교육행정 6급(행정실장 또는 교육행정 6급 주무관, 승진 2년 이내, 2025.7.1. 이후 승진자)(필수과정 아님)",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "7.13.(화)~7.15.(목)",
+   "month": 7,
+   "endMonth": 7,
+   "start": "2027-07-13",
+   "end": "2027-07-15",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "27",
+   "name": "[강릉권역]지방공무원 역량강화 과정",
+   "target": "지방공무원 6급이하",
+   "people": 150,
+   "days": 1,
+   "hours": 5,
+   "period": "8.6.(금)",
+   "month": 8,
+   "endMonth": 8,
+   "start": "2027-08-06",
+   "end": "2027-08-06",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "28",
+   "name": "핵심 계약코칭 과정(공사)",
+   "target": "지방공무원(교육행정, 사무운영) 6급이하",
+   "people": 120,
+   "days": 1,
+   "hours": 6,
+   "period": "8.10.(화)",
+   "month": 8,
+   "endMonth": 8,
+   "start": "2027-08-10",
+   "end": "2027-08-10",
+   "mode": "실시간온라인"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "29",
+   "name": "조리업무 담당자 과정(2기)",
+   "target": "지방공무원(조리), 교육공무직(조리사, 조리실무사)",
+   "people": 40,
+   "days": 3,
+   "hours": 20,
+   "period": "8.10.(화)~8.12.(목)",
+   "month": 8,
+   "endMonth": 8,
+   "start": "2027-08-10",
+   "end": "2027-08-12",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "30",
+   "name": "하루에 끝내는 직무맞춤 과정(시설안전)",
+   "target": "지방공무원 5급이하",
+   "people": 120,
+   "days": 1,
+   "hours": 6,
+   "period": "9.21.(화)",
+   "month": 9,
+   "endMonth": 9,
+   "start": "2027-09-21",
+   "end": "2027-09-21",
+   "mode": "실시간온라인"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "31",
+   "name": "회복탄력성 향상 과정(2기)",
+   "target": "교육공무직",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "9.21.(화)~9.23.(목)",
+   "month": 9,
+   "endMonth": 9,
+   "start": "2027-09-21",
+   "end": "2027-09-23",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "32",
+   "name": "학교회계 실무 과정(2기)",
+   "target": "지방공무원(교육행정 7급이하, 사무운영 6급이하)",
+   "people": 40,
+   "days": 2,
+   "hours": 14,
+   "period": "10.7.(목)~10.8.(금)",
+   "month": 10,
+   "endMonth": 10,
+   "start": "2027-10-07",
+   "end": "2027-10-08",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "33",
+   "name": "[춘천권역]지방공무원 역량강화 과정",
+   "target": "지방공무원 6급이하",
+   "people": 150,
+   "days": 1,
+   "hours": 5,
+   "period": "10.8.(금)",
+   "month": 10,
+   "endMonth": 10,
+   "start": "2027-10-08",
+   "end": "2027-10-08",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "34",
+   "name": "시설관리 역량강화 과정",
+   "target": "지방공무원(시설관리, 전기, 기계, 농림운영) 6급이하",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "10.13.(수)~10.15.(금)",
+   "month": 10,
+   "endMonth": 10,
+   "start": "2027-10-13",
+   "end": "2027-10-15",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "35",
+   "name": "<현업적용도 측정>교육공무직업무 담당자 과정(2기)",
+   "target": "지방공무원(교육행정, 사무운영) 6급이하",
+   "people": 30,
+   "days": 2,
+   "hours": 14,
+   "period": "10.14.(목)~10.15.(금)",
+   "month": 10,
+   "endMonth": 10,
+   "start": "2027-10-14",
+   "end": "2027-10-15",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "36",
+   "name": "교육공무직 역량강화 과정(2기)",
+   "target": "교육공무직",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "10.20.(수)~10.22.(금)",
+   "month": 10,
+   "endMonth": 10,
+   "start": "2027-10-20",
+   "end": "2027-10-22",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "37",
+   "name": "핵심 계약코칭 과정(물품, 용역)",
+   "target": "지방공무원(교육행정, 사무운영) 6급이하",
+   "people": 120,
+   "days": 1,
+   "hours": 6,
+   "period": "10.26.(화)",
+   "month": 10,
+   "endMonth": 10,
+   "start": "2027-10-26",
+   "end": "2027-10-26",
+   "mode": "실시간온라인"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "38",
+   "name": "노사관계 이해 과정",
+   "target": "지방공무원 5급이하",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "10.27.(수)~10.29.(금)",
+   "month": 10,
+   "endMonth": 10,
+   "start": "2027-10-27",
+   "end": "2027-10-29",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "39",
+   "name": "5급 관리자 역량강화 과정",
+   "target": "지방공무원 5급",
+   "people": 15,
+   "days": 3,
+   "hours": 20,
+   "period": "10.27.(수)~10.29.(금)",
+   "month": 10,
+   "endMonth": 10,
+   "start": "2027-10-27",
+   "end": "2027-10-29",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "40",
+   "name": "하루에 끝내는 직무맞춤 과정(예산편성)",
+   "target": "지방공무원(교육행정) 6급이하",
+   "people": 120,
+   "days": 1,
+   "hours": 6,
+   "period": "11.2.(화)",
+   "month": 11,
+   "endMonth": 11,
+   "start": "2027-11-02",
+   "end": "2027-11-02",
+   "mode": "실시간온라인"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "41",
+   "name": "[원주권역]지방공무원 역량강화 과정",
+   "target": "지방공무원 6급이하",
+   "people": 150,
+   "days": 1,
+   "hours": 5,
+   "period": "11.5.(금)",
+   "month": 11,
+   "endMonth": 11,
+   "start": "2027-11-05",
+   "end": "2027-11-05",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "42",
+   "name": "<필수>신규공무원 직무역량강화 과정(3기)",
+   "target": "지방공무원(교육행정) '26년 신규임용교육이수자 ★도교육청 필수과정 지정",
+   "people": 32,
+   "days": 5,
+   "hours": 33,
+   "period": "11.8.(월)~11.12.(금)",
+   "month": 11,
+   "endMonth": 11,
+   "start": "2027-11-08",
+   "end": "2027-11-12",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "43",
+   "name": "7급 행정실무 과정",
+   "target": "지방공무원(교육행정) 7급",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "11.16.(화)~11.18.(목)",
+   "month": 11,
+   "endMonth": 11,
+   "start": "2027-11-16",
+   "end": "2027-11-18",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "44",
+   "name": "계약실무 과정(2기)",
+   "target": "지방공무원(교육행정) 6급이하",
+   "people": 80,
+   "days": 2,
+   "hours": 14,
+   "period": "11.17.(수)~11.18.(목)",
+   "month": 11,
+   "endMonth": 11,
+   "start": "2027-11-17",
+   "end": "2027-11-18",
+   "mode": "집합(비합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "45",
+   "name": "내부강사 양성 과정",
+   "target": "(우선선발) 내부강사 경력자 / (희망자) 지방공무원",
+   "people": 20,
+   "days": 5,
+   "hours": 33,
+   "period": "11.22.(월)~11.26.(금)",
+   "month": 11,
+   "endMonth": 11,
+   "start": "2027-11-22",
+   "end": "2027-11-26",
+   "mode": "집합(합숙)"
+  },
+  {
+   "group": "전문교육과정",
+   "no": "46",
+   "name": "교육공무직 재취업준비 과정",
+   "target": "교육공무직[연수시작일기준 만55세이상자]",
+   "people": 30,
+   "days": 3,
+   "hours": 20,
+   "period": "12.1.(수)~12.3.(금)",
+   "month": 12,
+   "endMonth": 12,
+   "start": "2027-12-01",
+   "end": "2027-12-03",
+   "mode": "집합(합숙)"
+  }
+ ]
+};
 
     /* ------------------------------------------------------------ 기본·전년도 업무 (기존 앱과 동일) */
 const BASE_TASKS = [
@@ -5563,6 +6494,284 @@ const BASE_TASKS = [
       if (e.key === 'Enter') addTaskForSelectedDate();
     });
 
+    /* ------------------------------------------------------------ v5 — 2027년 행정연수 운영 계획 + 한 줄 순환 안내 */
+    function trModeClass(mode) {
+      const m = String(mode || '');
+      if (m.indexOf('온라인') >= 0) return 'online';
+      if (m.indexOf('합숙') >= 0) return 'board';
+      if (m.indexOf('비합숙') >= 0) return 'day';
+      if (m.indexOf('공모') >= 0) return 'open';
+      return 'day';
+    }
+
+    function trDuration(c) {
+      const d = Number(c.days) || 0, h = Number(c.hours) || 0;
+      if (!d && !h) return '';
+      if (d === 1) return '1일 ' + h + '시간';
+      return d + '일 ' + h + '시간';
+    }
+
+    function trCoursesInMonth(m) {
+      return (TRAINING_2027.courses || []).filter(c => c.month <= m && m <= (c.endMonth || c.month));
+    }
+
+    function trSortCourses(list) {
+      return (list || []).slice().sort((a, b) => {
+        const ka = a.start ? a.start : ('9999-' + pad2(a.month) + '-00');
+        const kb = b.start ? b.start : ('9999-' + pad2(b.month) + '-00');
+        if (ka !== kb) return ka < kb ? -1 : 1;
+        return String(a.no || '').localeCompare(String(b.no || ''), 'ko', { numeric: true });
+      });
+    }
+
+    /* 오늘 기준 다음 달. 2027년 계획 범위를 벗어나면 첫 달(before) 또는 마지막 달(done)로 맞춘다. */
+    function trTargetInfo() {
+      const y = TODAY_INFO.year, m = TODAY_INFO.month;
+      let ty = y, tm = m + 1;
+      if (tm > 12) { tm = 1; ty += 1; }
+      if (ty < 2027) return { state: 'before', year: 2027, month: 1 };
+      if (ty > 2027) return { state: 'done', year: 2027, month: 12 };
+      return { state: 'next', year: ty, month: tm };
+    }
+
+    function renderTrainingCard() {
+      const card = document.getElementById('trainingCard');
+      if (!card || typeof TRAINING_2027 === 'undefined') return;
+      const t = trTargetInfo();
+      const all = TRAINING_2027.summary.total;
+      const titleEl = document.getElementById('trainingTitle');
+      const subEl = document.getElementById('trainingSub');
+      const listEl = document.getElementById('trainingList');
+      const chipsEl = document.getElementById('trainingChips');
+      const sumEl = document.getElementById('trainingSummary');
+      const allBtn = document.getElementById('trainingAllBtn');
+      if (allBtn) allBtn.textContent = `전체 ${all.courses}과정 보기`;
+
+      const monthCourses = trSortCourses(trCoursesInMonth(t.month));
+      const timed = monthCourses.filter(c => c.start);
+      const ongoing = monthCourses.filter(c => !c.start);
+
+      if (t.state === 'done') {
+        titleEl.textContent = '2027년 행정연수 마무리';
+        subEl.textContent = '2027년 연수 계획의 마지막 달 — 남은 과정을 확인해 보세요.';
+      } else if (t.state === 'before') {
+        titleEl.textContent = '2027년 1월 행정연수';
+        subEl.textContent = '2027년 첫 달 운영 계획';
+      } else {
+        titleEl.textContent = `2027년 ${t.month}월 행정연수`;
+        subEl.textContent = `다음 달(${t.month}월)에 시작·진행하는 과정`;
+      }
+
+      listEl.innerHTML = timed.length ? timed.map(c => `
+        <div class="tr-item" data-no="${escapeHTML(c.no)}">
+          <span class="tr-when">${escapeHTML(c.period)}</span>
+          <div class="tr-main">
+            <div class="tr-name">${escapeHTML(c.name)}</div>
+            <div class="tr-meta">${escapeHTML(c.target)} · ${Number(c.people) || 0}명 · ${escapeHTML(trDuration(c))}</div>
+          </div>
+          <span class="tr-mode ${trModeClass(c.mode)}">${escapeHTML(c.mode)}</span>
+        </div>`).join('')
+        : '<div class="tr-empty">이 달에는 날짜가 정해진 단기 과정이 없어요. 아래 상시 과정을 확인해 보세요.</div>';
+
+      chipsEl.innerHTML = ongoing.length ? ongoing.map(c => `
+        <span class="tr-chip" title="${escapeHTML(c.target)}"><b>${escapeHTML(c.period)}</b><span>${escapeHTML(c.name)} · ${Number(c.people) || 0}명 · ${escapeHTML(trDuration(c))} · ${escapeHTML(c.mode)}</span></span>`).join('') : '';
+
+      const timedPeople = timed.reduce((s, c) => s + (Number(c.people) || 0), 0);
+      let left;
+      if (t.state === 'done') {
+        left = `<span><b>12월</b> ${monthCourses.length}과정 · 2027년 연수 계획 마무리</span>`;
+      } else {
+        left = `<span><b>${t.month}월</b> ${monthCourses.length}과정 (단기 ${timed.length}${ongoing.length ? ' · 상시·장기 ' + ongoing.length : ''})${timed.length ? ' · 단기 정원 ' + timedPeople + '명' : ''}</span>`;
+      }
+      sumEl.innerHTML = `${left}<span class="tr-note">${escapeHTML(TRAINING_2027.note || '')} · 출처: ${escapeHTML(TRAINING_2027.source || '')}</span>`;
+    }
+
+    /* 한 줄 순환 안내 (실제 LED가 아닌 일반 글씨 — 3.6초마다 부드럽게 교체) */
+    let trainTickerList = [];
+    let trainTickerIdx = 0;
+    let trainTickerTimer = null;
+    let trainTickerResumeTimer = null;
+    let trainTickerPaused = false;
+    let trainTickerBusy = false;
+    const TRAIN_TICKER_MS = 3600;
+
+    function trTickerText(c) {
+      return `${c.period} ${c.name} · ${Number(c.people) || 0}명 · ${trDuration(c)} · ${c.mode}`;
+    }
+
+    function buildTrainingTicker() {
+      const t = trTargetInfo();
+      let mc = trSortCourses(trCoursesInMonth(t.month));
+      if (!mc.length) mc = trSortCourses(TRAINING_2027.courses);
+      trainTickerList = mc.map(trTickerText);
+      if (!trainTickerList.length) trainTickerList = ['2027년 행정연수 운영 계획 — 추진 상황에 따라 일부 과정은 변동될 수 있습니다.'];
+      trainTickerIdx = 0;
+      showTrainingTicker(0, false);
+    }
+
+    function showTrainingTicker(idx, animate) {
+      const el = document.getElementById('trainingTickerItem');
+      if (!el || !trainTickerList.length) return;
+      const n = trainTickerList.length;
+      const nextIdx = ((idx % n) + n) % n;
+      if (!animate) {
+        trainTickerIdx = nextIdx;
+        el.classList.remove('out', 'pre');
+        el.textContent = trainTickerList[nextIdx];
+        return;
+      }
+      if (trainTickerBusy || nextIdx === trainTickerIdx) return;
+      trainTickerBusy = true;
+      trainTickerIdx = nextIdx;
+      el.classList.add('out');
+      setTimeout(function () {
+        el.classList.remove('out');
+        el.classList.add('pre');
+        el.textContent = trainTickerList[trainTickerIdx];
+        void el.offsetWidth;
+        requestAnimationFrame(function () {
+          el.classList.remove('pre');
+          trainTickerBusy = false;
+        });
+      }, 320);
+    }
+
+    function scheduleTrainingTicker() {
+      clearInterval(trainTickerTimer);
+      trainTickerTimer = setInterval(function () {
+        if (trainTickerPaused || trainTickerBusy) return;
+        const modal = document.getElementById('trainingModal');
+        if (modal && modal.classList.contains('open')) return;
+        showTrainingTicker(trainTickerIdx + 1, true);
+      }, TRAIN_TICKER_MS);
+    }
+
+    function stepTrainingTicker(dir) {
+      showTrainingTicker(trainTickerIdx + (dir || 1), true);
+      scheduleTrainingTicker();
+    }
+
+    /* 접기/펼치기 (localStorage.mc_training_open) */
+    let trainCardOpen = true;
+    try { trainCardOpen = localStorage.getItem('mc_training_open') !== '0'; } catch (e) {}
+
+    function applyTrainingOpen() {
+      const body = document.getElementById('trainingBody'), btn = document.getElementById('trainingToggleBtn');
+      if (!body || !btn) return;
+      body.hidden = !trainCardOpen;
+      btn.textContent = trainCardOpen ? '접기' : '펼치기';
+      btn.setAttribute('aria-expanded', trainCardOpen ? 'true' : 'false');
+    }
+
+    function toggleTrainingCard() {
+      trainCardOpen = !trainCardOpen;
+      try { localStorage.setItem('mc_training_open', trainCardOpen ? '1' : '0'); } catch (e) {}
+      applyTrainingOpen();
+    }
+
+    /* 전체 66과정 보기 모달 — 월별 필터 + 과정명·대상 검색 */
+    let trainModalMonth = 'all';
+    let trainModalQuery = '';
+
+    function openTrainingModal() {
+      const m = document.getElementById('trainingModal');
+      if (!m) return;
+      trainModalMonth = 'all';
+      trainModalQuery = '';
+      const inp = document.getElementById('trainingSearch');
+      if (inp) inp.value = '';
+      renderTrainingModal();
+      m.classList.add('open');
+    }
+
+    function closeTrainingModal() {
+      const m = document.getElementById('trainingModal');
+      if (m) m.classList.remove('open');
+    }
+
+    function setTrainingMonth(v) {
+      trainModalMonth = (String(v) === 'all') ? 'all' : Number(v);
+      renderTrainingModal();
+    }
+
+    function onTrainingSearch(v) {
+      trainModalQuery = v || '';
+      renderTrainingModal();
+    }
+
+    function trModalFiltered() {
+      const q = String(trainModalQuery || '').trim().toLowerCase();
+      const words = q ? q.split(/\s+/) : [];
+      return trSortCourses(TRAINING_2027.courses).filter(c => {
+        if (trainModalMonth !== 'all' && !(c.month <= trainModalMonth && trainModalMonth <= (c.endMonth || c.month))) return false;
+        if (!words.length) return true;
+        const hay = `${c.name} ${c.target} ${c.group} ${c.period} ${c.mode}`.toLowerCase();
+        return words.every(w => hay.indexOf(w) >= 0);
+      });
+    }
+
+    function trModalRowHtml(c) {
+      const noTxt = (c.group === '현지맞춤형') ? `${c.no} 과정` : `${c.no}번`;
+      return `<div class="tr-row" data-month="${c.month}">
+        <div class="tr-rowtop">
+          <span class="tr-group">${escapeHTML(c.group)}</span>
+          <span class="tr-no">${escapeHTML(noTxt)}</span>
+          <span class="tr-mode ${trModeClass(c.mode)}">${escapeHTML(c.mode)}</span>
+        </div>
+        <div class="tr-name">${escapeHTML(c.name)}</div>
+        <div class="tr-rowmeta"><b>${escapeHTML(c.period)}</b> · ${escapeHTML(c.target)} · ${Number(c.people) || 0}명 · ${escapeHTML(trDuration(c))}</div>
+      </div>`;
+    }
+
+    function renderTrainingModal() {
+      const top = document.getElementById('trainingModalTop');
+      const filt = document.getElementById('trainingMonthFilter');
+      const rowsEl = document.getElementById('trainingRows');
+      const cnt = document.getElementById('trainingCount');
+      if (!top || !filt || !rowsEl || !cnt) return;
+      const all = TRAINING_2027.summary.total;
+      top.innerHTML = `<span>2027년 전체 <b>${all.courses}과정</b> · <b>${Number(all.people).toLocaleString('ko-KR')}명</b> · <b>${all.days}일</b> · <b>${Number(all.hours).toLocaleString('ko-KR')}시간</b></span><span>출처: ${escapeHTML(TRAINING_2027.source || '')} · ${escapeHTML(TRAINING_2027.title || '')}</span>`;
+      const months = [['all', '전체']];
+      for (let i = 1; i <= 12; i++) months.push([i, i + '월']);
+      filt.innerHTML = months.map(([v, lab]) => `<button type="button" class="chip${String(trainModalMonth) === String(v) ? ' on' : ''}" data-month="${v}" onclick="setTrainingMonth('${v}')">${lab}</button>`).join('');
+      const list = trModalFiltered();
+      rowsEl.innerHTML = list.length ? list.map(trModalRowHtml).join('') : '<div class="tr-rows-empty">조건에 맞는 연수 과정이 없어요.</div>';
+      cnt.textContent = `${list.length}과정`;
+    }
+
+    function initTraining() {
+      if (typeof TRAINING_2027 === 'undefined' || !document.getElementById('trainingCard')) return;
+      renderTrainingCard();
+      applyTrainingOpen();
+      buildTrainingTicker();
+      scheduleTrainingTicker();
+      const wrap = document.getElementById('trainingTickerWrap');
+      if (wrap) {
+        wrap.addEventListener('pointerenter', function () { trainTickerPaused = true; });
+        wrap.addEventListener('pointerleave', function () { trainTickerPaused = false; });
+        wrap.addEventListener('touchstart', function () { trainTickerPaused = true; }, { passive: true });
+        wrap.addEventListener('touchend', function () {
+          clearTimeout(trainTickerResumeTimer);
+          trainTickerResumeTimer = setTimeout(function () { trainTickerPaused = false; }, 2500);
+        }, { passive: true });
+        wrap.addEventListener('touchcancel', function () { trainTickerPaused = false; }, { passive: true });
+      }
+      const ticker = document.getElementById('trainingTicker');
+      if (ticker) {
+        ticker.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTrainingModal(); }
+        });
+      }
+      const search = document.getElementById('trainingSearch');
+      if (search) search.addEventListener('input', function () { onTrainingSearch(this.value); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          const m = document.getElementById('trainingModal');
+          if (m && m.classList.contains('open')) closeTrainingModal();
+        }
+      });
+    }
+
     /* v2 부트 */
     applyDashOpen();
     $('muse').addEventListener('click', onMuseClick);
@@ -5579,6 +6788,7 @@ const BASE_TASKS = [
     setTimeout(checkAlerts, 900);
     setInterval(checkAlerts, 15000);
     initSync();
+    initTraining();
   </script>
 </body>
 </html>
