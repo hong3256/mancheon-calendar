@@ -72,6 +72,17 @@
   - **접기/펼치기** 버튼(`#trainingToggleBtn`) — 상태는 `localStorage.mc_training_open`(기본 펼침, 접어도 한 줄 전광판은 그대로 보입니다).
 - **한 줄 순환 안내**(`#trainingTicker`) — 카드 맨 아래 한 줄. LED 검정 배경이 아닌 앱 톤의 일반 글씨로, 다음 달 과정이 **3.6초마다 부드럽게 페이드/슬라이드되며 계속 바뀝니다**. 마우스를 올리거나 터치하면 일시정지, `‹`/`›` 버튼으로 이전·다음, 전광판을 누르면 전체 과정 모달이 열립니다. 모바일(390px)에서도 한 줄·말줄임(ellipsis) 유지.
 
+## v6 — 매월 중요일정 `교사 기타수당 정리` (녹색 · 깜빡임)
+
+- 달력 맨 위 **`N월 중요일정`** 박스(`#monthlyImportant`) 라벨 바로 아래에 **`💚 교사 기타수당 정리`** 녹색 배너(`#miAllow_hb_m_extra_allowance`)를 맨 앞에 추가했습니다.
+  - 진한 에메랄드 배경(`#065f46` ↔ `#047857`)·흰 글씨·녹색 2px 테두리, `allowanceBlink` 애니메이션(1.15초 무한 반복)으로 배경·테두리·초록 글로우가 번쩍입니다(글씨 대비 4.5:1 이상 유지). `매월 중요` 배지·점 표시도 함께 깜빡입니다.
+  - 설명: `매월 지급된 교사 기타수당 내역을 누적 정리(연말정산 반영 · 전출·발령자 확인)` — 개인정보(성명·금액·계좌번호)나 비공개 시트 URL은 넣지 않았습니다.
+- **`🔁 매월 반복 업무`** 카드(`#monthlyBody`) 맨 위에도 같은 항목의 녹색 깜빡임 카드(`#monthlyAllow_hb_m_extra_allowance`, `allowanceRowGlow`)가 있습니다.
+- 데이터는 편람 19-1 22건(`HB_MONTHLY`)과 분리된 **`EXTRA_MONTHLY`**(id `hb_m_extra_allowance`, 구분 `회계·세무`)에 있어 기존 `hb_m_01`~`hb_m_22` ID·`localStorage`·`mProg`(편람 24행 기준)는 그대로입니다.
+- **체크**: 배너·반복 카드 어느 쪽을 눌러도 `toggleMonthly('hb_m_extra_allowance@YYYY-MM')` 로 완료 체크/해제되며 `mc_task_hb_m_extra_allowance@YYYY-MM` 에 달별로 저장·시트 동기화됩니다(완료 시 배너 `allowanceBlinkDone`·반복 카드 `done`·`✓`).
+- 달력·목록·검색·CSV 에도 편람 항목처럼 표시됩니다(기간 업무 `periodOnly`, 배지 `매월 중요`, `⭐ 중요`).
+- 검증: `tools/test_app_v6.py` (94항목) — 위치·녹색·깜빡임 실측·대비·체크 토글·달별 상태·모바일 가로 넘침 0·개인정보 0건. 스크린샷 `shots/v6_desktop_allowance_blink.png`, `shots/v6_mobile_allowance_blink.png`.
+
 ## 구분 색 · 필터
 
 - 달력 칸: 파랑=기본·전년도, 초록=편람 19-1, 스카이=📅 캘린더, 주황=📄 작년문서, 보라=직접 추가, 노란 별=중요, `↻ 매월 n`= 그 날짜에 걸리는 매월 업무 수
@@ -107,6 +118,7 @@ LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_v3.py    # Playwright v3 (127항목 — 작년문서·동기화 모킹)
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_v4.py    # Playwright v4 (127항목 — 구글 캘린더 캐시·칩·읽기전용·중복방지·모킹·필터 단위·라이브 API)
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_v5.py    # Playwright v5 (170항목 — 행정연수 카드 위치·다음 달 요약·순환 안내·전체 모달·날짜별 케이스)
+LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_v6.py    # Playwright v6 (94항목 — 매월 중요일정 교사 기타수당 정리 녹색 깜빡임·체크 토글·모바일 넘침)
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_live.py  # 실제 배포된 /exec 로 라이브 동기화 (12항목, 시트 상태 변경 → 원복)
 ```
 

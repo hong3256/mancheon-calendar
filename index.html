@@ -317,6 +317,156 @@
       border-radius: 6px;
     }
 
+    /* v6 — 교사 기타수당 정리 (매월 중요일정 · 녹색 깜빡임) */
+    @keyframes allowanceBlink {
+      0%, 100% {
+        background-color: #065f46;
+        border-color: #34d399;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55), 0 0 8px 1px rgba(16, 185, 129, 0.35);
+      }
+      50% {
+        background-color: #047857;
+        border-color: #bbf7d0;
+        box-shadow: 0 0 0 5px rgba(52, 211, 153, 0.5), 0 0 20px 5px rgba(16, 185, 129, 0.85);
+      }
+    }
+    @keyframes allowanceBlinkDone {
+      0%, 100% { background-color: #064e3b; border-color: #34d399; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.3); }
+      50% { background-color: #065f46; border-color: #a7f3d0; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.35); }
+    }
+    @keyframes allowanceDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.7); }
+    }
+    @keyframes allowanceBadge {
+      0%, 100% { background: #bbf7d0; color: #065f46; }
+      50% { background: #ffffff; color: #047857; }
+    }
+
+    .mi-allow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      margin: 0;
+      border: 2px solid #34d399;
+      border-radius: 10px;
+      background-color: #065f46;
+      color: #ffffff;
+      font: inherit;
+      font-size: 13.5px;
+      text-align: left;
+      cursor: pointer;
+      animation: allowanceBlink 1.15s ease-in-out infinite;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .mi-allow:active { transform: scale(0.995); }
+    .mi-allow.done { animation-name: allowanceBlinkDone; }
+    .mi-allow.done .mi-allow-title { text-decoration: line-through; text-decoration-thickness: 2px; }
+    .mi-allow.done .mi-allow-dot { animation: none; opacity: 0.45; }
+    .mi-allow.done .mi-allow-badge { animation: none; background: #34d399; color: #064e3b; }
+    .mi-allow.done .mi-allow-chk { background: #34d399; border-color: #ffffff; color: #064e3b; }
+
+    .mi-allow-chk {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid #d1fae5;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mi-allow-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .mi-allow-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .mi-allow-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #6ee7b7;
+      flex: 0 0 auto;
+      box-shadow: 0 0 6px 2px rgba(110, 231, 183, 0.9);
+      animation: allowanceDot 1.15s ease-in-out infinite;
+    }
+    .mi-allow-title { font-weight: 900; font-size: 14px; letter-spacing: -0.2px; }
+    .mi-allow-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      animation: allowanceBadge 1.15s ease-in-out infinite;
+    }
+    .mi-allow-desc {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #d1fae5;
+      line-height: 1.4;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    /* v6 — 매월 반복 업무 목록 맨 위의 교사 기타수당 정리 카드 */
+    @keyframes allowanceRowGlow {
+      0%, 100% { border-color: #10b981; background: #ecfdf5; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
+      50% { border-color: #059669; background: #d1fae5; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3); }
+    }
+    .mrow-allow {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 9px;
+      margin-bottom: 8px;
+      border: 2px solid #10b981;
+      border-radius: 11px;
+      background: #ecfdf5;
+      color: #064e3b;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      animation: allowanceRowGlow 1.3s ease-in-out infinite;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .mrow-allow:active { transform: scale(0.995); }
+    .mrow-allow .chk { border-color: #059669; color: #047857; }
+    .mrow-allow.done .chk { background: #059669; border-color: #059669; color: #ffffff; }
+    .mrow-allow.done .allow-title { text-decoration: line-through; opacity: 0.7; }
+    .mrow-allow .allow-title { font-weight: 900; font-size: 13.5px; }
+    .mrow-allow .allow-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #059669;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .mrow-allow .allow-desc {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #065f46;
+      line-height: 1.4;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .mrow-allow .allow-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .mrow-allow .tag { background: rgba(255, 255, 255, 0.7); color: #047857; border-color: #6ee7b7; }
+
     .weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -1532,7 +1682,7 @@
             <button class="btn" id="mToggleBtn" onclick="toggleMonthlyBody()">접기</button>
           </div>
         </div>
-        <p class="list-hint">편람 19-1의 ‘매월’ 22건입니다. 7일·22일, 12일·27일처럼 날짜가 둘인 항목은 각각 따로 체크합니다. 3번째 수요일은 그 달의 실제 날짜로 계산합니다.</p>
+        <p class="list-hint">편람 19-1의 ‘매월’ 22건입니다. 7일·22일, 12일·27일처럼 날짜가 둘인 항목은 각각 따로 체크합니다. 3번째 수요일은 그 달의 실제 날짜로 계산합니다. 맨 위 녹색 카드는 매월 중요일정의 <strong>교사 기타수당 정리</strong>입니다.</p>
         <div id="monthlyBody"></div>
       </div>
     </div>
@@ -3137,6 +3287,22 @@
  }
 ];
 
+
+    /* ------------------------------------------------------------ v6 — 매월 중요일정: 교사 기타수당 정리 */
+    // 편람 19-1 ‘매월’ 22건과는 별도로 추가한 매월 반복 항목 (HB_MONTHLY 길이·ID 는 그대로 보존).
+    // 공개 저장소이므로 개인정보(성명·금액·계좌번호·비공개 시트 URL)는 넣지 않는다.
+    const EXTRA_MONTHLY = [{
+      id: 'hb_m_extra_allowance',
+      label: '매월',
+      rule: { kind: 'period', label: '매월' },
+      unit: '회계·세무',
+      cat: '회계·세무',
+      title: '교사 기타수당 정리',
+      desc: ['매월 지급된 교사 기타수당 내역을 누적 정리(연말정산 반영 · 전출·발령자 확인)'],
+      note: '',
+      page: null,
+      star: true
+    }];
 
     /* ------------------------------------------------------------ 2027년 행정연수 운영 계획 (v5) */
     const TRAINING_2027 = {
@@ -4823,6 +4989,26 @@ const BASE_TASKS = [
           });
         }
       });
+      /* v6 — 매월 중요일정: 교사 기타수당 정리 (매월 반복 체크 로직과 동일한 id 규칙) */
+      EXTRA_MONTHLY.forEach(it => {
+        out.push({
+          id: `${it.id}@${ym}`,
+          date: `${ym}-01`,
+          cat: it.cat,
+          title: it.title,
+          desc: it.desc,
+          note: it.note || '',
+          source: 'handbook',
+          extraMonthly: true,
+          hbUnit: it.unit,
+          hbPage: it.page,
+          dateLabel: it.label,
+          monthly: true,
+          periodOnly: true,
+          masterId: it.id,
+          star: !!it.star
+        });
+      });
       return out;
     }
 
@@ -5051,7 +5237,25 @@ const BASE_TASKS = [
 
     function renderMonthlyImportant() {
       const box = document.getElementById('monthlyImportant');
+      const ym = `${viewYear}-${pad2(viewMonth)}`;
       let html = `<span class="mi-label">${viewMonth}월 중요일정</span>`;
+      /* v6 — 매월 중요일정 맨 위: 교사 기타수당 정리 (녹색 깜빡임 · 눌러서 완료 체크) */
+      EXTRA_MONTHLY.forEach(it => {
+        const id = `${it.id}@${ym}`;
+        const saved = getTaskState(id);
+        const done = !!(saved && saved.done);
+        html += `<button type="button" class="mi-allow${done ? ' done' : ''}" id="miAllow_${escapeHTML(it.id)}" data-task-id="${escapeHTML(id)}" data-monthly="1" onclick="toggleMonthly('${escapeHTML(id)}')" aria-pressed="${done ? 'true' : 'false'}" title="눌러서 ${done ? '완료 해제' : '완료 체크'}">
+          <span class="mi-allow-chk" aria-hidden="true">${done ? '✓' : ''}</span>
+          <span class="mi-allow-body">
+            <span class="mi-allow-line">
+              <span class="mi-allow-dot" aria-hidden="true"></span>
+              <span class="mi-allow-title">💚 ${escapeHTML(it.title)}</span>
+              <span class="mi-allow-badge">매월 중요</span>
+            </span>
+            <span class="mi-allow-desc">${escapeHTML((it.desc || []).join(' '))}</span>
+          </span>
+        </button>`;
+      });
       html += `<span>• 매월 소득자료 제출 (매월 초) · <strong style="font-weight:900;">국세청홈택스</strong></span>`;
       html += `<span>• 강사 월보수액신고 · <strong style="font-weight:900;">고용산재보험 토탈서비스</strong></span>`;
       if (viewMonth === 1 || viewMonth === 7) {
@@ -5183,7 +5387,7 @@ const BASE_TASKS = [
       const tags = [`<span class="tag">${escapeHTML(t.cat)}</span>`];
       if (t.time) tags.push(`<span class="tag tag-time">🕐 ${escapeHTML(t.time)}</span>`);
       if (t.source === 'handbook') {
-        tags.push(`<span class="tag tag-hb">${escapeHTML(HB_SOURCE_SHORT)} p.${t.hbPage} · ${escapeHTML(t.hbUnit || '')}</span>`);
+        tags.push(`<span class="tag tag-hb">${t.hbPage ? escapeHTML(HB_SOURCE_SHORT) + ' p.' + t.hbPage + ' · ' : '매월 중요'}${t.hbPage ? escapeHTML(t.hbUnit || '') : ''}</span>`);
         if (t.dateLabel && !t.monthly) tags.push(`<span class="tag tag-date">${escapeHTML(t.dateLabel)}</span>`);
       } else if (t.source === 'custom') {
         tags.push('<span class="tag tag-usr">직접 추가</span>');
@@ -5196,7 +5400,7 @@ const BASE_TASKS = [
       } else {
         tags.push('<span class="tag">기본</span>');
       }
-      if (t.monthly) tags.push(`<span class="tag tag-date">매월 ${escapeHTML(t.dateLabel || '')}</span>`);
+      if (t.monthly) tags.push(`<span class="tag tag-date">매월${(t.dateLabel && t.dateLabel !== '매월') ? ' ' + escapeHTML(t.dateLabel) : ''}</span>`);
       if (t.star) tags.push('<span class="tag tag-star">⭐ 중요</span>');
       return tags.join('');
     }
@@ -5296,7 +5500,25 @@ const BASE_TASKS = [
         </div>`;
       }).join('');
       document.getElementById('mProg').textContent = `${doneCount}/${rows.length}`;
-      body.innerHTML = html;
+      /* v6 — 매월 반복 업무 맨 위: 교사 기타수당 정리 (녹색 깜빡임 카드, 눌러서 완료 체크) */
+      let allowHtml = '';
+      EXTRA_MONTHLY.forEach(it => {
+        const aid = `${it.id}@${ym}`;
+        const as = getTaskState(aid);
+        const aDone = !!(as && as.done);
+        allowHtml += `<button type="button" class="mrow-allow${aDone ? ' done' : ''}" id="monthlyAllow_${escapeHTML(it.id)}" data-task-id="${escapeHTML(aid)}" data-monthly="1" onclick="toggleMonthly('${escapeHTML(aid)}')" aria-pressed="${aDone ? 'true' : 'false'}" title="눌러서 ${aDone ? '완료 해제' : '완료 체크'}">
+          <span class="chk" aria-hidden="true">${aDone ? '✓' : ''}</span>
+          <span class="t-body">
+            <span class="mline">
+              <span class="t-title allow-title">💚 ${escapeHTML(it.title)}</span>
+              <span class="allow-badge">매월 중요</span>
+            </span>
+            <span class="allow-desc">${escapeHTML((it.desc || []).join(' '))}</span>
+            <span class="allow-tags"><span class="tag tag-date">${escapeHTML(it.label)}</span><span class="tag tag-hb">${escapeHTML(it.unit)}</span></span>
+          </span>
+        </button>`;
+      });
+      body.innerHTML = allowHtml + html;
       body.style.display = monthlyOpen ? 'block' : 'none';
       document.getElementById('mToggleBtn').textContent = monthlyOpen ? '접기' : '펼치기';
     }
@@ -5658,7 +5880,7 @@ const BASE_TASKS = [
       if (!t) return;
       if (t.source === 'gcal') { showToast('📅 구글 캘린더에서 연동된 일정이에요 — 수정은 구글 캘린더에서 해 주세요'); return; }
       editingId = id;
-      document.getElementById('modalTitle').textContent = (t.source === 'handbook') ? `일정 수정 · ${HB_SOURCE_SHORT} p.${t.hbPage}` : '일정 수정';
+      document.getElementById('modalTitle').textContent = (t.source === 'handbook' && t.hbPage) ? `일정 수정 · ${HB_SOURCE_SHORT} p.${t.hbPage}` : '일정 수정';
       document.getElementById('editDate').value = t.date || selectedDate;
       document.getElementById('editCat').value = CATS.indexOf(t.cat) >= 0 ? t.cat : '일반행정';
       document.getElementById('editTitle').value = t.title || '';
@@ -5721,7 +5943,7 @@ const BASE_TASKS = [
           t.cat,
           t.title,
           (t.note || '') + ((t.desc || []).length ? ' | ' + t.desc.join(' / ') : ''),
-          t.source === 'handbook' ? `편람19-1 p.${t.hbPage} ${t.hbUnit}` : (t.source === 'custom' ? '직접 추가' : (t.source === 'gcal' ? '📅 캘린더' : (t.lastYear ? '작년문서' : '기본'))),
+          t.source === 'handbook' ? (t.hbPage ? `편람19-1 p.${t.hbPage} ${t.hbUnit}` : `매월 중요 ${t.hbUnit}`) : (t.source === 'custom' ? '직접 추가' : (t.source === 'gcal' ? '📅 캘린더' : (t.lastYear ? '작년문서' : '기본'))),
           t.done ? 'O' : '',
           t.star ? 'O' : ''
         ]);
