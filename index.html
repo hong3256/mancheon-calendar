@@ -21,6 +21,8 @@
       --warn-soft: #fef3c7;
       --orange: #ea580c;
       --orange-soft: #ffedd5;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
       --sun: #dc2626;
       --sat: #2563eb;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
@@ -44,6 +46,8 @@
         --warn-soft: rgba(251, 191, 36, 0.14);
         --orange: #fb923c;
         --orange-soft: rgba(249, 115, 22, 0.22);
+        --sky: #38bdf8;
+        --sky-soft: rgba(56, 189, 248, 0.14);
         --sun: #f87171;
         --sat: #60a5fa;
         --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
@@ -227,6 +231,13 @@
       border-color: var(--orange);
     }
 
+    .chip.chip-gcal { color: var(--sky); border-color: rgba(2, 132, 199, 0.4); }
+    .chip.chip-gcal.on {
+      background: var(--sky-soft);
+      color: var(--sky);
+      border-color: var(--sky);
+    }
+
     /* 구글 시트 동기화 상태 배지 */
     .sync-badge {
       border: 1px solid var(--line);
@@ -406,6 +417,12 @@
       border-left: 3px solid var(--orange);
     }
 
+    .mini-pill.gcal {
+      background: var(--sky-soft);
+      color: var(--sky);
+      border-left: 3px solid var(--sky);
+    }
+
     .mini-pill.hb {
       background: var(--accent-soft);
       color: var(--accent);
@@ -453,6 +470,7 @@
 
     .dot.hb { background: var(--accent); }
     .dot.lastyear { background: var(--orange); }
+    .dot.gcal { background: var(--sky); }
     .dot.usr { background: var(--violet); }
     .dot.star { background: var(--warn); }
     .dot.doney { background: var(--line); }
@@ -472,6 +490,7 @@
     .cal-legend .lg i { width: 8px; height: 8px; border-radius: 99px; display: inline-block; background: var(--navy); }
     .cal-legend .lg.hb i { background: var(--accent); }
     .cal-legend .lg.lastyear i { background: var(--orange); }
+    .cal-legend .lg.gcal i { background: var(--sky); }
     .cal-legend .lg.usr i { background: var(--violet); }
     .cal-legend .lg.star i { background: var(--warn); }
 
@@ -606,6 +625,16 @@
 
     .task-item.hb-item { border-left: 3px solid var(--accent); }
     .task-item.usr-item { border-left: 3px solid var(--violet); }
+    .task-item.gcal-item { border-left: 3px solid var(--sky); }
+
+    .gcal-ro {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--sky);
+      white-space: nowrap;
+      padding: 3px 5px;
+      line-height: 1.2;
+    }
 
     .task-item.done { opacity: 0.56; }
     .task-item.done .t-title { text-decoration: line-through; }
@@ -668,6 +697,12 @@
       border-color: transparent;
     }
 
+    .tag-gcal {
+      background: var(--sky-soft);
+      color: var(--sky);
+      border-color: transparent;
+    }
+
     .tag-hb {
       background: var(--accent-soft);
       color: var(--accent);
@@ -700,6 +735,8 @@
     }
 
     .t-note.desc { color: var(--ink); opacity: 0.8; }
+
+    .t-note.gcal-src { color: var(--sky); font-weight: 700; font-size: 11px; }
 
     .t-tools {
       display: flex;
@@ -1131,6 +1168,7 @@
     .wk-item.hb { border-left-color: var(--accent); }
     .wk-item.usr { border-left-color: var(--violet); }
     .wk-item.lastyear { border-left-color: var(--orange); }
+    .wk-item.gcal { border-left-color: var(--sky); }
     .wk-item.done { opacity: 0.5; }
     .wk-item.done .wk-title { text-decoration: line-through; }
     .wk-item .chk { width: 18px; height: 18px; font-size: 11px; border-radius: 5px; margin-top: 0; }
@@ -1352,6 +1390,7 @@
           <div class="cal-legend" id="calLegend" aria-label="달력 색 범례">
             <span class="lg"><i></i>기본·전년도</span>
             <span class="lg hb"><i></i>편람 19-1</span>
+            <span class="lg gcal"><i></i>📅 캘린더</span>
             <span class="lg lastyear"><i></i>📄 작년문서</span>
             <span class="lg usr"><i></i>직접 추가</span>
             <span class="lg star"><i></i>⭐ 중요</span>
@@ -3213,6 +3252,52 @@ const BASE_TASKS = [
     const LASTYEAR_FIRST_DATE = LASTYEAR_COUNT ? LASTYEAR_TASKS[0].date : '2027-01-02';
     const LASTYEAR_FIRST_MONTH = Number(LASTYEAR_FIRST_DATE.slice(5, 7)) || 1;
 
+    /* ------------------------------------------------------------ 구글 캘린더 연동 (v4) */
+    // 서버(GET load / calendar)가 내려준 학교 업무 일정을 이 캐시에 보관 → 오프라인에서도 표시.
+    // { updatedAt, fetchedAt, events:[{id,date,endDate,time,title,allDay,source:'gcal',cat,note,cal,calKey}], count, error, sig }
+    const GCAL_CACHE_KEY = 'mc_gcal_cache';
+    const GCAL_SOURCE_LABEL = '📅 캘린더';
+
+    function readGcalCacheRaw() {
+      try {
+        const o = JSON.parse(localStorage.getItem(GCAL_CACHE_KEY) || 'null');
+        if (o && Array.isArray(o.events)) return o;
+      } catch (e) {}
+      return { updatedAt: 0, fetchedAt: 0, events: [], count: 0, error: '', sig: '' };
+    }
+    function gcalEvents() { return readGcalCacheRaw().events; }
+    function gcalCount() { return gcalEvents().length; }
+
+    /* 서버 응답의 calendarEvents 를 mc_gcal_cache 에 저장. 바뀌었으면 true */
+    function saveGcalCacheFromServer(res) {
+      if (!res) return false;
+      try {
+        const cur = readGcalCacheRaw();
+        const hadErr = !!res.calendarError;
+        if (hadErr) {
+          // 권한 오류·일시 실패 — 기존 캐시는 지우지 않고 오류 메모만 남긴다
+          if (cur.error !== String(res.calendarError)) {
+            cur.error = String(res.calendarError);
+            try { localStorage.setItem(GCAL_CACHE_KEY, JSON.stringify(cur)); } catch (e) {}
+          }
+          if (!Array.isArray(res.calendarEvents) || !res.calendarEvents.length) return false;
+        }
+        if (!Array.isArray(res.calendarEvents)) return false;
+        const sig = JSON.stringify(res.calendarEvents);
+        if (cur.sig === sig && !hadErr && !cur.error) return false;
+        const obj = {
+          updatedAt: Number(res.calendarUpdatedAt) || 0,
+          fetchedAt: Date.now(),
+          events: res.calendarEvents,
+          count: res.calendarEvents.length,
+          error: String(res.calendarError || ''),
+          sig: sig
+        };
+        localStorage.setItem(GCAL_CACHE_KEY, JSON.stringify(obj));
+        return true;
+      } catch (e) { return false; }
+    }
+
     /* ------------------------------------------------------------ 구글 시트 동기화 (v3) */
     // Apps Script 웹 앱을 배포한 뒤 그 /exec 주소를 GAS_API_URL 에 넣으면 자동 양방향 동기화.
     // 비어 있으면 이 기기의 localStorage 에만 저장(기존과 100% 동일).
@@ -3358,6 +3443,7 @@ const BASE_TASKS = [
         const q = readSyncQueue();
         det.textContent = (url ? '연결 주소: ' + url : '연결 주소 없음(로컬 저장)') +
           (url ? ' · 못 올린 항목 ' + q.length + '건' : '') +
+          ' · ' + GCAL_SOURCE_LABEL + ' ' + gcalCount() + '건' +
           (syncState === 'offline' && syncLastError ? ' · 오류: ' + syncLastError : '');
       }
     }
@@ -3580,6 +3666,7 @@ const BASE_TASKS = [
       return syncGet({ action: 'load', token: GAS_TOKEN }).then(function (res) {
         if (!res || !res.ok) throw new Error((res && (res.message || res.code)) || '불러오기 실패');
         const merged = mergeServerState(res);
+        if (saveGcalCacheFromServer(res)) merged.changed = true;
         syncLastAt = Date.now();
         try { localStorage.setItem(SYNC_LAST_KEY, String(syncLastAt)); } catch (e) {}
         syncBusy = false;
@@ -3719,6 +3806,14 @@ const BASE_TASKS = [
       const saved = getTaskState(t.id);
       if (saved && saved.deleted) return null;
       const out = Object.assign({}, t);
+      if (t.source === 'gcal') {
+        // 구글 캘린더 일정은 읽기 전용 — 완료·중요 표시만 로컬/시트 상태(mc_task_gcal_*)로 얹는다.
+        // (날짜·제목 등은 항상 캘린더 최신값을 쓴다)
+        out.done = !!(saved && saved.done);
+        out.star = saved ? !!saved.star : false;
+        if (out.time === undefined) out.time = '';
+        return out;
+      }
       if (saved) {
         if (saved.date) out.date = saved.date;
         if (saved.cat) out.cat = saved.cat;
@@ -3851,7 +3946,8 @@ const BASE_TASKS = [
         const o = withState(t);
         if (o) out.push(o);
       });
-      return out;
+      gcalTasksForMonth(y, m).forEach(t => out.push(t));
+      return applyGcalDedupe(out);
     }
 
     function tasksForYear(y) {
@@ -3862,14 +3958,93 @@ const BASE_TASKS = [
           const o = withState(t);
           if (o) out.push(o);
         });
+        gcalTasksForMonth(y, m).forEach(t => out.push(t));
       }
+      return applyGcalDedupe(out);
+    }
+
+    /* ---- 구글 캘린더 일정 → 앱 업무 객체 ---- */
+    function gcalTaskFromEvent(ev) {
+      if (!ev || !ev.date) return null;
+      return withState({
+        id: ev.id,
+        date: ev.date,
+        endDate: ev.endDate || ev.date,
+        cat: ev.cat || '일반행정',
+        title: ev.title || '',
+        note: ev.note || '',
+        time: ev.time || '',
+        source: 'gcal',
+        allDay: ev.allDay !== false,
+        gcalCal: ev.cal || '',
+        gcalCalKey: ev.calKey || '',
+        star: false
+      });
+    }
+
+    function gcalTasksForMonth(y, m) {
+      const ym = `${y}-${pad2(m)}`;
+      const out = [];
+      gcalEvents().forEach(ev => {
+        if (!ev || !ev.date || String(ev.date).slice(0, 7) !== ym) return;
+        const t = gcalTaskFromEvent(ev);
+        if (t) out.push(t);
+      });
       return out;
+    }
+
+    function gcalAllTasks() {
+      const out = [];
+      gcalEvents().forEach(ev => { const t = gcalTaskFromEvent(ev); if (t) out.push(t); });
+      out.sort((a, b) => (a.date === b.date
+        ? ((a.time || '') === (b.time || '') ? 0 : ((a.time || '') < (b.time || '') ? -1 : 1))
+        : (a.date < b.date ? -1 : 1)));
+      return out;
+    }
+
+    function normTaskTitle(s) {
+      return String(s || '').toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/[()[\]{}·•\-_~,:;!'"★☆📅↻]/g, '');
+    }
+
+    /* 같은 날짜에 이미 직접 추가/기본/편람/작년문서 일정이 비슷한 제목으로 있으면 캘린더 일정은 겹침으로 숨김 */
+    function gcalIsDup(g, others) {
+      const n = normTaskTitle(g.title);
+      if (!n) return false;
+      for (let i = 0; i < others.length; i++) {
+        const o = others[i];
+        if (o.date !== g.date) continue;
+        const m = normTaskTitle(o.title);
+        if (!m) continue;
+        if (n === m) return true;
+        if (n.length >= 3 && m.length >= 3 && (m.indexOf(n) >= 0 || n.indexOf(m) >= 0)) return true;
+      }
+      return false;
+    }
+
+    function applyGcalDedupe(list) {
+      // 📅 캘린더 칩 모드에서는 겹침과 상관없이 캘린더 일정을 그대로 모두 보여준다
+      if (typeof filter !== 'undefined' && filter && filter.source === 'gcal') return list;
+      const gcal = list.filter(t => t.source === 'gcal');
+      if (!gcal.length) return list;
+      const others = list.filter(t => t.source !== 'gcal');
+      const hidden = new Set();
+      gcal.forEach(g => { if (gcalIsDup(g, others)) hidden.add(g.id); });
+      const seen = new Set();
+      gcal.forEach(g => {
+        const key = g.date + '|' + normTaskTitle(g.title);
+        if (seen.has(key)) hidden.add(g.id); else seen.add(key);
+      });
+      if (!hidden.size) return list;
+      return list.filter(t => !(t.source === 'gcal' && hidden.has(t.id)));
     }
 
     /* ------------------------------------------------------------ 필터 */
     function matches(t) {
       if (filter.source === 'handbook' && t.source !== 'handbook') return false;
       if (filter.source === 'lastyear' && !t.lastYear) return false;
+      if (filter.source === 'gcal' && t.source !== 'gcal') return false;
       if (filter.source === 'base' && t.source !== 'base') return false;
       if (filter.source === 'custom' && t.source !== 'custom') return false;
       if (filter.cat !== 'all' && t.cat !== filter.cat) return false;
@@ -3926,12 +4101,13 @@ const BASE_TASKS = [
       const sources = [
         ['all', '전체'],
         ['handbook', '편람 19-1'],
+        ['gcal', `${GCAL_SOURCE_LABEL} (${gcalCount()})`],
         ['lastyear', `📄 작년 문서 (${LASTYEAR_COUNT})`],
         ['base', '기본·전년도'],
         ['custom', '직접 추가']
       ];
       document.getElementById('sourceChips').innerHTML = sources.map(([k, label]) =>
-        `<button class="chip ${k === 'lastyear' ? 'chip-lastyear' : ''} ${filter.source === k ? 'on' : ''}" data-source="${k}" onclick="setFilter('source','${k}')">${label}</button>`
+        `<button class="chip ${k === 'lastyear' ? 'chip-lastyear' : (k === 'gcal' ? 'chip-gcal' : '')} ${filter.source === k ? 'on' : ''}" data-source="${k}" onclick="setFilter('source','${k}')">${label}</button>`
       ).join('') + ['todo', 'done', 'star'].map((k, i) => {
         const labels = { todo: '미완료', done: '완료', star: '⭐중요' };
         return `<button class="chip ${filter.state === k ? 'on' : ''}" onclick="setFilter('state','${k}')">${labels[k]}</button>`;
@@ -4031,11 +4207,12 @@ const BASE_TASKS = [
             if (t.done) pc += ' done';
             if (t.source === 'handbook') pc += ' hb';
             else if (t.source === 'custom') pc += ' usr';
+            else if (t.source === 'gcal') pc += ' gcal';
             else if (t.lastYear && !t.done) pc += ' lastyear';
             else if (t.star && !t.done) pc += ' star';
             pill.className = pc;
-            pill.textContent = (t.star ? '★' : '') + (t.time ? t.time + ' ' : '') + t.title;
-            pill.title = t.title;
+            pill.textContent = (t.source === 'gcal' ? '📅 ' : '') + (t.star ? '★' : '') + (t.time ? t.time + ' ' : '') + t.title;
+            pill.title = (t.source === 'gcal' ? GCAL_SOURCE_LABEL + ' · ' : '') + t.title;
             cell.appendChild(pill);
           });
           const more = document.createElement('div');
@@ -4050,11 +4227,12 @@ const BASE_TASKS = [
             let dc = 'dot';
             if (t.source === 'handbook') dc += ' hb';
             else if (t.source === 'custom') dc += ' usr';
+            else if (t.source === 'gcal') dc += ' gcal';
             else if (t.lastYear) dc += ' lastyear';
             if (t.done) dc += ' doney';
             if (t.star) dc += ' star';
             d.className = dc;
-            d.title = (t.star ? '⭐ ' : '') + (t.lastYear ? '📄 작년문서 · ' : '') + t.title + (t.done ? ' (완료)' : '');
+            d.title = (t.star ? '⭐ ' : '') + (t.lastYear ? '📄 작년문서 · ' : '') + (t.source === 'gcal' ? GCAL_SOURCE_LABEL + ' · ' : '') + t.title + (t.done ? ' (완료)' : '');
             dots.appendChild(d);
           });
           cell.appendChild(dots);
@@ -4078,6 +4256,10 @@ const BASE_TASKS = [
         if (t.dateLabel && !t.monthly) tags.push(`<span class="tag tag-date">${escapeHTML(t.dateLabel)}</span>`);
       } else if (t.source === 'custom') {
         tags.push('<span class="tag tag-usr">직접 추가</span>');
+      } else if (t.source === 'gcal') {
+        tags.push(`<span class="tag tag-gcal">${GCAL_SOURCE_LABEL}</span>`);
+        if (t.gcalCal && t.gcalCalKey !== 'primary') tags.push(`<span class="tag tag-gcal">${escapeHTML(t.gcalCal)}</span>`);
+        if (t.endDate && t.endDate !== t.date) tags.push(`<span class="tag tag-date">~${escapeHTML(shortMd(t.endDate))}까지</span>`);
       } else if (t.lastYear) {
         tags.push('<span class="tag tag-lastyear">📄 작년문서</span>');
       } else {
@@ -4088,8 +4270,30 @@ const BASE_TASKS = [
       return tags.join('');
     }
 
+    function shortMd(dateStr) {
+      const p = String(dateStr || '').split('-');
+      return p.length === 3 ? `${Number(p[1])}월 ${Number(p[2])}일` : String(dateStr || '');
+    }
+
+    function taskToolsHtml(t) {
+      const isG = t.source === 'gcal';
+      return `<div class="t-tools">
+          <button class="icon-btn" onclick="toggleStar('${t.id}')" title="중요">${t.star ? '★' : '☆'}</button>` +
+        (isG ? '' : `
+          <button class="icon-btn" onclick="openEdit('${t.id}')" title="수정">✏️</button>
+          <button class="icon-btn" onclick="deleteTask('${t.id}')" title="삭제">🗑️</button>`) +
+        `</div>`;
+    }
+
+    function gcalHintHtml(t) {
+      if (t.source !== 'gcal') return '';
+      const cal = t.gcalCal && t.gcalCalKey !== 'primary' ? ' · ' + escapeHTML(t.gcalCal) : '';
+      return `<div class="t-note gcal-src">📅 구글 캘린더 연동${cal} — 수정·삭제는 구글 캘린더에서</div>`;
+    }
+
     function sideItemHtml(t) {
-      const cls = 'task-item' + (t.done ? ' done' : '') + (t.source === 'handbook' ? ' hb-item' : (t.source === 'custom' ? ' usr-item' : ''));
+      const isG = t.source === 'gcal';
+      const cls = 'task-item' + (t.done ? ' done' : '') + (t.source === 'handbook' ? ' hb-item' : (t.source === 'custom' ? ' usr-item' : (isG ? ' gcal-item' : '')));
       const desc = (t.desc && t.desc.length)
         ? `<div class="t-note desc">${t.desc.map(x => '· ' + escapeHTML(x)).join('<br>')}</div>` : '';
       const note = t.note ? `<div class="t-note">${escapeHTML(t.note)}</div>` : '';
@@ -4098,13 +4302,9 @@ const BASE_TASKS = [
         <div class="t-body">
           <div class="t-tags">${badgeFor(t)}</div>
           <div class="t-title">${escapeHTML(t.title)}</div>
-          ${desc}${note}
+          ${desc}${note}${gcalHintHtml(t)}
         </div>
-        <div class="t-tools">
-          <button class="icon-btn" onclick="toggleStar('${t.id}')" title="중요">${t.star ? '★' : '☆'}</button>
-          <button class="icon-btn" onclick="openEdit('${t.id}')" title="수정">✏️</button>
-          <button class="icon-btn" onclick="deleteTask('${t.id}')" title="삭제">🗑️</button>
-        </div>
+        ${taskToolsHtml(t)}
       </div>`;
     }
 
@@ -4171,7 +4371,8 @@ const BASE_TASKS = [
     }
 
     function listRowHtml(t) {
-      const cls = 'list-row' + (t.done ? ' done' : '');
+      const isG = t.source === 'gcal';
+      const cls = 'list-row' + (t.done ? ' done' : '') + (isG ? ' gcal-row' : '');
       const desc = (t.desc && t.desc.length)
         ? `<div class="t-note desc">${t.desc.map(x => '· ' + escapeHTML(x)).join('<br>')}</div>` : '';
       const note = t.note ? `<div class="t-note">${escapeHTML(t.note)}</div>` : '';
@@ -4180,19 +4381,16 @@ const BASE_TASKS = [
         <div class="t-body">
           <div class="t-tags">${badgeFor(t)}</div>
           <div class="t-title">${escapeHTML(t.title)}</div>
-          ${desc}${note}
+          ${desc}${note}${gcalHintHtml(t)}
         </div>
-        <div class="t-tools">
-          <button class="icon-btn" onclick="toggleStar('${t.id}')" title="중요">${t.star ? '★' : '☆'}</button>
-          <button class="icon-btn" onclick="openEdit('${t.id}')" title="수정">✏️</button>
-          <button class="icon-btn" onclick="deleteTask('${t.id}')" title="삭제">🗑️</button>
-        </div>
+        ${taskToolsHtml(t)}
       </div>`;
     }
 
     function renderList() {
       const searching = filter.q.trim() !== '';
       const lyMode = filter.source === 'lastyear' && !searching;   // 작년문서 칩 → 2027년 전체 166건
+      const gcalMode = filter.source === 'gcal' && !searching;     // 📅 캘린더 칩 → 캘린더 전체 일정
       let source, title;
       if (searching) {
         source = tasksForYear(filter.source === 'lastyear' ? LASTYEAR_YEAR : viewYear);
@@ -4200,6 +4398,9 @@ const BASE_TASKS = [
       } else if (lyMode) {
         source = tasksForYear(LASTYEAR_YEAR);
         title = `${LASTYEAR_YEAR}년 작년문서 전체`;
+      } else if (gcalMode) {
+        source = gcalAllTasks();
+        title = '📅 구글 캘린더 업무 일정 전체';
       } else {
         source = tasksForMonth(viewYear, viewMonth);
         title = `${viewYear}년 ${viewMonth}월`;
@@ -4381,6 +4582,11 @@ const BASE_TASKS = [
 
     function persist(id, t) {
       const prev = getTaskState(id) || {};
+      if (t.source === 'gcal') {
+        // 캘린더 일정은 완료·중요 표시만 저장한다 (날짜·제목은 캘린더가 원본)
+        setTaskState(id, { id, date: t.date, title: t.title, source: 'gcal', star: !!t.star, done: !!t.done });
+        return;
+      }
       setTaskState(id, Object.assign({}, prev, {
         id,
         date: t.date,
@@ -4409,6 +4615,7 @@ const BASE_TASKS = [
 
     function deleteTask(id) {
       const t = currentTask(id);
+      if (t && t.source === 'gcal') { showToast('📅 구글 캘린더에서 연동된 일정은 여기서 삭제할 수 없어요'); return; }
       const prev = getTaskState(id) || {};
       setTaskState(id, Object.assign({}, prev, { id, deleted: true, title: (t && t.title) || prev.title || '', date: (t && t.date) || prev.date || '' }));
       renderAll();
@@ -4518,6 +4725,7 @@ const BASE_TASKS = [
     function openEdit(id) {
       const t = currentTask(id);
       if (!t) return;
+      if (t.source === 'gcal') { showToast('📅 구글 캘린더에서 연동된 일정이에요 — 수정은 구글 캘린더에서 해 주세요'); return; }
       editingId = id;
       document.getElementById('modalTitle').textContent = (t.source === 'handbook') ? `일정 수정 · ${HB_SOURCE_SHORT} p.${t.hbPage}` : '일정 수정';
       document.getElementById('editDate').value = t.date || selectedDate;
@@ -4582,7 +4790,7 @@ const BASE_TASKS = [
           t.cat,
           t.title,
           (t.note || '') + ((t.desc || []).length ? ' | ' + t.desc.join(' / ') : ''),
-          t.source === 'handbook' ? `편람19-1 p.${t.hbPage} ${t.hbUnit}` : (t.source === 'custom' ? '직접 추가' : (t.lastYear ? '작년문서' : '기본')),
+          t.source === 'handbook' ? `편람19-1 p.${t.hbPage} ${t.hbUnit}` : (t.source === 'custom' ? '직접 추가' : (t.source === 'gcal' ? '📅 캘린더' : (t.lastYear ? '작년문서' : '기본'))),
           t.done ? 'O' : '',
           t.star ? 'O' : ''
         ]);
@@ -4759,7 +4967,7 @@ const BASE_TASKS = [
         const dayDiff = Math.round((d - today) / MC_DAY);
         $('nextLab').textContent = dayDiff === 0 ? '오늘 다음 업무' : (dayDiff === 1 ? '내일 업무' : '다가오는 업무');
         $('nextName').textContent = t.title;
-        $('nextWhen').textContent = fmtDateKorLong(d) + ' · ' + (t.time ? t.time : '종일') + ' · ' + (t.cat || '');
+        $('nextWhen').textContent = fmtDateKorLong(d) + ' · ' + (t.time ? t.time : '종일') + ' · ' + (t.cat || '') + (t.source === 'gcal' ? ' · ' + GCAL_SOURCE_LABEL : '');
         $('nextCount').textContent = nextCountdown(new Date());
       } else {
         $('nextLab').textContent = '다가오는 업무';
@@ -4960,7 +5168,7 @@ const BASE_TASKS = [
       const now = new Date(), nowMs = now.getTime(), k = dateKeyOf(now);
       const y = now.getFullYear(), m = now.getMonth() + 1;
       tasksForMonth(y, m).forEach(t => {
-        if (t.periodOnly || t.done || t.date !== k || !t.time) return;
+        if (t.periodOnly || t.done || t.date !== k || !t.time || t.source === 'gcal') return;
         const mins = hmToMin(t.time);
         if (mins === null) return;
         const due = new Date(y, m - 1, now.getDate(), Math.floor(mins / 60), mins % 60, 0, 0).getTime();
@@ -5268,11 +5476,12 @@ const BASE_TASKS = [
       let cls = 'wk-item' + (t.done ? ' done' : '');
       if (t.source === 'handbook') cls += ' hb';
       else if (t.source === 'custom') cls += ' usr';
+      else if (t.source === 'gcal') cls += ' gcal';
       else if (t.lastYear) cls += ' lastyear';
       const meta = [
         t.time ? '<span class="tm">🕐 ' + escapeHTML(t.time) + '</span>' : '',
         escapeHTML(t.cat || ''),
-        t.source === 'handbook' ? '편람' : (t.source === 'custom' ? '직접' : (t.lastYear ? '📄 작년문서' : ''))
+        t.source === 'handbook' ? '편람' : (t.source === 'custom' ? '직접' : (t.source === 'gcal' ? GCAL_SOURCE_LABEL : (t.lastYear ? '📄 작년문서' : '')))
       ].filter(Boolean).join(' · ');
       return `<div class="${cls}">
         <button class="chk" type="button" onclick="toggleDone('${t.id}')" aria-label="완료">${t.done ? '✓' : ''}</button>

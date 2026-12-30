@@ -47,10 +47,26 @@
 - 달력·주간·목록 배지 **`📄 작년문서`** (주간 보기 항목 메타에도 표시), CSV 출처 열에도 `작년문서`
 - 목록(작년문서 전체)에서 체크해도 제목이 지워지지 않도록 `currentTask()` 가 작년문서 연도(2027)도 찾도록 수정
 
+## v4 — Google Calendar 실시간 연동 (만천초 + 에듀파인 부스터)
+
+- 서버(Apps Script v1.1.0)가 `jordan3256@gmail.com` 의 **기본 캘린더** 와 보조 캘린더 **「에듀파인 부스터」** 를 읽어 학교 업무 일정만 내려줍니다.
+  - **기본 캘린더**: 제목·설명·장소에 `만천초` 또는 `에듀파인` 이 있으면 무조건 포함, 그 밖에는 개인·가족 제외 키워드(`연수`, `가평`, `여유네`, `배드민턴`, `뮤엠`, `공교`, `송별회`, `모임`, `친척`, `생일` …)를 차단하고 학교 업무 키워드(`물품`, `늘봄`, `방과후`, `계약`, `청소원`, `교육과정`, `인사발령`, `발전기금` …)가 있을 때만 포함. 제목이 `연수` 로 시작하면 제외(아들 연수 일정).
+  - **에듀파인 부스터** 캘린더(`71c56f…@group.calendar.google.com`): 거기에 등록된 일정 전부 포함.
+  - 조회 기간: 오늘 기준 **-30일 ~ +400일** (Asia/Seoul).
+  - 필드: `id(gcal_… 해시)` · `date` · `endDate` · `time` · `title` · `allDay` · `source:'gcal'` · `cat`(기존 카테고리 자동 매핑) · `note`(설명) · `cal` · `calKey`
+- `GET ?action=load` 응답에 `calendarEvents` · `calendarUpdatedAt` · `calendarCount` · `calendarSources` · `calendarError` 가 추가되고, `GET ?action=calendar` 단독 엔드포인트도 있습니다. 캘린더 오류는 `try/catch` 로 감싸 `calendarError` 만 남기고 `tasks`/`meta` 응답은 그대로 유지합니다.
+- 앱은 `localStorage` **`mc_gcal_cache`** 에 캐시해 오프라인에서도 표시하고, 동기화(`load`) 때마다 갱신합니다(오류 시 기존 캐시 유지).
+  - 상단 출처 칩 **`📅 캘린더 (N)`** (`filter.source === 'gcal'`, 건수는 실시간) — 켜면 `목록·검색` 에서 캘린더 전체 일정을 한 번에 보여줍니다.
+  - 달력 칸 `.dot.gcal` · `.mini-pill.gcal` · 범례 `#calLegend` · 주간 `.wk-item.gcal` · 배지 `📅 캘린더`(에듀파인 부스터는 `에듀파인 부스터` 배지 함께) — 색은 스카이블루(`--sky`).
+  - **읽기 전용**: 수정(✏️)·삭제(🗑️) 버튼 대신 `📅 구글 캘린더 연동 — 수정·삭제는 구글 캘린더에서` 안내. **완료 체크**는 `mc_task_gcal_<id>` 로 로컬·시트에 저장됩니다(시트를 덮어쓰지 않고 done/star 만 기록).
+  - **중복 방지**: 같은 날짜에 이미 직접 추가·기본·편람·작년문서 일정이 같거나 비슷한 제목이 있으면 캘린더 쪽을 숨깁니다(예: 12-30 직접 추가 `송별회` ↔ 캘린더 `만천초 송별회`/`송별회`, `교육과정 함께 만들기` ↔ 기본 일정). 📅 캘린더 칩 모드에서는 숨김 없이 모두 표시.
+  - 대시보드 `오늘 다음 업무` · 오늘 업무 수 · 종료 알림에도 캘린더 일정이 포함되며, 다음 업무가 캘린더 일정이면 `📅 캘린더` 가 붙습니다(시간 알림으로 “다 하셨어요?”를 묻는 대상에서는 제외).
+- 개인·가족 일정(`연수` …, `가평`, `여유네`, `뮤엠`, `생일` 등)은 서버 필터에서 제외되며 공개 `index.html` 에는 한 건도 들어가지 않습니다(빌드 후 grep 0건 확인).
+
 ## 구분 색 · 필터
 
-- 달력 칸: 파랑=기본·전년도, 초록=편람 19-1, 주황=📄 작년문서, 보라=직접 추가, 노란 별=중요, `↻ 매월 n`= 그 날짜에 걸리는 매월 업무 수
-- `필터` → 출처(`전체`/`편람 19-1`/`📄 작년 문서 (166)`/`기본·전년도`/`직접 추가`)·구분·상태로 걸러 보기
+- 달력 칸: 파랑=기본·전년도, 초록=편람 19-1, 스카이=📅 캘린더, 주황=📄 작년문서, 보라=직접 추가, 노란 별=중요, `↻ 매월 n`= 그 날짜에 걸리는 매월 업무 수
+- `필터` → 출처(`전체`/`편람 19-1`/`📅 캘린더 (N)`/`📄 작년 문서 (166)`/`기본·전년도`/`직접 추가`)·구분·상태로 걸러 보기
 - `📋 목록·검색` 탭: 월별 목록, 검색어 입력 시 1년 전체에서 검색
 - 체크·중요·수정·삭제는 매월 반복 포함 전체 항목에 가능하고, 지운 항목은 `💾 백업`에서 되돌릴 수 있습니다.
 
@@ -59,6 +75,7 @@
 체크·추가·수정은 브라우저 저장소(`mc_task_*`, `mc_custom_ids` — 기존 앱과 동일한 키)에 저장되고,
 `GAS_API_URL` 이 있으면 같은 내용이 비공개 Google Sheet(**만천초_업무달력_DB**)로도 자동 동기화됩니다(위 v3 절).
 v2 설정 키: `mc_work_times`(출퇴근 시각), `mc_dash_open`(대시보드 펼침), `mc_quit_state`(퇴근 알림/스누즈 날짜별 상태).
+v4 캐시 키: `mc_gcal_cache`(구글 캘린더 업무 일정 — 서버가 내려준 목록 그대로, 오프라인 표시용).
 `💾 백업`의 JSON 내보내기/불러오기는 그대로 있습니다.
 
 ## 배포 (GitHub Pages)
@@ -78,6 +95,7 @@ python3 work/mancheon-calendar/tools/build_app.py             # index.html 생�
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app.py       # Playwright v1 (60항목)
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_v2.py    # Playwright v2 (134항목)
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_v3.py    # Playwright v3 (127항목 — 작년문서·동기화 모킹)
+LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_v4.py    # Playwright v4 (127항목 — 구글 캘린더 캐시·칩·읽기전용·중복방지·모킹·필터 단위·라이브 API)
 LD_LIBRARY_PATH=/workspace/tmp/chlibs python3 work/mancheon-calendar/tools/test_app_live.py  # 실제 배포된 /exec 로 라이브 동기화 (12항목, 시트 상태 변경 → 원복)
 ```
 
