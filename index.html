@@ -220,6 +220,35 @@
       border-color: var(--navy);
     }
 
+    .chip.chip-lastyear { color: var(--orange); border-color: rgba(234, 88, 12, 0.4); }
+    .chip.chip-lastyear.on {
+      background: var(--orange-soft);
+      color: var(--orange);
+      border-color: var(--orange);
+    }
+
+    /* 구글 시트 동기화 상태 배지 */
+    .sync-badge {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      border-radius: 99px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .sync-badge.ok { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .sync-badge.busy { background: var(--navy-soft); color: var(--navy); border-color: transparent; }
+    .sync-badge.off { background: var(--orange-soft); color: var(--orange); border-color: transparent; }
+    @media (max-width: 560px) {
+      .top-actions { width: 100%; }
+      .top-actions .sync-badge { order: -1; }
+    }
+
     /* 달력 */
     .cal-head {
       display: flex;
@@ -423,9 +452,54 @@
     }
 
     .dot.hb { background: var(--accent); }
+    .dot.lastyear { background: var(--orange); }
     .dot.usr { background: var(--violet); }
     .dot.star { background: var(--warn); }
     .dot.doney { background: var(--line); }
+
+    /* 달력 하단 범례 */
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .cal-legend .lg { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .cal-legend .lg i { width: 8px; height: 8px; border-radius: 99px; display: inline-block; background: var(--navy); }
+    .cal-legend .lg.hb i { background: var(--accent); }
+    .cal-legend .lg.lastyear i { background: var(--orange); }
+    .cal-legend .lg.usr i { background: var(--violet); }
+    .cal-legend .lg.star i { background: var(--warn); }
+
+    /* 작년문서가 없는 달 안내 */
+    .ly-hint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      background: var(--orange-soft);
+      color: var(--orange);
+      border: 1px solid rgba(234, 88, 12, 0.28);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .ly-hint .btn {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: var(--paper);
+      padding: 4px 8px;
+      font-size: 11.5px;
+    }
+    .ly-hint .ly-hint-text { flex: 1 1 220px; min-width: 0; }
+    .ly-hint[hidden] { display: none; }
 
     @media (max-width: 560px) {
       .day-cell { min-height: 54px; padding: 4px 3px; gap: 2px; }
@@ -1103,6 +1177,7 @@
         <p class="sub">날짜를 누르면 그날 업무가 열립니다 · 2027 학교행정 업무편람 19-1 연간 업무표 포함</p>
       </div>
       <div class="top-actions">
+        <button class="sync-badge off" id="syncBadge" type="button" onclick="openSyncModal()" data-state="local" title="구글 시트 동기화 상태·설정">☁ 동기화 설정</button>
         <button class="btn" onclick="goToday()" id="todayBtn">오늘</button>
         <select class="select" style="width:auto; padding:6px 10px; font-size:12px;" onchange="onJump(this)">
           <option value="">📅 월 바로가기</option>
@@ -1273,6 +1348,15 @@
             <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
           </div>
           <div class="cal-grid" id="calGrid"></div>
+          <div class="ly-hint" id="lastYearHint" hidden></div>
+          <div class="cal-legend" id="calLegend" aria-label="달력 색 범례">
+            <span class="lg"><i></i>기본·전년도</span>
+            <span class="lg hb"><i></i>편람 19-1</span>
+            <span class="lg lastyear"><i></i>📄 작년문서</span>
+            <span class="lg usr"><i></i>직접 추가</span>
+            <span class="lg star"><i></i>⭐ 중요</span>
+            <span class="lg">↻ 매월 n = 그날 겹치는 매월 반복</span>
+          </div>
         </div>
 
         <div class="card">
@@ -1356,6 +1440,31 @@
   </div>
 
   <div id="toast">저장됨</div>
+
+  <div class="modal" id="syncModal" onclick="if(event.target===this) closeSyncModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>☁ 구글 시트 동기화</strong>
+        <button class="icon-btn" type="button" onclick="closeSyncModal()" aria-label="닫기">✕</button>
+      </div>
+      <p class="list-hint" id="syncModalState" style="margin-bottom:10px;">—</p>
+      <div class="field">
+        <label for="syncUrlInput">Apps Script 웹 앱 URL (/exec)</label>
+        <input type="text" id="syncUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label>연결 상태</label>
+        <div id="syncDetail" class="list-hint">—</div>
+      </div>
+      <p class="list-hint" style="margin-bottom:10px;">주소를 저장하면 체크·추가·수정할 때마다 구글 시트에 바로 저장되고, 다른 기기에서도 같은 내용을 봅니다. 비워 두면 이 기기(브라우저)에만 저장됩니다.</p>
+      <div class="modal-foot" style="flex-wrap:wrap; gap:6px;">
+        <button class="btn" type="button" onclick="clearSyncUrl()">로컬만 쓰기</button>
+        <button class="btn" type="button" onclick="saveSyncUrl()">URL 저장</button>
+        <button class="btn" type="button" id="syncNowBtn" onclick="syncNow(true)">🔄 지금 동기화</button>
+        <button class="btn btn-primary" type="button" id="syncUploadAllBtn" onclick="uploadAllLocal()">⬆ 로컬 항목 전부 올리기</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal" id="editModal" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
@@ -3097,6 +3206,25 @@ const BASE_TASKS = [
       { id: 'k12_6', date: '2027-12-14', cat: '시설·안전', title: '근골격계질환 예방관리 지원 사업 집행결과 제출', note: '산업안전보건관리 · 전자 · 춘천교육지원청', star: true, lastYear: true }
     ];
 
+    /* ------------------------------------------------------------ 작년 문서 (2026년 문서등록대장 → 2027년 반영) */
+    const LASTYEAR_TASKS = BASE_TASKS.filter(t => t.lastYear);
+    const LASTYEAR_COUNT = LASTYEAR_TASKS.length;                 // 166건
+    const LASTYEAR_YEAR = LASTYEAR_COUNT ? Number(String(LASTYEAR_TASKS[0].date).slice(0, 4)) : 2027;
+    const LASTYEAR_FIRST_DATE = LASTYEAR_COUNT ? LASTYEAR_TASKS[0].date : '2027-01-02';
+    const LASTYEAR_FIRST_MONTH = Number(LASTYEAR_FIRST_DATE.slice(5, 7)) || 1;
+
+    /* ------------------------------------------------------------ 구글 시트 동기화 (v3) */
+    // Apps Script 웹 앱을 배포한 뒤 그 /exec 주소를 GAS_API_URL 에 넣으면 자동 양방향 동기화.
+    // 비어 있으면 이 기기의 localStorage 에만 저장(기존과 100% 동일).
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxl9nqr_psqcYCrF1tfXRtjp1g_BC2HWRADvtF1LtlzdXmJ5bRwvRlki0BZvR4odYNM/exec';
+    const GAS_TOKEN = '068166cec1ffa6024f71389d';
+    const SYNC_URL_KEY = 'mc_sync_url';       // 설정 모달에서 입력한 URL
+    const SYNC_OFF_KEY = 'mc_sync_off';       // '1' 이면 이 기기에서만 저장
+    const SYNC_TS_KEY = 'mc_sync_ts';         // 키별 마지막 로컬 수정 시각(ms) — 최신 우선 병합용
+    const SYNC_QUEUE_KEY = 'mc_sync_queue';   // 시트에 아직 못 올린 키 목록
+    const SYNC_LAST_KEY = 'mc_sync_last';     // 마지막으로 동기화된 시각(ms)
+    const SYNC_META_KEYS = ['mc_custom_ids', 'mc_work_times'];
+
     /* ------------------------------------------------------------ 상태 저장 */
     function getCustomIds() {
       try {
@@ -3107,6 +3235,8 @@ const BASE_TASKS = [
 
     function saveCustomIds(ids) {
       try { localStorage.setItem('mc_custom_ids', JSON.stringify(ids)); } catch (e) {}
+      markLocalChange('mc_custom_ids');
+      queueSyncKey('mc_custom_ids');
     }
 
     function getTaskState(id) {
@@ -3117,7 +3247,10 @@ const BASE_TASKS = [
     }
 
     function setTaskState(id, obj) {
-      try { localStorage.setItem('mc_task_' + id, JSON.stringify(obj)); } catch (e) {}
+      const key = 'mc_task_' + id;
+      try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+      markLocalChange(key);
+      queueSyncKey(key);
     }
 
     function storedKeys() {
@@ -3129,6 +3262,428 @@ const BASE_TASKS = [
         }
       } catch (e) {}
       return out;
+    }
+
+    /* ------------------------------------------------------------ 구글 시트 동기화 엔진 */
+    let syncState = 'local';    // local | syncing | ok | offline
+    let syncBusy = false;
+    let syncLastAt = 0;
+    let syncLastError = '';
+    let syncPushTimer = null;
+
+    function isHttpUrl(u) { return /^https?:\/\/\S+$/.test(String(u || '')); }
+    function syncOverrideUrl() {
+      try { return String(localStorage.getItem(SYNC_URL_KEY) || '').trim(); } catch (e) { return ''; }
+    }
+    function effectiveApiUrl() {
+      try { if (localStorage.getItem(SYNC_OFF_KEY) === '1') return ''; } catch (e) {}
+      const over = syncOverrideUrl();
+      if (isHttpUrl(over)) return over;
+      // 127.0.0.1·localhost(로컬 테스트 서버)에서는 빌드에 넣은 기본 URL 로 자동 동기화하지 않는다.
+      if (typeof location !== 'undefined' && /^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return '';
+      return isHttpUrl(GAS_API_URL) ? GAS_API_URL : '';
+    }
+
+    function loadSyncTs() {
+      try { const o = JSON.parse(localStorage.getItem(SYNC_TS_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
+    }
+    function saveSyncTs(o) { try { localStorage.setItem(SYNC_TS_KEY, JSON.stringify(o)); } catch (e) {} }
+
+    function markLocalChange(key, ts) {
+      const o = loadSyncTs();
+      o[key] = ts || Date.now();
+      saveSyncTs(o);
+    }
+
+    function readSyncQueue() {
+      try { const q = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]'); return Array.isArray(q) ? q : []; } catch (e) { return []; }
+    }
+    function writeSyncQueue(q) {
+      try { if (q && q.length) localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(q)); else localStorage.removeItem(SYNC_QUEUE_KEY); } catch (e) {}
+    }
+    function queueSyncKey(key) {
+      const q = readSyncQueue().filter(k => k !== key);
+      q.push(key);
+      writeSyncQueue(q);
+      scheduleSyncPush();
+    }
+    function addKeysToQueue(keys) {
+      const q = readSyncQueue();
+      keys.forEach(k => { if (q.indexOf(k) === -1) q.push(k); });
+      writeSyncQueue(q);
+    }
+    function scheduleSyncPush(delay) {
+      if (!effectiveApiUrl()) { setSyncBadge('local'); return; }
+      clearTimeout(syncPushTimer);
+      syncPushTimer = setTimeout(function () { pushSyncQueue(); }, delay || 250);
+    }
+
+    function fmtSyncClock(ms) {
+      if (!ms) return '';
+      const d = new Date(ms);
+      return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+    }
+
+    function syncStatusLine() {
+      const url = effectiveApiUrl();
+      if (!url) return '지금은 이 기기(브라우저)에만 저장하고 있어요. 구글 시트 주소를 넣으면 PC·휴대폰이 같은 내용을 봅니다.';
+      if (syncState === 'ok') return '☁ 구글 시트와 동기화됨' + (syncLastAt ? ' · 마지막 ' + fmtSyncClock(syncLastAt) : '');
+      if (syncState === 'syncing') return '⏳ 동기화 중…';
+      if (syncState === 'offline') return '⚠ 구글 시트에 연결하지 못했어요. 이 기기에는 그대로 저장되고, 연결되면 다시 올라갑니다.' + (syncLastError ? ' (' + syncLastError + ')' : '');
+      return '구글 시트에 연결할 준비가 됐어요.';
+    }
+
+    function setSyncBadge(state, detail) {
+      syncState = state;
+      if (detail !== undefined) syncLastError = detail || '';
+      const el = document.getElementById('syncBadge');
+      if (el) {
+        el.classList.remove('ok', 'busy', 'off');
+        let text = '☁ 동기화 설정';
+        if (state === 'syncing') { el.classList.add('busy'); text = '⏳ 동기화 중…'; }
+        else if (state === 'ok') { el.classList.add('ok'); text = '☁ 동기화됨'; }
+        else if (state === 'offline') { el.classList.add('off'); text = '⚠ 오프라인(로컬 저장)'; }
+        else { el.classList.add('off'); text = '☁ 동기화 설정'; }
+        el.textContent = text;
+        el.setAttribute('data-state', state);
+        el.title = state === 'ok'
+          ? '구글 시트와 동기화됨' + (syncLastAt ? ' · 마지막 ' + fmtSyncClock(syncLastAt) : '')
+          : (state === 'offline' ? '구글 시트에 연결하지 못했어요. 이 기기에는 그대로 저장됩니다.' : '눌러서 구글 시트 동기화 설정');
+      }
+      const modalLine = document.getElementById('syncModalState');
+      if (modalLine) modalLine.textContent = syncStatusLine();
+      const det = document.getElementById('syncDetail');
+      if (det) {
+        const url = effectiveApiUrl();
+        const q = readSyncQueue();
+        det.textContent = (url ? '연결 주소: ' + url : '연결 주소 없음(로컬 저장)') +
+          (url ? ' · 못 올린 항목 ' + q.length + '건' : '') +
+          (syncState === 'offline' && syncLastError ? ' · 오류: ' + syncLastError : '');
+      }
+    }
+
+    /* ---------- 서버 통신 ---------- */
+    function syncFetchJson(url, opt, ms) {
+      const options = Object.assign({ cache: 'no-store', redirect: 'follow' }, opt || {});
+      let ctrl = null, timer = null;
+      try {
+        if (typeof AbortController !== 'undefined') {
+          ctrl = new AbortController();
+          options.signal = ctrl.signal;
+          timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms || 15000);
+        }
+      } catch (e) {}
+      return fetch(url, options).then(function (r) {
+        if (timer) clearTimeout(timer);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (t) {
+        try { return JSON.parse(t); } catch (e) { throw new Error('응답을 읽지 못했어요'); }
+      }, function (e) { if (timer) clearTimeout(timer); throw e; });
+    }
+
+    function syncGet(params) {
+      const url = effectiveApiUrl();
+      if (!url) return Promise.reject(new Error('NO_URL'));
+      const qs = Object.keys(params).map(function (k) {
+        return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+      }).join('&');
+      return syncFetchJson(url + (url.indexOf('?') >= 0 ? '&' : '?') + qs + '&_=' + Date.now(), { method: 'GET' }, 15000);
+    }
+
+    function syncPost(body) {
+      const url = effectiveApiUrl();
+      if (!url) return Promise.reject(new Error('NO_URL'));
+      // text/plain 으로 보내야 브라우저가 CORS preflight(OPTIONS)를 보내지 않습니다.
+      return syncFetchJson(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      }, 20000);
+    }
+
+    function buildLocalTaskItem(key, tsMap) {
+      let json = null;
+      try { json = localStorage.getItem(key); } catch (e) {}
+      if (json === null) return null;
+      let obj = {};
+      try { obj = JSON.parse(json) || {}; } catch (e) { obj = {}; }
+      return {
+        key: key,
+        id: obj.id || key.slice('mc_task_'.length),
+        json: json,
+        updatedAt: Number((tsMap || loadSyncTs())[key]) || Date.now(),
+        deleted: !!obj.deleted
+      };
+    }
+
+    function buildOutgoing(keys) {
+      const tsMap = loadSyncTs();
+      const out = [];
+      keys.forEach(function (k) {
+        if (k.indexOf('mc_task_') === 0) {
+          const it = buildLocalTaskItem(k, tsMap);
+          if (it) out.push(it);
+        } else if (SYNC_META_KEYS.indexOf(k) >= 0) {
+          let v = null;
+          try { v = localStorage.getItem(k); } catch (e) {}
+          if (v !== null) out.push({ key: k, json: v, updatedAt: Number(tsMap[k]) || Date.now() });
+        }
+      });
+      return out;
+    }
+
+    /* 서버가 더 최신이라 건너뛴 항목은 서버 값을 채택한다 */
+    function adoptSkipped(skipped) {
+      if (!Array.isArray(skipped) || !skipped.length) return false;
+      const tsMap = loadSyncTs();
+      let changed = false;
+      skipped.forEach(function (s) {
+        if (!s || !s.key) return;
+        if (s.json !== undefined && s.json !== null) {
+          try { localStorage.setItem(s.key, s.json); } catch (e) {}
+          tsMap[s.key] = Number(s.updatedAt) || Date.now();
+          changed = true;
+        } else if (s.value !== undefined && s.value !== null) {
+          try { localStorage.setItem(s.key, s.value); } catch (e) {}
+          tsMap[s.key] = Number(s.updatedAt) || Date.now();
+          changed = true;
+        }
+      });
+      saveSyncTs(tsMap);
+      return changed;
+    }
+
+    function adoptServerValue(key, value, updatedAt) {
+      try { localStorage.setItem(key, value); } catch (e) {}
+      const tsMap = loadSyncTs();
+      tsMap[key] = Number(updatedAt) || Date.now();
+      saveSyncTs(tsMap);
+    }
+
+    /* GET load 결과를 로컬과 병합: 최신 updatedAt 우선, 로컬만 있는/더 최신인 것은 push 대상으로 */
+    function mergeServerState(state) {
+      const tsMap = loadSyncTs();
+      const pushKeys = [];
+      let changed = false;
+      const srvTasks = state.tasks || {};
+
+      Object.keys(srvTasks).forEach(function (k) {
+        const s = srvTasks[k] || {};
+        let loc = null;
+        try { loc = localStorage.getItem(k); } catch (e) {}
+        const lts = Number(tsMap[k]) || 0;
+        const sts = Number(s.updatedAt) || 0;
+        const srvJson = (s.json === null || s.json === undefined) ? '' : String(s.json);
+        if (srvJson === '') return;
+        if (loc === null) {
+          adoptServerValue(k, srvJson, sts); tsMap[k] = sts; changed = true;
+        } else if (loc === srvJson) {
+          if (sts > lts) tsMap[k] = sts;
+        } else if (sts > lts) {
+          adoptServerValue(k, srvJson, sts); tsMap[k] = sts; changed = true;
+        } else {
+          if (!lts) tsMap[k] = Date.now();
+          pushKeys.push(k);
+        }
+      });
+
+      storedKeys().forEach(function (k) {
+        if (Object.prototype.hasOwnProperty.call(srvTasks, k)) return;
+        if (!tsMap[k]) tsMap[k] = Date.now();
+        pushKeys.push(k);
+      });
+
+      const srvMeta = state.meta || {};
+      SYNC_META_KEYS.forEach(function (k) {
+        const s = srvMeta[k];
+        let loc = null;
+        try { loc = localStorage.getItem(k); } catch (e) {}
+        const lts = Number(tsMap[k]) || 0;
+        if (!s) {
+          if (loc !== null) { if (!lts) tsMap[k] = Date.now(); pushKeys.push(k); }
+          return;
+        }
+        const val = s.value === null || s.value === undefined ? '' : String(s.value);
+        const sts = Number(s.updatedAt) || 0;
+        if (loc === null) {
+          if (val !== '') { adoptServerValue(k, val, sts); tsMap[k] = sts; changed = true; }
+        } else if (loc === val) {
+          if (sts > lts) tsMap[k] = sts;
+        } else if (sts > lts) {
+          adoptServerValue(k, val, sts); tsMap[k] = sts; changed = true;
+        } else {
+          if (!lts) tsMap[k] = Date.now();
+          pushKeys.push(k);
+        }
+      });
+
+      saveSyncTs(tsMap);
+      return { changed: changed, pushKeys: pushKeys };
+    }
+
+    function afterLocalAdopted() {
+      WORK = loadWorkTimes();
+      renderAll();
+      tickClock();
+    }
+
+    /* 대기열(로컬 변경분)을 시트로 올린다 */
+    function pushSyncQueue() {
+      const url = effectiveApiUrl();
+      if (!url) { setSyncBadge('local'); return Promise.resolve(false); }
+      if (syncBusy) { scheduleSyncPush(500); return Promise.resolve(false); }
+      const keys = readSyncQueue();
+      if (!keys.length) return Promise.resolve(true);
+      const tsSnap = loadSyncTs();
+      const snap = {};
+      keys.forEach(function (k) { snap[k] = Number(tsSnap[k]) || 0; });
+      const items = buildOutgoing(keys);
+      if (!items.length) { writeSyncQueue([]); setSyncBadge('ok'); return Promise.resolve(true); }
+
+      syncBusy = true;
+      setSyncBadge('syncing');
+      const body = items.length === 1
+        ? Object.assign({ action: 'upsert', token: GAS_TOKEN }, items[0])
+        : { action: 'upsertBatch', token: GAS_TOKEN, items: items };
+
+      return syncPost(body).then(function (res) {
+        if (!res || !res.ok) throw new Error((res && (res.message || res.code)) || '저장 실패');
+        const curTs = loadSyncTs();
+        writeSyncQueue(readSyncQueue().filter(function (k) {
+          if (!Object.prototype.hasOwnProperty.call(snap, k)) return true;   // 이번에 안 보낸 키
+          return (Number(curTs[k]) || 0) > snap[k];                          // 보내는 사이 또 바뀐 키만 남김
+        }));
+        let adopted = false;
+        if (Array.isArray(res.skipped) && res.skipped.length) adopted = adoptSkipped(res.skipped);
+        syncLastAt = Date.now();
+        try { localStorage.setItem(SYNC_LAST_KEY, String(syncLastAt)); } catch (e) {}
+        syncBusy = false;
+        setSyncBadge('ok', '');
+        if (adopted) afterLocalAdopted();
+        if (readSyncQueue().length) scheduleSyncPush(600);
+        return true;
+      }).catch(function (e) {
+        syncBusy = false;
+        setSyncBadge('offline', (e && e.message) || '네트워크 오류');
+        return false;
+      });
+    }
+
+    /* 전체 동기화: GET load → 병합 → 로컬 변경분 push */
+    function syncNow(manual) {
+      const url = effectiveApiUrl();
+      if (!url) { setSyncBadge('local'); if (manual) showToast('먼저 구글 시트 주소를 넣어 주세요'); return Promise.resolve(false); }
+      if (syncBusy) { if (manual) showToast('동기화 중이에요…'); return Promise.resolve(false); }
+      syncBusy = true;
+      setSyncBadge('syncing');
+      return syncGet({ action: 'load', token: GAS_TOKEN }).then(function (res) {
+        if (!res || !res.ok) throw new Error((res && (res.message || res.code)) || '불러오기 실패');
+        const merged = mergeServerState(res);
+        syncLastAt = Date.now();
+        try { localStorage.setItem(SYNC_LAST_KEY, String(syncLastAt)); } catch (e) {}
+        syncBusy = false;
+        if (merged.changed) afterLocalAdopted();
+        setSyncBadge('ok', '');
+        if (merged.pushKeys.length) {
+          addKeysToQueue(merged.pushKeys);
+          return pushSyncQueue().then(function () { return true; });
+        }
+        if (readSyncQueue().length) return pushSyncQueue().then(function () { return true; });
+        if (manual) showToast('지금 동기화했어요');
+        return true;
+      }).catch(function (e) {
+        syncBusy = false;
+        setSyncBadge('offline', (e && e.message) || '네트워크 오류');
+        if (manual) showToast('동기화하지 못했어요 — 이 기기에만 저장됩니다');
+        return false;
+      });
+    }
+
+    /* ---------- 동기화 설정 모달 ---------- */
+    function openSyncModal() {
+      const m = document.getElementById('syncModal');
+      if (!m) return;
+      const inp = document.getElementById('syncUrlInput');
+      if (inp) inp.value = syncOverrideUrl() || effectiveApiUrl() || GAS_API_URL || '';
+      setSyncBadge(syncState);
+      m.classList.add('open');
+    }
+    function closeSyncModal() {
+      const m = document.getElementById('syncModal');
+      if (m) m.classList.remove('open');
+    }
+    function saveSyncUrl() {
+      const inp = document.getElementById('syncUrlInput');
+      const v = inp ? inp.value.trim() : '';
+      if (!v) { clearSyncUrl(); return; }
+      if (!isHttpUrl(v)) { showToast('https://…/exec 주소를 넣어 주세요'); return; }
+      try { localStorage.setItem(SYNC_URL_KEY, v); localStorage.removeItem(SYNC_OFF_KEY); } catch (e) {}
+      closeSyncModal();
+      showToast('동기화 주소를 저장했어요');
+      syncNow(false);
+    }
+    function clearSyncUrl() {
+      try { localStorage.setItem(SYNC_OFF_KEY, '1'); localStorage.removeItem(SYNC_URL_KEY); } catch (e) {}
+      closeSyncModal();
+      setSyncBadge('local', '');
+      showToast('이 기기(브라우저)에만 저장해요');
+    }
+
+    /* localStorage 에 있는 기존 항목 전부를 시트로 일괄 업로드(action=syncAll) */
+    function uploadAllLocal() {
+      const url = effectiveApiUrl();
+      if (!url) { showToast('먼저 구글 시트 주소를 넣어 주세요'); return Promise.resolve(false); }
+      if (syncBusy) { showToast('동기화 중이에요…'); return Promise.resolve(false); }
+      const now = Date.now();
+      const tsMap = loadSyncTs();
+      const tasks = [];
+      storedKeys().forEach(function (k) {
+        tsMap[k] = now;
+        const it = buildLocalTaskItem(k, tsMap);
+        if (it) { it.updatedAt = now; tasks.push(it); }
+      });
+      const meta = [];
+      SYNC_META_KEYS.forEach(function (k) {
+        let v = null;
+        try { v = localStorage.getItem(k); } catch (e) {}
+        if (v !== null) { tsMap[k] = now; meta.push({ key: k, value: v, updatedAt: now }); }
+      });
+      if (!tasks.length && !meta.length) { showToast('올릴 항목이 없어요'); return Promise.resolve(false); }
+      saveSyncTs(tsMap);
+      syncBusy = true;
+      setSyncBadge('syncing');
+      return syncPost({ action: 'syncAll', token: GAS_TOKEN, tasks: tasks, meta: meta }).then(function (res) {
+        if (!res || !res.ok) throw new Error((res && (res.message || res.code)) || '업로드 실패');
+        let adopted = false;
+        if (Array.isArray(res.skipped) && res.skipped.length) adopted = adoptSkipped(res.skipped);
+        writeSyncQueue([]);
+        syncLastAt = Date.now();
+        try { localStorage.setItem(SYNC_LAST_KEY, String(syncLastAt)); } catch (e) {}
+        syncBusy = false;
+        setSyncBadge('ok', '');
+        if (adopted) afterLocalAdopted();
+        showToast('로컬 항목 ' + (tasks.length + meta.length) + '건을 시트에 올렸어요');
+        return true;
+      }).catch(function (e) {
+        syncBusy = false;
+        setSyncBadge('offline', (e && e.message) || '네트워크 오류');
+        showToast('업로드하지 못했어요 — 이 기기에는 그대로 있어요');
+        return false;
+      });
+    }
+
+    /* 앱을 열면: 화면 먼저 그리고 → 백그라운드로 시트와 병합 */
+    function initSync() {
+      try { syncLastAt = Number(localStorage.getItem(SYNC_LAST_KEY) || 0) || 0; } catch (e) { syncLastAt = 0; }
+      if (!effectiveApiUrl()) { setSyncBadge('local'); return; }
+      setTimeout(function () { syncNow(false); }, 0);
+      setInterval(function () {
+        if (!effectiveApiUrl() || syncBusy) return;
+        if (readSyncQueue().length) pushSyncQueue();
+        else if (syncState === 'offline') syncNow(false);
+      }, 30000);
+      try { window.addEventListener('online', function () { if (effectiveApiUrl()) syncNow(false); }); } catch (e) {}
     }
 
     /* ------------------------------------------------------------ 화면 상태 */
@@ -3314,6 +3869,7 @@ const BASE_TASKS = [
     /* ------------------------------------------------------------ 필터 */
     function matches(t) {
       if (filter.source === 'handbook' && t.source !== 'handbook') return false;
+      if (filter.source === 'lastyear' && !t.lastYear) return false;
       if (filter.source === 'base' && t.source !== 'base') return false;
       if (filter.source === 'custom' && t.source !== 'custom') return false;
       if (filter.cat !== 'all' && t.cat !== filter.cat) return false;
@@ -3370,11 +3926,12 @@ const BASE_TASKS = [
       const sources = [
         ['all', '전체'],
         ['handbook', '편람 19-1'],
+        ['lastyear', `📄 작년 문서 (${LASTYEAR_COUNT})`],
         ['base', '기본·전년도'],
         ['custom', '직접 추가']
       ];
       document.getElementById('sourceChips').innerHTML = sources.map(([k, label]) =>
-        `<button class="chip ${filter.source === k ? 'on' : ''}" onclick="setFilter('source','${k}')">${label}</button>`
+        `<button class="chip ${k === 'lastyear' ? 'chip-lastyear' : ''} ${filter.source === k ? 'on' : ''}" data-source="${k}" onclick="setFilter('source','${k}')">${label}</button>`
       ).join('') + ['todo', 'done', 'star'].map((k, i) => {
         const labels = { todo: '미완료', done: '완료', star: '⭐중요' };
         return `<button class="chip ${filter.state === k ? 'on' : ''}" onclick="setFilter('state','${k}')">${labels[k]}</button>`;
@@ -3418,6 +3975,22 @@ const BASE_TASKS = [
 
       const tasks = tasksForMonth(viewYear, viewMonth).filter(matches);
       const byDate = {};
+
+      // 작년문서가 없는 달이면 안내 + 바로가기
+      const lyInMonth = tasksForMonth(viewYear, viewMonth).filter(t => t.lastYear).length;
+      const lyHint = document.getElementById('lastYearHint');
+      if (lyHint) {
+        if (LASTYEAR_COUNT > 0 && lyInMonth === 0) {
+          const firstLabel = `${LASTYEAR_YEAR}년 ${LASTYEAR_FIRST_MONTH}월`;
+          lyHint.innerHTML = `<span class="ly-hint-text">📄 ${viewYear}년 ${viewMonth}월에는 작년문서가 없어요. 작년문서 ${LASTYEAR_COUNT}건은 ${LASTYEAR_YEAR}년에 있어요.</span>` +
+            `<button class="btn" type="button" id="lyJumpBtn" onclick="jumpToLastYear()">${firstLabel} 보기</button>` +
+            `<button class="btn" type="button" id="lyOnlyBtn" onclick="showLastYearOnly()">📄 작년문서만 보기</button>`;
+          lyHint.hidden = false;
+        } else {
+          lyHint.hidden = true;
+          lyHint.innerHTML = '';
+        }
+      }
       tasks.forEach(t => {
         if (t.periodOnly) return;
         (byDate[t.date] = byDate[t.date] || []).push(t);
@@ -3477,10 +4050,11 @@ const BASE_TASKS = [
             let dc = 'dot';
             if (t.source === 'handbook') dc += ' hb';
             else if (t.source === 'custom') dc += ' usr';
+            else if (t.lastYear) dc += ' lastyear';
             if (t.done) dc += ' doney';
             if (t.star) dc += ' star';
             d.className = dc;
-            d.title = (t.star ? '⭐ ' : '') + t.title + (t.done ? ' (완료)' : '');
+            d.title = (t.star ? '⭐ ' : '') + (t.lastYear ? '📄 작년문서 · ' : '') + t.title + (t.done ? ' (완료)' : '');
             dots.appendChild(d);
           });
           cell.appendChild(dots);
@@ -3505,7 +4079,7 @@ const BASE_TASKS = [
       } else if (t.source === 'custom') {
         tags.push('<span class="tag tag-usr">직접 추가</span>');
       } else if (t.lastYear) {
-        tags.push('<span class="tag tag-lastyear">작년문서</span>');
+        tags.push('<span class="tag tag-lastyear">📄 작년문서</span>');
       } else {
         tags.push('<span class="tag">기본</span>');
       }
@@ -3618,11 +4192,20 @@ const BASE_TASKS = [
 
     function renderList() {
       const searching = filter.q.trim() !== '';
-      const source = searching ? tasksForYear(viewYear) : tasksForMonth(viewYear, viewMonth);
+      const lyMode = filter.source === 'lastyear' && !searching;   // 작년문서 칩 → 2027년 전체 166건
+      let source, title;
+      if (searching) {
+        source = tasksForYear(filter.source === 'lastyear' ? LASTYEAR_YEAR : viewYear);
+        title = `${filter.source === 'lastyear' ? LASTYEAR_YEAR : viewYear}년 전체 검색`;
+      } else if (lyMode) {
+        source = tasksForYear(LASTYEAR_YEAR);
+        title = `${LASTYEAR_YEAR}년 작년문서 전체`;
+      } else {
+        source = tasksForMonth(viewYear, viewMonth);
+        title = `${viewYear}년 ${viewMonth}월`;
+      }
       const list = source.filter(matches).slice();
-      document.getElementById('listTitle').textContent = searching
-        ? `${viewYear}년 전체 검색`
-        : `${viewYear}년 ${viewMonth}월`;
+      document.getElementById('listTitle').textContent = title;
       document.getElementById('listCount').textContent = `${list.length}건 · 완료 ${list.filter(t => t.done).length}건`;
 
       const body = document.getElementById('listBody');
@@ -3696,6 +4279,22 @@ const BASE_TASKS = [
       renderAll();
     }
 
+    /* 작년문서가 없는 달에서 ‘2027년 1월 보기’ 바로가기 */
+    function jumpToLastYear() {
+      viewYear = LASTYEAR_YEAR;
+      viewMonth = LASTYEAR_FIRST_MONTH;
+      selectedDate = LASTYEAR_FIRST_DATE;
+      renderAll();
+    }
+    function showLastYearOnly() {
+      filter.source = 'lastyear';
+      viewYear = LASTYEAR_YEAR;
+      viewMonth = LASTYEAR_FIRST_MONTH;
+      selectedDate = LASTYEAR_FIRST_DATE;
+      renderAll();
+      showToast('📄 작년문서만 보기 — 목록·검색 탭에서 1년 전체를 볼 수 있어요');
+    }
+
     function setView(v) {
       currentView = v;
       document.getElementById('calendarView').style.display = v === 'calendar' ? 'block' : 'none';
@@ -3758,8 +4357,19 @@ const BASE_TASKS = [
       let all = tasksForMonth(viewYear, viewMonth).concat(tasksForMonth(selY, selM));
       let hit = all.filter(t => t.id === id)[0];
       if (!hit) {
-        for (let m = 1; m <= 12 && !hit; m++) {
-          hit = tasksForMonth(viewYear, m).filter(t => t.id === id)[0];
+        // 보이는 달뿐 아니라 ‘작년문서 전체’에서 체크한 항목도 찾아낸다
+        const saved0 = getTaskState(id);
+        const years = [viewYear];
+        if (LASTYEAR_YEAR !== viewYear) years.push(LASTYEAR_YEAR);
+        if (selY !== viewYear && years.indexOf(selY) === -1) years.push(selY);
+        if (saved0 && saved0.date) {
+          const sy = Number(String(saved0.date).slice(0, 4));
+          if (sy && years.indexOf(sy) === -1) years.push(sy);
+        }
+        for (let yi = 0; yi < years.length && !hit; yi++) {
+          for (let m = 1; m <= 12 && !hit; m++) {
+            hit = tasksForMonth(years[yi], m).filter(t => t.id === id)[0];
+          }
         }
       }
       if (!hit) {
@@ -3972,7 +4582,7 @@ const BASE_TASKS = [
           t.cat,
           t.title,
           (t.note || '') + ((t.desc || []).length ? ' | ' + t.desc.join(' / ') : ''),
-          t.source === 'handbook' ? `편람19-1 p.${t.hbPage} ${t.hbUnit}` : (t.source === 'custom' ? '직접 추가' : '기본'),
+          t.source === 'handbook' ? `편람19-1 p.${t.hbPage} ${t.hbUnit}` : (t.source === 'custom' ? '직접 추가' : (t.lastYear ? '작년문서' : '기본')),
           t.done ? 'O' : '',
           t.star ? 'O' : ''
         ]);
@@ -3998,6 +4608,13 @@ const BASE_TASKS = [
           });
           if (Array.isArray(data.customIds)) localStorage.setItem('mc_custom_ids', JSON.stringify(data.customIds));
           else if (data.customIds) localStorage.setItem('mc_custom_ids', data.customIds);
+          // 불러온 항목은 방금 바뀐 것으로 표시해 시트로도 올린다
+          const nowTs = Date.now();
+          storedKeys().forEach(k => markLocalChange(k, nowTs));
+          if (localStorage.getItem('mc_custom_ids')) markLocalChange('mc_custom_ids', nowTs);
+          if (localStorage.getItem('mc_work_times')) markLocalChange('mc_work_times', nowTs);
+          queueSyncKey('mc_custom_ids');
+          storedKeys().forEach(k => queueSyncKey(k));
           renderAll();
           renderDeleted();
           showToast(`${n}개 항목을 불러왔어요`);
@@ -4428,6 +5045,8 @@ const BASE_TASKS = [
       if (hmToMin(e) <= hmToMin(s)) { showToast('퇴근 시각이 출근 시각보다 늦어야 해요'); return; }
       WORK = { start: s, end: e };
       try { localStorage.setItem('mc_work_times', JSON.stringify(WORK)); } catch (err) {}
+      markLocalChange('mc_work_times');
+      queueSyncKey('mc_work_times');
       $('workTimeEditor').hidden = true;
       quitState.notified = false; quitState.snoozeUntil = 0; saveQuitState();
       tickClock();
@@ -4653,7 +5272,7 @@ const BASE_TASKS = [
       const meta = [
         t.time ? '<span class="tm">🕐 ' + escapeHTML(t.time) + '</span>' : '',
         escapeHTML(t.cat || ''),
-        t.source === 'handbook' ? '편람' : (t.source === 'custom' ? '직접' : '')
+        t.source === 'handbook' ? '편람' : (t.source === 'custom' ? '직접' : (t.lastYear ? '📄 작년문서' : ''))
       ].filter(Boolean).join(' · ');
       return `<div class="${cls}">
         <button class="chk" type="button" onclick="toggleDone('${t.id}')" aria-label="완료">${t.done ? '✓' : ''}</button>
@@ -4750,6 +5369,7 @@ const BASE_TASKS = [
     setInterval(tickClock, 1000);
     setTimeout(checkAlerts, 900);
     setInterval(checkAlerts, 15000);
+    initSync();
   </script>
 </body>
 </html>
