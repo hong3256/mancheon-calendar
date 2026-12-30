@@ -1,0 +1,3681 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>만천초 행정실 업무 달력</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --paper: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --navy: #1e3a5f;
+      --navy-soft: #eef4fa;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --orange: #ea580c;
+      --orange-soft: #ffedd5;
+      --sun: #dc2626;
+      --sat: #2563eb;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --paper: #1e293b;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --line: #334155;
+        --navy: #60a5fa;
+        --navy-soft: rgba(96, 165, 250, 0.16);
+        --accent: #2dd4bf;
+        --accent-soft: rgba(45, 212, 191, 0.14);
+        --violet: #c4b5fd;
+        --violet-soft: rgba(196, 181, 253, 0.16);
+        --warn: #fbbf24;
+        --warn-soft: rgba(251, 191, 36, 0.14);
+        --orange: #fb923c;
+        --orange-soft: rgba(249, 115, 22, 0.22);
+        --sun: #f87171;
+        --sat: #60a5fa;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { color: #0f172a; }
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (min-width: 720px) {
+      .layout { grid-template-columns: 1.25fr 1fr; }
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card + .card { margin-top: 12px; }
+
+    /* 상단 도구 */
+    .toolbar { margin-bottom: 12px; }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .tab.active { color: #0f172a; }
+    }
+
+    .searchrow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .filters:last-child { margin-bottom: 0; }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      border-radius: 99px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .chip.on {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    /* 달력 */
+    .cal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cal-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .cal-nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .monthly-important {
+      background: rgba(220, 38, 38, 0.08);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sun);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .monthly-important .mi-label {
+      background: var(--sun);
+      color: #ffffff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    @keyframes blinkAlert {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .mi-blink {
+      animation: blinkAlert 1.2s ease-in-out infinite;
+      font-weight: 900;
+      background: rgba(220, 38, 38, 0.14);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .weekdays div:first-child { color: var(--sun); }
+    .weekdays div:last-child { color: var(--sat); }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .day-cell {
+      min-height: 66px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 5px 4px;
+      background: var(--paper);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      transition: border-color 0.15s, background 0.15s;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    @media (min-width: 720px) {
+      .day-cell {
+        min-height: 86px;
+        padding: 6px 5px;
+      }
+    }
+
+    .day-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .day-cell.selected {
+      border: 2px solid var(--navy);
+      background: var(--navy-soft);
+    }
+
+    .day-cell.today .day-num {
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 99px;
+      padding: 0 6px;
+    }
+
+    .day-num {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .day-cell.sun .day-num { color: var(--sun); }
+    .day-cell.sat .day-num { color: var(--sat); }
+    .day-cell.today .day-num { color: #ffffff; }
+
+    .mini-pill {
+      width: 100%;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .mini-pill.done {
+      opacity: 0.5;
+      text-decoration: line-through;
+    }
+
+    .mini-pill.star {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .mini-pill.lastyear {
+      background: var(--orange-soft);
+      color: var(--orange);
+      border-left: 3px solid var(--orange);
+    }
+
+    .mini-pill.hb {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+    }
+
+    .mini-pill.usr {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border-left: 3px solid var(--violet);
+    }
+
+    .more-cnt {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .rep-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 0 3px;
+      line-height: 1.6;
+      white-space: nowrap;
+      margin-top: auto;
+    }
+
+    .dots {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--navy);
+    }
+
+    .dot.hb { background: var(--accent); }
+    .dot.usr { background: var(--violet); }
+    .dot.star { background: var(--warn); }
+    .dot.doney { background: var(--line); }
+
+    @media (max-width: 560px) {
+      .day-cell { min-height: 54px; padding: 4px 3px; gap: 2px; }
+      .rep-badge { font-size: 9px; padding: 0 2px; }
+      .dot { width: 6px; height: 6px; }
+      .mtitle { font-size: 13px; }
+    }
+
+    /* 오른쪽 패널 */
+    .side-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .side-date {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .side-count {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .input-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 11px;
+      margin-bottom: 14px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .textarea {
+      min-height: 76px;
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--navy);
+    }
+
+    .input-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chkline {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 11px;
+      background: var(--paper);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .task-item.hb-item { border-left: 3px solid var(--accent); }
+    .task-item.usr-item { border-left: 3px solid var(--violet); }
+
+    .task-item.done { opacity: 0.56; }
+    .task-item.done .t-title { text-decoration: line-through; }
+
+    .chk {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--navy);
+      background: transparent;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-family: inherit;
+    }
+
+    .task-item.done .chk,
+    .mrow.done .chk {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .t-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .t-tags {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .tag-star {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: transparent;
+    }
+
+    .tag-lastyear {
+      background: var(--orange-soft);
+      color: var(--orange);
+      border-color: transparent;
+    }
+
+    .tag-hb {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .tag-usr {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border-color: transparent;
+    }
+
+    .tag-date {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border-color: transparent;
+    }
+
+    .t-title {
+      font-size: 13px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .t-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .t-note.desc { color: var(--ink); opacity: 0.8; }
+
+    .t-tools {
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 3px 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.2;
+    }
+
+    .empty-day {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+    }
+
+    .bulk-panel { display: none; margin-bottom: 12px; }
+    .bulk-panel.open { display: block; }
+
+    /* 매월 반복 */
+    .monthly-card { margin-top: 12px; }
+
+    .mhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .mtitle { font-size: 14px; font-weight: 800; }
+
+    .mprog {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 99px;
+      padding: 2px 8px;
+      margin-left: 4px;
+    }
+
+    .mnav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mgroup + .mgroup { margin-top: 8px; }
+
+    .mrow {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 2px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .mrow:last-child { border-bottom: none; }
+
+    .mline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: baseline;
+    }
+
+    .mrow .t-title { font-weight: 700; }
+    .mrow.done { opacity: 0.55; }
+    .mrow.done .t-title { text-decoration: line-through; }
+
+    /* 목록 */
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .list-day + .list-day { margin-top: 12px; }
+
+    .list-dayhead {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--navy-soft);
+      border-radius: 7px;
+      padding: 4px 8px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .list-dayhead span { font-weight: 600; color: var(--muted); }
+
+    .list-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 2px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .list-row:last-child { border-bottom: none; }
+
+    .list-row.done { opacity: 0.55; }
+    .list-row.done .t-title { text-decoration: line-through; }
+
+    .list-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* 백업 */
+    .bk-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .del-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 2px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    /* 모달 */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      background: var(--paper);
+      border-radius: 14px;
+      padding: 16px;
+      width: min(440px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .field { margin-bottom: 9px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      text-align: center;
+    }
+
+    .prompt-link {
+      display: inline-block;
+      background: var(--navy-soft);
+      color: var(--navy);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .madeby {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    #filterBox { display: none; margin-top: 4px; }
+    #filterBox.open { display: block; }
+
+    #toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 999;
+      max-width: 90vw;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>🏫 만천초 행정실 업무 달력</h1>
+        <p class="sub">날짜를 누르면 그날 업무가 열립니다 · 2027 학교행정 업무편람 19-1 연간 업무표 포함</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn" onclick="goToday()" id="todayBtn">오늘</button>
+        <select class="select" style="width:auto; padding:6px 10px; font-size:12px;" onchange="onJump(this)">
+          <option value="">📅 월 바로가기</option>
+          <option value="2026-12-14">2026년 12월</option>
+          <option value="2027-01-02">2027년 1월 (작년문서)</option>
+          <option value="2027-02-02">2027년 2월 (작년문서)</option>
+          <option value="2027-03-03">2027년 3월 (작년문서)</option>
+          <option value="2027-04-01">2027년 4월 (작년문서)</option>
+          <option value="2027-05-06">2027년 5월 (작년문서)</option>
+          <option value="2027-06-01">2027년 6월 (작년문서)</option>
+          <option value="2027-07-01">2027년 7월 (작년문서)</option>
+          <option value="2027-08-03">2027년 8월 (작년문서)</option>
+          <option value="2027-09-02">2027년 9월 (작년문서)</option>
+          <option value="2027-10-02">2027년 10월 (작년문서)</option>
+          <option value="2027-11-03">2027년 11월 (작년문서)</option>
+          <option value="2027-12-01">2027년 12월 (작년문서)</option>
+        </select>
+        <button class="btn" onclick="togglePanel('bulkPanel')">📋 여러 줄 붙여넣기</button>
+        <button class="btn" onclick="togglePanel('backupPanel')">💾 백업</button>
+      </div>
+    </div>
+
+    <div class="card bulk-panel" id="bulkPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:13px;">K-에듀파인 목록 여러 줄 붙여넣기</strong>
+        <button class="icon-btn" onclick="togglePanel('bulkPanel')">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+        날짜(예: 2026-12-18, 12/18)가 있는 줄은 그 날짜 칸에 들어가고, 날짜가 없으면 선택한 날짜(<span id="bulkTargetLabel"></span>)에 들어갑니다.
+      </p>
+      <textarea id="bulkText" class="textarea" placeholder="2026-12-18 산업안전보건 자체점검 결과 보고&#10;2027-01-10 방과후강사 원천징수 신고"></textarea>
+      <div style="text-align:right;">
+        <button class="btn btn-primary" onclick="addBulk()">달력에 일괄 등록</button>
+      </div>
+    </div>
+
+    <div class="card bulk-panel" id="backupPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:13px;">백업·복원</strong>
+        <button class="icon-btn" onclick="togglePanel('backupPanel')">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+        체크·메모·직접 추가한 일정은 이 브라우저(이 기기)에만 저장됩니다. 기기를 바꾸거나 지우기 전에 JSON으로 받아 두세요.
+      </p>
+      <div class="bk-row">
+        <button class="btn" onclick="exportJSON()">⬇️ JSON 내보내기</button>
+        <button class="btn" onclick="exportCSV()">⬇️ CSV 내보내기 (현재 목록)</button>
+        <button class="btn" onclick="document.getElementById('importFile').click()">⬆️ JSON 불러오기</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
+      </div>
+      <div id="deletedBox"></div>
+    </div>
+
+    <div class="card toolbar">
+      <div class="tabs">
+        <button class="tab active" id="tabCalendar" onclick="setView('calendar')">📅 달력</button>
+        <button class="tab" id="tabList" onclick="setView('list')">📋 목록·검색</button>
+      </div>
+      <div class="searchrow">
+        <input id="searchInput" class="input" type="search" placeholder="업무 검색 (예: 물품, 수의계약, 연말정산)" oninput="onSearch(this.value)">
+        <button class="btn" id="filterBtn" onclick="toggleFilters()">필터</button>
+      </div>
+      <div id="filterBox">
+        <div class="filters" id="sourceChips"></div>
+        <div class="filters" id="catChips"></div>
+        <div style="text-align:right; margin-top:4px;">
+          <button class="btn" onclick="resetFilters()">필터 초기화</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="calendarView">
+      <div class="layout">
+        <div class="card">
+          <div class="cal-head">
+            <div class="cal-title" id="calTitle">2026년 12월</div>
+            <div class="cal-nav">
+              <button class="btn" onclick="moveMonth(-1)">◀ 이전</button>
+              <button class="btn" onclick="moveMonth(1)">다음 ▶</button>
+            </div>
+          </div>
+          <div class="monthly-important" id="monthlyImportant"></div>
+          <div class="weekdays">
+            <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="side-head">
+            <div class="side-date" id="sideDateLabel">-</div>
+            <div class="side-count" id="sideCountLabel">0건</div>
+          </div>
+
+          <div class="input-box">
+            <div class="input-row">
+              <select id="newCat" class="select">
+                <option value="회계·세무">회계·세무</option>
+                <option value="계약·채용">계약·채용</option>
+                <option value="시설·안전">시설·안전</option>
+                <option value="교직원·여비">교직원·여비</option>
+                <option value="일반행정">일반행정</option>
+              </select>
+              <input id="newTitle" class="input" type="text" placeholder="이 날짜에 할 업무 입력...">
+            </div>
+            <input id="newNote" class="input" type="text" placeholder="기한·비고 (선택)">
+            <div class="input-foot">
+              <label class="chkline">
+                <input type="checkbox" id="newStar"> ⭐ 중요
+              </label>
+              <button class="btn btn-primary" onclick="addTaskForSelectedDate()">＋ 이 날짜에 추가</button>
+            </div>
+          </div>
+
+          <div class="task-list" id="dayTaskList"></div>
+        </div>
+      </div>
+
+      <div class="card monthly-card">
+        <div class="mhead">
+          <div class="mtitle">🔁 매월 반복 업무 <span class="mprog" id="mProg">0/0</span></div>
+          <div class="mnav">
+            <button class="btn" onclick="moveMonth(-1)">◀</button>
+            <span id="mMonthLabel">-</span>
+            <button class="btn" onclick="moveMonth(1)">▶</button>
+            <button class="btn" id="mToggleBtn" onclick="toggleMonthlyBody()">접기</button>
+          </div>
+        </div>
+        <p class="list-hint">편람 19-1의 ‘매월’ 22건입니다. 7일·22일, 12일·27일처럼 날짜가 둘인 항목은 각각 따로 체크합니다. 3번째 수요일은 그 달의 실제 날짜로 계산합니다.</p>
+        <div id="monthlyBody"></div>
+      </div>
+    </div>
+
+    <div id="listView" style="display:none">
+      <div class="card">
+        <div class="list-head">
+          <div class="cal-title" id="listTitle">-</div>
+          <div class="side-count" id="listCount">0건</div>
+        </div>
+        <div id="listBody" class="list-body"></div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <a class="prompt-link" href="prompt:만천초 행정실 업무 달력에 일정 추가하거나 정리해 줘">피클지농에게 업무 정리 맡기기</a>
+      <div class="madeby">만든이 이진홍&amp;피클 · 출처: 2027 학교행정 업무편람 19-1 교육행정 연간 업무표(편람 p.333~336)</div>
+    </div>
+  </div>
+
+  <div id="toast">저장됨</div>
+
+  <div class="modal" id="editModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalTitle">일정 수정</strong>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="field">
+        <label for="editDate">날짜</label>
+        <input type="date" id="editDate" class="input">
+      </div>
+      <div class="field">
+        <label for="editCat">구분</label>
+        <select id="editCat" class="select">
+          <option value="회계·세무">회계·세무</option>
+          <option value="계약·채용">계약·채용</option>
+          <option value="시설·안전">시설·안전</option>
+          <option value="교직원·여비">교직원·여비</option>
+          <option value="일반행정">일반행정</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="editTitle">업무</label>
+        <input type="text" id="editTitle" class="input">
+      </div>
+      <div class="field">
+        <label for="editNote">메모</label>
+        <textarea id="editNote" class="textarea"></textarea>
+      </div>
+      <label class="chkline"><input type="checkbox" id="editStar"> ⭐ 중요</label>
+      <label class="chkline" style="margin-top:6px;"><input type="checkbox" id="editDone"> ✅ 완료</label>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModal()">취소</button>
+        <button class="btn btn-primary" onclick="saveEdit()">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ------------------------------------------------------------ 기본 */
+    function getKstToday() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      const y = Number(parts.find(p => p.type === 'year').value);
+      const m = Number(parts.find(p => p.type === 'month').value);
+      const d = Number(parts.find(p => p.type === 'day').value);
+      return { year: y, month: m, day: d, str: `${y}-${pad2(m)}-${pad2(d)}` };
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    const TODAY_INFO = getKstToday();
+    const TODAY_STR = TODAY_INFO.str;
+    const WEEK_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+    const CATS = ['회계·세무', '계약·채용', '시설·안전', '교직원·여비', '일반행정'];
+
+    /* ------------------------------------------------------------ 편람 19-1 데이터 */
+    const HB_SOURCE_SHORT = '편람 19-1';
+    const HB_MONTHLY = [
+ {
+  "id": "hb_m_01",
+  "label": "월초",
+  "rule": {
+   "kind": "period",
+   "label": "월초"
+  },
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "학교장 업무추진비 사용내역 공개",
+  "desc": [
+   "100만원 이상 수의계약 내역 공개",
+   "전월분 현금출납부 등 회계장부 전산 출력물 결재, 전월분 지출 증빙서 편철"
+  ],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_02",
+  "label": "월초",
+  "rule": {
+   "kind": "period",
+   "label": "월초"
+  },
+  "unit": "인사",
+  "cat": "교직원·여비",
+  "title": "직장교육 실시",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_03",
+  "label": "월단위",
+  "rule": {
+   "kind": "period",
+   "label": "월단위"
+  },
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "신용카드 사용내역 보고(결재)",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_04",
+  "label": "1일",
+  "rule": {
+   "kind": "day",
+   "days": [
+    1
+   ]
+  },
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "직책급업무수행경비, 유지보수용역 기성금 등 집행",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_05",
+  "label": "4일",
+  "rule": {
+   "kind": "day",
+   "days": [
+    4
+   ]
+  },
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "K-클린재정 운영의 날",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_06",
+  "label": "4일",
+  "rule": {
+   "kind": "day",
+   "days": [
+    4
+   ]
+  },
+  "unit": "학교시설",
+  "cat": "시설·안전",
+  "title": "안전점검의 날",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_07",
+  "label": "4일",
+  "rule": {
+   "kind": "day",
+   "days": [
+    4
+   ]
+  },
+  "unit": "산업안전보건",
+  "cat": "시설·안전",
+  "title": "안전보건 체크리스트를 활용한 자체점검 실시(내부결재)",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_08",
+  "label": "5일",
+  "rule": {
+   "kind": "day",
+   "days": [
+    5
+   ]
+  },
+  "unit": "보수 및 복무",
+  "cat": "교직원·여비",
+  "title": "초·중학교 교직원 급여 변동자료 보고(교육지원청) 및 나이스 초과 근무 확인(학교)",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_09",
+  "label": "5일",
+  "rule": {
+   "kind": "day",
+   "days": [
+    5
+   ]
+  },
+  "unit": "세입",
+  "cat": "회계·세무",
+  "title": "교특회계 세입징수보고",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_10",
+  "label": "7일, 22일",
+  "rule": {
+   "kind": "day",
+   "days": [
+    7,
+    22
+   ]
+  },
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "유류카드 이용 대금 지출",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_11",
+  "label": "8일",
+  "rule": {
+   "kind": "day",
+   "days": [
+    8
+   ]
+  },
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "교직원 급여작업, NEIS 실적 이력 생성(고·특수학교)",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_12",
+  "label": "10일",
+  "rule": {
+   "kind": "day",
+   "days": [
+    10
+   ]
+  },
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "원천징수이행상황 신고(홈택스 신고-세무서)",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_13",
+  "label": "10일",
+  "rule": {
+   "kind": "day",
+   "days": [
+    10
+   ]
+  },
+  "unit": "교육공무직원 등",
+  "cat": "교직원·여비",
+  "title": "계약제교원·지방공무원 대체인력 인건비 신청(자료집계), 4대보험료 납부",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_14",
+  "label": "12일, 27일",
+  "rule": {
+   "kind": "day",
+   "days": [
+    12,
+    27
+   ]
+  },
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "신용카드 이용 대금 지출",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_15",
+  "label": "3번째 수요일",
+  "rule": {
+   "kind": "nth",
+   "nth": 3,
+   "wd": 3
+  },
+  "unit": "보안",
+  "cat": "시설·안전",
+  "title": "사이버·보안진단의 날 실시",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_16",
+  "label": "월중",
+  "rule": {
+   "kind": "period",
+   "label": "월중"
+  },
+  "unit": "보안",
+  "cat": "시설·안전",
+  "title": "제한구역 및 통제구역 내 출입통제대장 작성",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_17",
+  "label": "월중",
+  "rule": {
+   "kind": "period",
+   "label": "월중"
+  },
+  "unit": "교육공무직원 등",
+  "cat": "교직원·여비",
+  "title": "사회복무요원 교육",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_18",
+  "label": "월중",
+  "rule": {
+   "kind": "period",
+   "label": "월중"
+  },
+  "unit": "산업안전보건",
+  "cat": "시설·안전",
+  "title": "안전보건협의회 구성 및 운영 (※ 제외: 30일 이내 일시적 작업 및 연간 60일 이하 작업)",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_19",
+  "label": "분기",
+  "rule": {
+   "kind": "period",
+   "label": "분기"
+  },
+  "unit": "산업안전보건",
+  "cat": "시설·안전",
+  "title": "합동안전보건점검일지 작성",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_20",
+  "label": "반기",
+  "rule": {
+   "kind": "period",
+   "label": "반기"
+  },
+  "unit": "산업안전보건",
+  "cat": "시설·안전",
+  "title": "관리감독자의 업무수행 평가 및 관리(별도 안내)",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_21",
+  "label": "반기",
+  "rule": {
+   "kind": "period",
+   "label": "반기"
+  },
+  "unit": "산업안전보건",
+  "cat": "시설·안전",
+  "title": "중대산업재해 대비 훈련교육 실시",
+  "desc": [],
+  "note": "",
+  "page": 333
+ },
+ {
+  "id": "hb_m_22",
+  "label": "반기",
+  "rule": {
+   "kind": "period",
+   "label": "반기"
+  },
+  "unit": "산업안전보건",
+  "cat": "시설·안전",
+  "title": "안전보건 확보를 위한 기준과 절차에 따른 이행 여부 점검 (별도 안내)",
+  "desc": [],
+  "note": "",
+  "page": 333
+ }
+];
+
+    const HB_MONTHS = [
+ {
+  "id": "hb_01_01",
+  "m": 1,
+  "label": "월초",
+  "day": 1,
+  "span": null,
+  "mid": false,
+  "unit": "인사",
+  "cat": "교직원·여비",
+  "title": "연간 직장훈련 계획 수립",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_02",
+  "m": 1,
+  "label": "1일",
+  "day": 1,
+  "span": null,
+  "mid": false,
+  "unit": "행정업무운영",
+  "cat": "일반행정",
+  "title": "단위과제카드 등록",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_03",
+  "m": 1,
+  "label": "10일",
+  "day": 10,
+  "span": null,
+  "mid": false,
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "근로소득(일용근로소득 제외) 제출 (전년도 7월~12월 지급분)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_04",
+  "m": 1,
+  "label": "10일~20일",
+  "day": 10,
+  "span": 20,
+  "mid": false,
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "연말정산 근로소득공제신고서 취합",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_05",
+  "m": 1,
+  "label": "10일~25일",
+  "day": 10,
+  "span": 25,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교회계 가결산 작업(순세계잉여금, 보조금사용 잔액, 이월금 정리)",
+  "desc": [
+   "학교회계 본예산안 편성 및 확정",
+   "※ 정리추경 편성은 통상적으로 본예산안 심의 일정과 동일하게 진행되므로 별도로 명시 하지 않음"
+  ],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_06",
+  "m": 1,
+  "label": "20일",
+  "day": 20,
+  "span": null,
+  "mid": false,
+  "unit": "세입",
+  "cat": "회계·세무",
+  "title": "12월 31일까지 수납된 교특회계 수입금에 대해 도금고 납부 마감",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_07",
+  "m": 1,
+  "label": "20일",
+  "day": 20,
+  "span": null,
+  "mid": false,
+  "unit": "공유재산",
+  "cat": "회계·세무",
+  "title": "공유재산 증·감 보고(별도 공문시행)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_08",
+  "m": 1,
+  "label": "20일",
+  "day": 20,
+  "span": null,
+  "mid": false,
+  "unit": "학교시설",
+  "cat": "시설·안전",
+  "title": "안전관리세부집행계획 준비",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_09",
+  "m": 1,
+  "label": "25일",
+  "day": 25,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "매입처별 세금계산서합계표 제출(전년도 2기 확정분)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_10",
+  "m": 1,
+  "label": "25일",
+  "day": 25,
+  "span": null,
+  "mid": false,
+  "unit": "공유재산",
+  "cat": "회계·세무",
+  "title": "매출 부가가치세 신고",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_11",
+  "m": 1,
+  "label": "29일",
+  "day": 29,
+  "span": null,
+  "mid": false,
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "교직원 연말정산",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_12",
+  "m": 1,
+  "label": "29일",
+  "day": 29,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교회계 본예산안 학교운영위원회 제출 (회계연도 개시 30일 전까지)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_13",
+  "m": 1,
+  "label": "31일",
+  "day": 31,
+  "span": null,
+  "mid": false,
+  "unit": "물품",
+  "cat": "회계·세무",
+  "title": "정기재물조사(홀수 해 12월 31일을 기준으로 다음해 1월 중 실시) (별도 공문시행)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_01_14",
+  "m": 1,
+  "label": "31일",
+  "day": 31,
+  "span": null,
+  "mid": false,
+  "unit": "물품",
+  "cat": "회계·세무",
+  "title": "물품 정수책정(상반기_정기)(별도 공문시행)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_01",
+  "m": 2,
+  "label": "5일",
+  "day": 5,
+  "span": null,
+  "mid": false,
+  "unit": "물품관리",
+  "cat": "회계·세무",
+  "title": "물품수급관리계획 보고(별도 공문시행)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_02",
+  "m": 2,
+  "label": "10일",
+  "day": 10,
+  "span": null,
+  "mid": false,
+  "unit": "세입",
+  "cat": "회계·세무",
+  "title": "교특회계 당해연도 미수납금에 대한 이월결의(완료 기한일)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_03",
+  "m": 2,
+  "label": "17일",
+  "day": 17,
+  "span": null,
+  "mid": false,
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "연말정산 관련 자료 세무서 제출",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_04",
+  "m": 2,
+  "label": "20일",
+  "day": 20,
+  "span": null,
+  "mid": false,
+  "unit": "물품",
+  "cat": "회계·세무",
+  "title": "물품증감 및 현재액 보고서 제출(별도 공문시행)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_05",
+  "m": 2,
+  "label": "20일",
+  "day": 20,
+  "span": null,
+  "mid": false,
+  "unit": "학교시설",
+  "cat": "시설·안전",
+  "title": "각종 시설물 유지보수 계약 체결(당직, 소방, 전기 등)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_06",
+  "m": 2,
+  "label": "23일",
+  "day": 23,
+  "span": null,
+  "mid": false,
+  "unit": "학교발전기금",
+  "cat": "회계·세무",
+  "title": "발전기금 운용계획 수립",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_07",
+  "m": 2,
+  "label": "23일",
+  "day": 23,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교운영위원회 학교회계 본예산안 심의 및 심의 결과 학교장 통보(회계연도 개시 5일 전까지)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_08",
+  "m": 2,
+  "label": "28일",
+  "day": 28,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교회계 본예산 확정(학교장)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_09",
+  "m": 2,
+  "label": "28일",
+  "day": 28,
+  "span": null,
+  "mid": false,
+  "unit": "학교발전기금",
+  "cat": "회계·세무",
+  "title": "학교발전기금 출납폐쇄",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_10",
+  "m": 2,
+  "label": "20~28일경",
+  "day": 20,
+  "span": 28,
+  "mid": false,
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "건강보험정산을 위한 급여총액신고(교육공무직원 등)",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_11",
+  "m": 2,
+  "label": "20~28일경",
+  "day": 20,
+  "span": 28,
+  "mid": false,
+  "unit": "교육공무직원 등",
+  "cat": "교직원·여비",
+  "title": "교육공무직·특수운영직군 근무성적평가(하반기)",
+  "desc": [
+   "교육공무직 직종별 보수표 및 개인별 연차일수 통보(서면)"
+  ],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_12",
+  "m": 2,
+  "label": "월말",
+  "day": "last",
+  "span": null,
+  "mid": false,
+  "unit": "행정업무운영",
+  "cat": "일반행정",
+  "title": "기록물 정리",
+  "desc": [],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_02_13",
+  "m": 2,
+  "label": "월말",
+  "day": "last",
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교회계 간주처리 예산 편성 및 확정",
+  "desc": [],
+  "note": "해당학교",
+  "page": 334
+ },
+ {
+  "id": "hb_02_14",
+  "m": 2,
+  "label": "월말",
+  "day": "last",
+  "span": null,
+  "mid": false,
+  "unit": "학교운영위원회",
+  "cat": "일반행정",
+  "title": "학교운영위원회규정 정비",
+  "desc": [
+   "학교운영위원회 구성 계획 수립 및 홍보(2월말∼3월초)"
+  ],
+  "note": "",
+  "page": 334
+ },
+ {
+  "id": "hb_03_01",
+  "m": 3,
+  "label": "1일",
+  "day": 1,
+  "span": null,
+  "mid": false,
+  "unit": "물품",
+  "cat": "회계·세무",
+  "title": "분임물품출납원 임명",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_02",
+  "m": 3,
+  "label": "1일",
+  "day": 1,
+  "span": null,
+  "mid": false,
+  "unit": "복무·보수",
+  "cat": "교직원·여비",
+  "title": "전·출입자 관리 (급여관련/비상연락망 정비/공무원증 회수 및 발급 등)",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_03",
+  "m": 3,
+  "label": "1일",
+  "day": 1,
+  "span": null,
+  "mid": false,
+  "unit": "세입세출외현금",
+  "cat": "회계·세무",
+  "title": "전회계연도 잔액 이월 처리",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_04",
+  "m": 3,
+  "label": "2일",
+  "day": 2,
+  "span": null,
+  "mid": false,
+  "unit": "학교시설",
+  "cat": "시설·안전",
+  "title": "실별 안전관리책임자 지정, 소방계획서 보완 및 작성",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_05",
+  "m": 3,
+  "label": "2일",
+  "day": 2,
+  "span": null,
+  "mid": false,
+  "unit": "교육급여",
+  "cat": "일반행정",
+  "title": "교육급여 및 교육비 지원 신청 안내장 발송",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_06",
+  "m": 3,
+  "label": "5일",
+  "day": 5,
+  "span": null,
+  "mid": false,
+  "unit": "세입",
+  "cat": "회계·세무",
+  "title": "저소득층 학비지원 및 중식지원자 신청(당해연도 지침에 의함)",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_07",
+  "m": 3,
+  "label": "10일",
+  "day": 10,
+  "span": null,
+  "mid": false,
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "4대보험 취득 신고(교육공무직원 등)",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_08",
+  "m": 3,
+  "label": "10일",
+  "day": 10,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교회계 본예산서 공개(예산 확정 후 10일 이내)",
+  "desc": [
+   "학교참여예산제 본예산 반영사항 공개(예산 확정 후 7일 이내)"
+  ],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_09",
+  "m": 3,
+  "label": "14일",
+  "day": 14,
+  "span": null,
+  "mid": false,
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "인사이동 교육공무직 산재보험 근로자 전근신고 (전입기관에서 신고, 전보일로부터 14일 이내)",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_10",
+  "m": 3,
+  "label": "15일",
+  "day": 15,
+  "span": null,
+  "mid": false,
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "고용·산재보험 전년도 보수총액 신고(교육공무직원 등)",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_11",
+  "m": 3,
+  "label": "20일",
+  "day": 20,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "학교회계 세입·세출 출납폐쇄",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_12",
+  "m": 3,
+  "label": "20일",
+  "day": 20,
+  "span": null,
+  "mid": false,
+  "unit": "학교발전기금",
+  "cat": "회계·세무",
+  "title": "학교발전기금 결산",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_13",
+  "m": 3,
+  "label": "21일까지",
+  "day": 21,
+  "span": null,
+  "mid": false,
+  "unit": "학교운영위원회",
+  "cat": "일반행정",
+  "title": "학부모위원 및 교원위원 선출",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_14",
+  "m": 3,
+  "label": "23일",
+  "day": 23,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교회계 예산편성 결과 보고(학교장→관할청)",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_15",
+  "m": 3,
+  "label": "31일까지",
+  "day": 31,
+  "span": null,
+  "mid": false,
+  "unit": "학교운영위원회",
+  "cat": "일반행정",
+  "title": "지역위원 선출",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_16",
+  "m": 3,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "민원·정보공개",
+  "cat": "일반행정",
+  "title": "행정정보공표목록 공개",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_17",
+  "m": 3,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "교육공무직원 등",
+  "cat": "교직원·여비",
+  "title": "사회복무요원 관찰 및 면담기록 관리",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_18",
+  "m": 3,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "전년도 4분기 학교예산 집행내역 공개",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_03_19",
+  "m": 3,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "학교발전기금",
+  "cat": "회계·세무",
+  "title": "전년도 4분기 발전기금 접수 및 집행내역 공개",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_04_01",
+  "m": 4,
+  "label": "10일",
+  "day": 10,
+  "span": null,
+  "mid": false,
+  "unit": "학교발전기금",
+  "cat": "회계·세무",
+  "title": "학교발전기금 결산 관할청 보고",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_04_02",
+  "m": 4,
+  "label": "15일까지",
+  "day": 15,
+  "span": null,
+  "mid": false,
+  "unit": "학교운영위원회",
+  "cat": "일반행정",
+  "title": "위원장 및 부위원장 선출",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_04_03",
+  "m": 4,
+  "label": "17일",
+  "day": 17,
+  "span": null,
+  "mid": false,
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "건강보험, 노인장기요양보험, 고용보험 정산보험료 반영",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_04_04",
+  "m": 4,
+  "label": "25일",
+  "day": 25,
+  "span": null,
+  "mid": false,
+  "unit": "공유재산",
+  "cat": "회계·세무",
+  "title": "매출 부가가치세 신고",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_04_05",
+  "m": 4,
+  "label": "30일",
+  "day": 30,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교회계 결산서 작성 및 학교운영위원회 제출 (회계연도 종료 후 2월 이내)",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_04_06",
+  "m": 4,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "보안",
+  "cat": "시설·안전",
+  "title": "보안업무 추진계획 수립 (강원특별자치도교육청 보안업무추진계획 시달 후)",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_05_01",
+  "m": 5,
+  "label": "30일",
+  "day": 30,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교운영위원회 학교회계 결산서 심의 및 학교장 통보 (회계연도 종료 후 3월 이내)",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_05_02",
+  "m": 5,
+  "label": "31일까지",
+  "day": 31,
+  "span": null,
+  "mid": false,
+  "unit": "행정업무운영",
+  "cat": "일반행정",
+  "title": "기록물 생산현황 보고",
+  "desc": [],
+  "note": "",
+  "page": 335
+ },
+ {
+  "id": "hb_06_01",
+  "m": 6,
+  "label": "10일",
+  "day": 10,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교회계 결산서 공개(결산 확정 후 10일 이내)",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_06_02",
+  "m": 6,
+  "label": "30일",
+  "day": 30,
+  "span": null,
+  "mid": false,
+  "unit": "학교시설",
+  "cat": "시설·안전",
+  "title": "소방시설 종합정밀점검 실시(건축물 사용승인일: 1월~6월)",
+  "desc": [
+   "※ 7월~12월: 사용승인일이 속하는 달의 말일까지 점검 실시",
+   "※ 점검결과보고서 제출: 15일 이내"
+  ],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_06_03",
+  "m": 6,
+  "label": "30일",
+  "day": 30,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "상반기 상품권 구매·사용 내역 공개",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_06_04",
+  "m": 6,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "교육공무직원 등",
+  "cat": "교직원·여비",
+  "title": "사회복무요원 관찰 및 면담기록 관리",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_06_05",
+  "m": 6,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "1분기 학교회계예산 집행내역 공개",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_06_06",
+  "m": 6,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "학교발전기금",
+  "cat": "회계·세무",
+  "title": "1분기 발전기금 접수 및 집행내역 공개",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_07_01",
+  "m": 7,
+  "label": "10일",
+  "day": 10,
+  "span": null,
+  "mid": false,
+  "unit": "보수",
+  "cat": "회계·세무",
+  "title": "근로소득(일용근로소득 제외) 제출",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_07_02",
+  "m": 7,
+  "label": "25일",
+  "day": 25,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "매입처별 세금계산서합계표 제출(1기 확정분)",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_07_03",
+  "m": 7,
+  "label": "25일",
+  "day": 25,
+  "span": null,
+  "mid": false,
+  "unit": "공유재산",
+  "cat": "회계·세무",
+  "title": "매출 부가가치세 신고",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_07_04",
+  "m": 7,
+  "label": "31일",
+  "day": 31,
+  "span": null,
+  "mid": false,
+  "unit": "물품",
+  "cat": "회계·세무",
+  "title": "물품 정수책정(하반기_정기) (별도 공문시행)",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_08_01",
+  "m": 8,
+  "label": "10일",
+  "day": 10,
+  "span": null,
+  "mid": false,
+  "unit": "공유재산",
+  "cat": "회계·세무",
+  "title": "공유재산 실태조사 실시(별도 공문시행)",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_08_02",
+  "m": 8,
+  "label": "20~31일경",
+  "day": 20,
+  "span": 31,
+  "mid": false,
+  "unit": "교육공무직원 등",
+  "cat": "교직원·여비",
+  "title": "교육공무직·특수운영직군 근무성적평가(상반기)",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_09_01",
+  "m": 9,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "2분기 학교회계 예산 집행내역 공개",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_09_02",
+  "m": 9,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "학교발전기금",
+  "cat": "회계·세무",
+  "title": "2분기 학교발전기금 접수 및 집행내역 공개",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_10_01",
+  "m": 10,
+  "label": "25일",
+  "day": 25,
+  "span": null,
+  "mid": false,
+  "unit": "공유재산",
+  "cat": "회계·세무",
+  "title": "매출 부가가치세 신고",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_11_01",
+  "m": 11,
+  "label": "25일",
+  "day": 25,
+  "span": null,
+  "mid": false,
+  "unit": "공유재산",
+  "cat": "회계·세무",
+  "title": "한국교육시설안전원 정기가입자료 제출(별도 공문시행)",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_11_02",
+  "m": 11,
+  "label": "30일",
+  "day": 30,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교회계 예산편성 기본지침 시달(교육감)",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_12_01",
+  "m": 12,
+  "label": "10일~20일",
+  "day": 10,
+  "span": 20,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교회계 본예산 편성 교육 및 예산요구서 취합",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_12_02",
+  "m": 12,
+  "label": "21일~30일",
+  "day": 21,
+  "span": 30,
+  "mid": false,
+  "unit": "학교회계 예결산",
+  "cat": "회계·세무",
+  "title": "학교회계 본예산 편성안 조정회의",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_12_03",
+  "m": 12,
+  "label": "30일",
+  "day": 30,
+  "span": null,
+  "mid": false,
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "하반기 상품권 구매·사용 내역 공개",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_12_04",
+  "m": 12,
+  "label": "30일",
+  "day": 30,
+  "span": null,
+  "mid": false,
+  "unit": "학교시설",
+  "cat": "시설·안전",
+  "title": "다음년도 소방계획서 작성",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_12_05",
+  "m": 12,
+  "label": "31일",
+  "day": 31,
+  "span": null,
+  "mid": false,
+  "unit": "세입",
+  "cat": "회계·세무",
+  "title": "학교 교특회계 통장의 수입금 마감(출납폐쇄기한)",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_12_06",
+  "m": 12,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "학교회계 지출",
+  "cat": "회계·세무",
+  "title": "3분기 학교회계 예산 집행내역 공개",
+  "desc": [],
+  "note": "",
+  "page": 336
+ },
+ {
+  "id": "hb_12_07",
+  "m": 12,
+  "label": "월중",
+  "day": 15,
+  "span": null,
+  "mid": true,
+  "unit": "학교발전기금",
+  "cat": "회계·세무",
+  "title": "3분기 학교발전기금 접수 및 집행내역 공개",
+  "desc": [],
+  "note": "",
+  "page": 336
+ }
+];
+
+
+    /* ------------------------------------------------------------ 기본·전년도 업무 (기존 앱과 동일) */
+const BASE_TASKS = [
+      { id: 'b12_1', date: '2026-12-18', cat: '시설·안전', title: '산업안전보건 자체점검표 취합 (12월분)', note: 'safety-checklist 웹앱 6개 직종 탭 확인 후 A4 세로 PDF 출력', star: true },
+      { id: 'b12_2', date: '2026-12-22', cat: '회계·세무', title: '12월 방과후·늘봄 강사료 지급 및 세금 정리', note: 'tax-manager 웹앱(2026년 12월 시트) 소득세 3%·지방소득세 10% 확인', star: true },
+      { id: 'b12_3', date: '2026-12-24', cat: '회계·세무', title: '연말정산 기초자료 안내 및 서류 취합 준비', note: '교직원·교육공무직 대상 일정 안내', star: false },
+      { id: 'b12_4', date: '2026-12-29', cat: '교직원·여비', title: '연말 국내·관외출장 여비 정산 마감', note: 'travel-settlement / chuncheon-travel 확인 및 품의·지출 완료', star: false },
+      { id: 'b12_5', date: '2026-12-15', cat: '시설·안전', title: '동절기 시설·BTL 수리 및 동파 예방 점검', note: 'mancheon-repair 보드 미처리 건 점검', star: false },
+
+      { id: 'b1_1', date: '2027-01-10', cat: '회계·세무', title: '1월 강사료 원천징수 신고·납부 (12월 지급분)', note: '매월 10일 기한 엄수', star: true },
+      { id: 'b1_2', date: '2027-01-15', cat: '회계·세무', title: '전년도 학교회계 세출 집행 마감 및 이월 정리', note: '불용액 최소화·명시/사고이월 점검', star: true },
+      { id: 'b1_3', date: '2027-01-20', cat: '회계·세무', title: '교직원 연말정산 간소화 자료 접수 및 검토', note: '나이스 연말정산 일정 확인', star: false },
+      { id: 'b1_4', date: '2027-01-25', cat: '시설·안전', title: '겨울방학 중 시설 보수·환경개선 공사 점검', note: '방학 기간 내 작업 완료 여부 확인', star: false },
+      { id: 'b1_5', date: '2027-01-31', cat: '회계·세무', title: '근로소득 간이지급명세서 제출 (반기별 · 국세청홈택스)', note: '1월·7월 반기 신고', star: true },
+
+      // 2026년 1월 문서등록대장 → 2027년 1월 반영 (비슷한 건 통합, 작년문서 표시)
+      { id: 'k01_1', date: '2027-01-02', cat: '회계·세무', title: '2026년 12월 학교발전기금 현금출납부 보고', note: '학교발전기금조성및활동 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k01_2', date: '2027-01-06', cat: '회계·세무', title: '학교운영위원회 심의 안건(학교발전기금 운용계획 변경) 제출', note: '학교발전기금조성및활동 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k01_3', date: '2027-01-07', cat: '계약·채용', title: '채용·용역 계약서 편철 (방과후강사·학교회계직원·용역)', note: '계약사무관리 · 비전자 · 기존 4건 통합', star: false, lastYear: true },
+      { id: 'k01_7', date: '2027-01-09', cat: '시설·안전', title: '채용 예정 강사 성범죄·아동학대 전력 조회', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k01_8', date: '2027-01-14', cat: '계약·채용', title: '늘봄학교 외부·연계형 강사 계약 체결', note: '계약사무관리 · 전자 · 외부강사/연계형 통합', star: true, lastYear: true },
+      { id: 'k01_10', date: '2027-01-14', cat: '일반행정', title: '2027년도 직장교육 실시 계획 수립', note: '교직원연수교육훈련관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k01_11', date: '2027-01-14', cat: '시설·안전', title: '채용예정강사 성범죄·아동학대 전력 조회 결과 보고', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k01_12', date: '2027-01-15', cat: '일반행정', title: '청렴 문자(SMS) 메시지 발송', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k01_13', date: '2027-01-15', cat: '일반행정', title: '2027.3.1.자 교육공무직 전보내신서 제출', note: '교육행정서무관리 · 전자 · 춘천교육지원청', star: true, lastYear: true },
+      { id: 'k01_14', date: '2027-01-20', cat: '시설·안전', title: '아동스쿨존지킴이·늘봄 대체인력 성범죄·아동학대 전력 조회', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k01_16', date: '2027-01-21', cat: '시설·안전', title: '아동스쿨존지킴이·늘봄 대체인력 전력 조회 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k01_18', date: '2027-01-27', cat: '계약·채용', title: '폐식용유 처리 위탁 용역 계약 체결', note: '계약사무관리 · 전자 · 1/27·1/30 2건 통합', star: true, lastYear: true },
+      { id: 'k01_19', date: '2027-01-28', cat: '계약·채용', title: '정수기 유지관리 용역 계약 체결', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k01_20', date: '2027-01-29', cat: '계약·채용', title: '교내 용역업체 인력 성범죄·아동학대 전력 조회', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k01_21', date: '2027-01-29', cat: '계약·채용', title: '학내망 및 정보화기기 유지관리용역 계약 체결', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k01_22', date: '2027-01-30', cat: '계약·채용', title: '교내 용역업체 인력 성범죄·아동학대 전력 조회 결과 보고', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+
+      { id: 'b2_1', date: '2027-02-10', cat: '회계·세무', title: '원천징수세액 이행상황신고서 제출', note: '매월 10일 기한', star: true },
+      { id: 'b2_2', date: '2027-02-12', cat: '회계·세무', title: '신학년도 학교회계 본예산 편성 및 학운위 심의', note: '부서별 예산 요구 취합 및 K-에듀파인 편성', star: true },
+      { id: 'b2_3', date: '2027-02-19', cat: '계약·채용', title: '신학년도 계약제 교직원 채용 및 근로계약 작성', note: '계약제 교직원 채용내역 양식(hwpx/웹앱) 정리', star: true },
+      { id: 'b2_4', date: '2027-02-24', cat: '계약·채용', title: '2026 강원 늘봄학교 위·수탁 계약 및 서류 24종 취합', note: '늘봄 계약서 작성기로 개인/업체 서류 일괄 출력', star: true },
+      { id: 'b2_5', date: '2027-02-26', cat: '교직원·여비', title: '신학년도 교직원 차량현황·비상연락망 명부 갱신', note: '전입·전출 교직원 반영 (비공개 시트 수정)', star: false },
+      { id: 'b2_6', date: '2027-02-16', cat: '일반행정', title: '교육과정 함께 만들기', note: '2/16~2/17 (2일간)', star: false },
+      { id: 'b2_7', date: '2027-02-17', cat: '일반행정', title: '교육과정 함께 만들기', note: '2/16~2/17 (2일간)', star: false },
+
+      // 2026년 2월 문서등록대장 → 2027년 2월 반영 (38건 → 비슷한 건 통합, 작년문서 표시)
+      { id: 'k02_1', date: '2027-02-02', cat: '회계·세무', title: '2027년 1월 학교발전기금 현금출납부 보고', note: '학교발전기금조성및활동 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k02_2', date: '2027-02-02', cat: '시설·안전', title: '은빛지킴이 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k02_3', date: '2027-02-02', cat: '계약·채용', title: '생활폐기물 수거 용역 계약 체결', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k02_4', date: '2027-02-03', cat: '회계·세무', title: '과세자료(국세청)·방과후강사 고용산재 월보수액 신고서 등 편철', note: '교육행정서무관리 · 비전자 · 3건 통합', star: true, lastYear: true },
+      { id: 'k02_5', date: '2027-02-03', cat: '시설·안전', title: '학생예술동아리 지도강사 성범죄·아동학대 전력 조회', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k02_6', date: '2027-02-04', cat: '계약·채용', title: '교장실 일간지 구독·기계설비 유지관리·예술동아리 강사 계약', note: '계약사무관리 · 전자 · 3건 통합', star: true, lastYear: true },
+      { id: 'k02_7', date: '2027-02-04', cat: '시설·안전', title: '교내 용역업체 인력 성범죄·아동학대 전력 조회 결과 보고', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k02_8', date: '2027-02-06', cat: '계약·채용', title: '학교급식물품 공급 계약·변경계약', note: '계약사무관리 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k02_9', date: '2027-02-06', cat: '시설·안전', title: '기계설비 유지관리 용역 성범죄·아동학대 전력 조회', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k02_10', date: '2027-02-09', cat: '시설·안전', title: '기계설비 결과보고·학폭경감/보결전담 강사 전력 조회·결과보고', note: '교육행정서무관리 · 전자 · 4건 통합', star: false, lastYear: true },
+      { id: 'k02_11', date: '2027-02-10', cat: '시설·안전', title: '보결전담·학폭경감 강사 결격사유 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k02_12', date: '2027-02-11', cat: '시설·안전', title: '강사(보결전담·학폭경감) 결격사유 전력 조회 결과 보고', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k02_13', date: '2027-02-12', cat: '시설·안전', title: '영어회화전문강사·스포츠강사 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k02_14', date: '2027-02-13', cat: '시설·안전', title: '기간제교사(보건) 결격사유·성범죄·아동학대 전력 조회', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k02_15', date: '2027-02-19', cat: '시설·안전', title: '기간제교사(보건) 결격·전력 조회 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k02_16', date: '2027-02-19', cat: '계약·채용', title: '보결전담강사·학폭업무경감 시간제 강사 채용 계약 체결', note: '계약사무관리 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k02_17', date: '2027-02-23', cat: '계약·채용', title: '기간제교원(보건) 채용 및 영어회화전문강사 재계약 체결', note: '계약사무관리 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k02_18', date: '2027-02-23', cat: '시설·안전', title: '기간제교사 결격사유·성범죄·아동학대 전력 조회', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k02_19', date: '2027-02-24', cat: '계약·채용', title: '기간제교사(3·4·5학년) 채용 계약 체결', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k02_20', date: '2027-02-25', cat: '회계·세무', title: '직장교육일지 및 학교발전기금 수입/지출 증빙서 편철', note: '비전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k02_21', date: '2027-02-27', cat: '시설·안전', title: '기간제교사 전력조회 결과보고 및 학교예술강사 전력조회', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k02_22', date: '2027-02-27', cat: '회계·세무', title: '학교발전기금 현금출납부 및 통합지출부 편철', note: '학교발전기금조성및활동 · 비전자 · 내부결재', star: false, lastYear: true },
+
+      { id: 'b3_1', date: '2027-03-04', cat: '시설·안전', title: '신학기 학교 안전점검 및 1분기 산업안전보건 점검', note: '새 학기 교실·시설 위험요인 확인', star: true },
+      { id: 'b3_2', date: '2027-03-10', cat: '회계·세무', title: '원천징수 신고 및 새 학기 강사 세무 시트 반영', note: 'tax-manager 신규 강사·단가 세팅', star: false },
+
+      // 2026년 3월 문서등록대장 → 2027년 3월 반영 (42건 → 비슷한 건 통합, 작년문서 표시)
+      { id: 'k03_1', date: '2027-03-03', cat: '회계·세무', title: '2027년 2월 학교발전기금 현금출납부 보고', note: '학교발전기금조성및활동 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k03_2', date: '2027-03-03', cat: '시설·안전', title: '학교예술강사·보건 신규교사·노인일자리 돌봄지원 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 5건 통합', star: false, lastYear: true },
+      { id: 'k03_3', date: '2027-03-05', cat: '계약·채용', title: '학교급식용 우유 구매(단가) 소액수의 견적제출 안내 공고', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k03_4', date: '2027-03-05', cat: '시설·안전', title: '노인일자리 도서관지원사업단 참여자 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k03_5', date: '2027-03-06', cat: '계약·채용', title: '계약제교원(전일제강사 3학년 1반) 채용 계약 체결', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k03_6', date: '2027-03-06', cat: '시설·안전', title: '기초학력·장애인지원·전일제강사·아동스쿨존지킴이 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 6건 통합', star: false, lastYear: true },
+      { id: 'k03_7', date: '2027-03-09', cat: '계약·채용', title: '계약제교원(전일제강사 3학년 1반) 채용 변경계약 체결', note: '계약사무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k03_8', date: '2027-03-09', cat: '시설·안전', title: '특수교육지원 자원봉사자·노인일자리 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k03_9', date: '2027-03-11', cat: '일반행정', title: '2027.3.1.자 전출 교육공무직 연차일수 통보', note: '교육행정서무관리 · 전자 · 전출교 발송', star: true, lastYear: true },
+      { id: 'k03_10', date: '2027-03-12', cat: '계약·채용', title: '학교급식용 우유 구매(단가) 소액수의 개찰 결과 보고', note: '계약사무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k03_11', date: '2027-03-13', cat: '계약·채용', title: '학교급식용 우유·늘봄 돌봄교실 간식 구입 계약 체결', note: '계약사무관리 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k03_12', date: '2027-03-16', cat: '회계·세무', title: '전년도 학교발전기금 조성 및 집행 현황 제출', note: '학교발전기금조성및활동 · 전자 · 춘천교육지원청', star: true, lastYear: true },
+      { id: 'k03_13', date: '2027-03-16', cat: '시설·안전', title: '특수교육 자원봉사·급식소 노인일자리·방과후강사 범죄경력 조회·결과보고', note: '교육행정서무관리 · 전자 · 3/16~17 4건 통합', star: false, lastYear: true },
+      { id: 'k03_14', date: '2027-03-17', cat: '시설·안전', title: '늘봄전담사 대체인력 성범죄·아동학대 전력 조회', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k03_15', date: '2027-03-18', cat: '회계·세무', title: '제1회 학교운영위원회 심의 안건(학교발전기금 결산) 제출', note: '학교발전기금조성및활동 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k03_16', date: '2027-03-18', cat: '일반행정', title: '계약제교원 임용서류 송부 (전출·타교)', note: '교육행정서무관리 · 전자 · 반곡초 발송', star: false, lastYear: true },
+      { id: 'k03_17', date: '2027-03-19', cat: '계약·채용', title: '근태관리 시스템 관리 용역 계약 체결', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k03_18', date: '2027-03-19', cat: '일반행정', title: '교육공무직·특수운영직군 연가일수 산출 및 통보서 내부결재 후 전달', note: '교육행정서무관리 · 전자 · 보수표/연차일수 통보 및 수정통보 통합', star: true, lastYear: true },
+      { id: 'k03_19', date: '2027-03-19', cat: '시설·안전', title: '늘봄전담사 대체인력 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k03_20', date: '2027-03-20', cat: '계약·채용', title: '늘봄학교 돌봄교실(1) 늘봄전담사 대체인력 채용 계약', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k03_21', date: '2027-03-20', cat: '시설·안전', title: '소프트웨어 교실 강사 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k03_22', date: '2027-03-23', cat: '일반행정', title: '교육공무직(늘봄전담사) 대체인력 임용현황 보고', note: '교육행정서무관리 · 전자 · 춘천교육지원청', star: true, lastYear: true },
+      { id: 'k03_23', date: '2027-03-27', cat: '일반행정', title: '계약제교원(종일제강사) 임용서류 송부', note: '교육행정서무관리 · 전자 · 동부초 발송', star: false, lastYear: true },
+
+      // 2026년 4월 문서등록대장 → 2027년 4월 반영 (31건 → 비슷한 건 통합, 작년문서 표시)
+      { id: 'k04_1', date: '2027-04-01', cat: '회계·세무', title: '2027년 3월 학교발전기금 현금출납부 보고', note: '학교발전기금조성및활동 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k04_2', date: '2027-04-01', cat: '시설·안전', title: '협력교사 성범죄·아동학대 전력 조회 (4/2 결과보고 포함)', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k04_3', date: '2027-04-02', cat: '시설·안전', title: '아동스쿨존지킴이 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k04_4', date: '2027-04-09', cat: '일반행정', title: '상반기 우수 교육공무직 연수 대상자 추천 명단 제출', note: '교육행정서무관리 · 전자 · 춘천교육지원청', star: true, lastYear: true },
+      { id: 'k04_5', date: '2027-04-13', cat: '일반행정', title: '계약제교원(종일제강사) 임용서류 송부', note: '교육행정서무관리 · 전자 · 춘천초 발송', star: false, lastYear: true },
+      { id: 'k04_6', date: '2027-04-15', cat: '시설·안전', title: '학생 약물 오남용 예방교육 강사 전력 조회 (4/16 결과보고 포함)', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k04_7', date: '2027-04-17', cat: '계약·채용', title: '계약제교원(전일제강사 3학년 3반) 채용 계약 체결', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k04_8', date: '2027-04-17', cat: '시설·안전', title: '전일제강사 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k04_9', date: '2027-04-20', cat: '시설·안전', title: '두드림 기초학력 강사 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k04_10', date: '2027-04-21', cat: '일반행정', title: '4월 직장교육 실시 (4/27 결과보고 포함)', note: '교직원연수교육훈련관리 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k04_11', date: '2027-04-23', cat: '시설·안전', title: '아동스쿨존지킴이 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k04_12', date: '2027-04-24', cat: '계약·채용', title: '두드림 기초학력 강사·전일제(변경)·시간강사(3-3) 채용 계약 결의', note: '계약사무관리 · 전자 · 3건 통합', star: true, lastYear: true },
+      { id: 'k04_13', date: '2027-04-27', cat: '시설·안전', title: '약물 오남용 예방교육 강사 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k04_14', date: '2027-04-28', cat: '시설·안전', title: '학교안전교육·체육대회 행사진행요원·협력교사(2차) 전력 조회·결과보고', note: '교육행정서무관리 · 전자 · 5건 통합', star: false, lastYear: true },
+      { id: 'k04_15', date: '2027-04-29', cat: '시설·안전', title: '늘봄학교 방과후강사 대체인력 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k04_16', date: '2027-04-30', cat: '계약·채용', title: '늘봄학교 방과후강사 대체인력 채용 계약 체결', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+
+      // 2026년 5월 문서등록대장 → 2027년 5월 반영 (20건 → 비슷한 건 통합, 작년문서 표시)
+      { id: 'k05_1', date: '2027-05-06', cat: '일반행정', title: '전일제 강사 채용관련 임용서류 송부', note: '교육행정서무관리 · 전자 · 호반초 발송', star: false, lastYear: true },
+      { id: 'k05_2', date: '2027-05-06', cat: '회계·세무', title: '2027년 4월 학교발전기금 현금출납부 보고', note: '학교발전기금조성및활동 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k05_3', date: '2027-05-08', cat: '회계·세무', title: '전년도 회계연도 학교발전기금 회계 결산자료 제출', note: '교육행정서무관리 · 전자 · 춘천교육지원청', star: true, lastYear: true },
+      { id: 'k05_4', date: '2027-05-11', cat: '시설·안전', title: '급식실 대체인력·전일제/평화만만체험강사 전력 조회·결과보고', note: '교육행정서무관리 · 전자 · 4건 통합', star: false, lastYear: true },
+      { id: 'k05_5', date: '2027-05-11', cat: '계약·채용', title: '식생활관 조리실무사 대체인력 채용 계약', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k05_6', date: '2027-05-12', cat: '계약·채용', title: '계약제교원(전일제강사 2학년 1반) 채용 계약 체결', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k05_7', date: '2027-05-14', cat: '일반행정', title: '5월 직장교육 실시 (5/26 결과보고 포함)', note: '교육행정서무관리 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k05_8', date: '2027-05-18', cat: '시설·안전', title: '만천 책사랑 축제 그림책 작가 강사 전력 조회 (5/19 결과보고 포함)', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k05_9', date: '2027-05-21', cat: '시설·안전', title: '조리실무사 대체인력 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k05_10', date: '2027-05-21', cat: '계약·채용', title: '식생활관 조리실무사 대체인력 채용 계약', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k05_11', date: '2027-05-22', cat: '시설·안전', title: '계약제교원(시간강사) 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k05_12', date: '2027-05-22', cat: '일반행정', title: '교육공무직(조리실무사) 대체인력 임용현황 보고 및 인건비 신청', note: '교육행정서무관리 · 전자 · 춘천교육지원청', star: true, lastYear: true },
+      { id: 'k05_13', date: '2027-05-28', cat: '계약·채용', title: '계약제교원(시간강사 6학년 과학) 채용 계약 체결', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+
+      // 2026년 6월 문서등록대장 → 2027년 6월 반영 (24건 → 비슷한 건 통합, 작년문서 표시)
+      { id: 'k06_1', date: '2027-06-01', cat: '회계·세무', title: '2027년 5월 학교발전기금 현금출납부 보고', note: '학교발전기금조성및활동 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k06_2', date: '2027-06-01', cat: '시설·안전', title: '기간제교사·전일제강사 결격사유 및 범죄전력 조회 (6/2 결과보고 포함)', note: '교육행정서무관리 · 전자 · 5건 통합', star: false, lastYear: true },
+      { id: 'k06_3', date: '2027-06-02', cat: '계약·채용', title: '전일제강사(2-3)·기간제교사(3-3) 채용 계약 체결', note: '계약사무관리 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k06_4', date: '2027-06-04', cat: '계약·채용', title: '식생활관 조리실무사 병가 연장 대체인력 채용 계약', note: '계약사무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k06_5', date: '2027-06-05', cat: '계약·채용', title: '조리실무사 대체인력 임용보고·인건비 신청 및 전일제강사(2-3) 연장계약', note: '계약사무관리 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k06_6', date: '2027-06-08', cat: '시설·안전', title: '두드림 원예강사·교직원 심폐소생술강사 전력 조회 (6/9 결과보고 포함)', note: '교육행정서무관리 · 전자 · 4건 통합', star: false, lastYear: true },
+      { id: 'k06_7', date: '2027-06-09', cat: '시설·안전', title: '특수교육지원 자원봉사·장애인식개선강사 전력 조회 (6/10 결과보고 포함)', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k06_8', date: '2027-06-15', cat: '계약·채용', title: '계약제교원(전일제강사 2-3) 채용 계약 및 전력 조회·결과보고', note: '계약·서무 · 전자 · 3건 통합', star: true, lastYear: true },
+      { id: 'k06_9', date: '2027-06-25', cat: '시설·안전', title: '국가근로장학생(하계방학) 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k06_10', date: '2027-06-25', cat: '계약·채용', title: '지방공무원(시설관리) 대체인력 채용 공고', note: '교육행정서무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k06_11', date: '2027-06-29', cat: '일반행정', title: '계약제교원 임용서류 송부', note: '교육행정서무관리 · 전자 · 서상초 발송', star: false, lastYear: true },
+
+      // 2026년 7월 문서등록대장 → 2027년 7월 반영 (21건 → 비슷한 건 통합, 작년문서 표시)
+      { id: 'k07_1', date: '2027-07-01', cat: '일반행정', title: '행정정보 공동이용 열람 권한 신청 및 7.1.자 비상연락망 정비', note: '교육행정서무관리 · 전자 · 7/2 수정 포함 3건 통합', star: false, lastYear: true },
+      { id: 'k07_2', date: '2027-07-01', cat: '회계·세무', title: '2027년 6월 학교발전기금 현금출납부 보고', note: '학교발전기금접수대장관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k07_3', date: '2027-07-03', cat: '시설·안전', title: '학생예술동아리 강사·원어민보조교사 성범죄·아동학대 전력 조회·결과', note: '교육행정서무관리 · 전자 · 춘천경찰서 포함 3건 통합', star: false, lastYear: true },
+      { id: 'k07_4', date: '2027-07-06', cat: '시설·안전', title: '7월 안전점검의 날 및 안전보건관리 자체점검 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k07_5', date: '2027-07-08', cat: '시설·안전', title: '사교육 부담 없는 지역 학교 멘토링 성범죄·아동학대 전력 조회·결과', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k07_6', date: '2027-07-09', cat: '계약·채용', title: '지방공무원(시설관리) 대체인력 채용 계약 및 전력 조회·결과', note: '교육행정서무관리 · 전자 · 3건 통합', star: true, lastYear: true },
+      { id: 'k07_7', date: '2027-07-09', cat: '일반행정', title: '7.9.자 비상연락망 정비 및 청소원 여름방학 출근 합의서 작성', note: '교육행정서무관리 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k07_8', date: '2027-07-13', cat: '계약·채용', title: '학생예술동아리 지도강사 계약 체결', note: '교육행정서무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k07_9', date: '2027-07-16', cat: '시설·안전', title: '교육공무직·특수운영직군 범죄전력 점검 명단 제출', note: '교육행정서무관리 · 전자 · 춘천교육지원청', star: true, lastYear: true },
+      { id: 'k07_10', date: '2027-07-21', cat: '계약·채용', title: '여름방학 중 늘봄(돌봄)학교 도시락 구매 계약 체결', note: '교육행정서무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k07_11', date: '2027-07-27', cat: '일반행정', title: '7월 직장교육 실시', note: '교육행정서무관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k07_12', date: '2027-07-30', cat: '시설·안전', title: '중대산업재해 발생시 대응 매뉴얼 수정', note: '산업안전보건관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'b7_1', date: '2027-07-31', cat: '회계·세무', title: '근로소득 간이지급명세서 제출 (반기별 · 국세청홈택스)', note: '1월·7월 반기 신고', star: true },
+
+      // 2026년 8월 문서등록대장 → 2027년 8월 반영 (30건 → 비슷한 건 통합, 작년문서 표시)
+      { id: 'k08_1', date: '2027-08-03', cat: '회계·세무', title: '2027년 7월 학교발전기금 현금출납부 보고', note: '학교발전기금접수대장관리 · 전자 · 내부결재', star: false, lastYear: true },
+      { id: 'k08_2', date: '2027-08-04', cat: '시설·안전', title: '8월 안전보건관리 자체점검 결과 보고', note: '교육행정서무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k08_3', date: '2027-08-04', cat: '일반행정', title: '하반기 우수 교육공무직 연수 대상자 추천 명단 제출', note: '교육행정서무관리 · 전자 · 춘천교육지원청', star: true, lastYear: true },
+      { id: 'k08_4', date: '2027-08-12', cat: '시설·안전', title: '생존수영강사 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k08_5', date: '2027-08-18', cat: '시설·안전', title: '현업근로자 근골격계질환 예방관리 지원 대상인원 제출', note: '산업안전보건관리 · 전자 · 춘천교육지원청', star: true, lastYear: true },
+      { id: 'k08_6', date: '2027-08-19', cat: '계약·채용', title: '생존수영 안전요원 채용 계약 및 범죄전력 조회·결과', note: '채용·서무 · 전자 · 3건 통합', star: true, lastYear: true },
+      { id: 'k08_7', date: '2027-08-20', cat: '일반행정', title: '계약제교원 임용서류 송부 (8/20 동부초·8/25 부안초·8/27 성덕초)', note: '교육행정서무관리 · 전자 · 타교 발송', star: false, lastYear: true },
+      { id: 'k08_8', date: '2027-08-21', cat: '시설·안전', title: '학교급식지원사업단 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k08_9', date: '2027-08-24', cat: '시설·안전', title: '성폭력 예방 교육 강사 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k08_10', date: '2027-08-25', cat: '시설·안전', title: '어린이 화장품 안전 사용 교육 강사 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k08_11', date: '2027-08-26', cat: '계약·채용', title: '학교폭력업무경감 시간제 강사 채용 계약 및 결격·전력 조회', note: '계약·서무 · 전자 · 4건 통합', star: true, lastYear: true },
+      { id: 'k08_12', date: '2027-08-28', cat: '시설·안전', title: '지역사람책(마을선생님) 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k08_13', date: '2027-08-31', cat: '시설·안전', title: '스쿨존지킴이·예술동아리·디지털미디어 예방강사 전력 조회·결과', note: '교육행정서무관리 · 전자 · 6건 통합', star: false, lastYear: true },
+
+      // 2026년 9월 문서등록대장 → 2027년 9월 반영 (26건 → 비슷한 건 통합, 작년문서 표시)
+      { id: 'k09_1', date: '2027-09-02', cat: '시설·안전', title: '만천초 위험성평가 실시', note: '산업안전보건관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k09_2', date: '2027-09-03', cat: '시설·안전', title: '청소년 디지털 AI 시민성 교육 강사 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k09_3', date: '2027-09-04', cat: '시설·안전', title: '9월 안전보건관리 자체점검 결과 보고', note: '교육행정서무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k09_4', date: '2027-09-11', cat: '시설·안전', title: '교내 체험학습(오감놀이터) 강사 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k09_5', date: '2027-09-14', cat: '계약·채용', title: '계약제교원(전일제강사 1-4) 채용 계약·전력 조회 및 임용서류 송부', note: '계약·서무 · 전자 · 오동초 발송 포함 4건 통합', star: true, lastYear: true },
+      { id: 'k09_6', date: '2027-09-16', cat: '시설·안전', title: '만천초 위험성평가 보고서 및 감소대책 계획 수립', note: '산업안전보건관리 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k09_7', date: '2027-09-21', cat: '시설·안전', title: '책사랑 축제 강사 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k09_8', date: '2027-09-22', cat: '시설·안전', title: '위험성평가 감소대책 수립 및 실행 완료 보고', note: '산업안전보건관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k09_9', date: '2027-09-28', cat: '시설·안전', title: '학부모회 쿠킹클래스 강사 성범죄·아동학대 전력 조회·결과', note: '교육행정서무관리 · 전자 · 9/28~30 4건 통합', star: false, lastYear: true },
+      { id: 'k09_10', date: '2027-09-29', cat: '일반행정', title: '육아기 근로시간 단축 승인 신청 및 산업안전보건위 결과 회람', note: '서무·안전 · 전자 · 2건 통합', star: true, lastYear: true },
+      { id: 'k09_11', date: '2027-09-29', cat: '일반행정', title: '계약제교원(종일제·시간강사) 임용서류 송부', note: '교육행정서무관리 · 전자 · 9/29 신동초·9/30 봉의중 통합', star: false, lastYear: true },
+      { id: 'k09_12', date: '2027-09-30', cat: '시설·안전', title: '기간제교사 결격사유·범죄 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 3건 통합', star: false, lastYear: true },
+
+      // 2026년 10월 문서등록대장 → 2027년 10월 반영 (21건 → 비슷한 건 통합, 작년문서 표시)
+      { id: 'k10_1', date: '2027-10-02', cat: '계약·채용', title: '계약제교원(전일제강사 3-4) 채용 계약 및 전력 조회·결과', note: '채용·서무 · 전자 · 3건 통합', star: true, lastYear: true },
+      { id: 'k10_2', date: '2027-10-02', cat: '시설·안전', title: '10월 안전보건관리 자체점검 결과 보고', note: '교육행정서무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k10_3', date: '2027-10-06', cat: '계약·채용', title: '기간제교사(4학년 6반) 채용 계약 체결', note: '교육공무직원및계약제교원채용인사 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k10_4', date: '2027-10-07', cat: '시설·안전', title: '학생 약물 오남용 예방교육 강사 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k10_5', date: '2027-10-08', cat: '시설·안전', title: '도박예방교육·심폐소생술 강사 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 10/8~12 6건 통합', star: false, lastYear: true },
+      { id: 'k10_6', date: '2027-10-14', cat: '시설·안전', title: '2학기 Great Books 프로그램 강사 전력 조회 (10/15 결과 포함)', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k10_7', date: '2027-10-26', cat: '시설·안전', title: '찾아오는 체험학습 강사 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k10_8', date: '2027-10-27', cat: '시설·안전', title: '노인활동지원사업 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k10_9', date: '2027-10-28', cat: '시설·안전', title: '3학년 찾아오는 체험학습 강사 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+
+      // 2026년 11월 문서등록대장 → 2027년 11월 반영 (29건 → 비슷한 건 통합, 작년문서 표시)
+      { id: 'k11_1', date: '2027-11-03', cat: '시설·안전', title: '찾아오는 탄소중립 기후변화 강사 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k11_2', date: '2027-11-04', cat: '시설·안전', title: '11월 안전보건관리 자체점검 결과 보고', note: '교육행정서무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k11_3', date: '2027-11-04', cat: '시설·안전', title: '은빛지킴이 성범죄·아동학대 전력 조회 (11/5 결과보고 포함)', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k11_4', date: '2027-11-05', cat: '시설·안전', title: '산업안전보건 컨설팅(2회차) 보고', note: '산업안전보건관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k11_5', date: '2027-11-05', cat: '일반행정', title: '계약제교원(전일제강사) 임용서류 송부 (11/5 금병초·11/12 남춘천초)', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k11_6', date: '2027-11-09', cat: '시설·안전', title: '초공쌤 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k11_7', date: '2027-11-16', cat: '시설·안전', title: '중대산업재해 대응교육 계획 및 하반기 관리감독자 평가표 제출', note: '산업안전보건관리 · 전자 · 춘천교육지원청 포함 2건 통합', star: true, lastYear: true },
+      { id: 'k11_8', date: '2027-11-18', cat: '시설·안전', title: '조리실무사 대체인력 성범죄·아동학대 전력 조회·결과 (11/18·19·23)', note: '교육행정서무관리 · 전자 · 6건 통합', star: false, lastYear: true },
+      { id: 'k11_9', date: '2027-11-19', cat: '시설·안전', title: '하반기 중대산업재해 대응훈련 결과 및 안전보건 확보의무 이행 보고·제출', note: '산업안전보건관리 · 전자 · 3건 통합', star: true, lastYear: true },
+      { id: 'k11_10', date: '2027-11-24', cat: '시설·안전', title: '학부모회 부모자녀 관계회복 강사 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k11_11', date: '2027-11-26', cat: '시설·안전', title: '늘봄 강사 성범죄·아동학대 전력 조회 및 결과 보고', note: '교육행정서무관리 · 전자 · 2건 통합', star: false, lastYear: true },
+      { id: 'k11_12', date: '2027-11-26', cat: '일반행정', title: '교육공무직 총파업 관련 일일상황보고 제출 (11/26~27)', note: '교육행정서무관리 · 전자 · 춘천교육지원청 2건 통합', star: true, lastYear: true },
+      { id: 'k11_13', date: '2027-11-30', cat: '시설·안전', title: '은빛지킴이·학폭경감 시간제강사 결격·전력 조회 (12/1 결과보고 포함)', note: '교육행정서무관리 · 전자 · 4건 통합', star: false, lastYear: true },
+
+      // 2026년 12월 문서등록대장(12/1~14) → 2027년 12월 반영 (14건 → 비슷한 건 통합, 작년문서 표시)
+      { id: 'k12_1', date: '2027-12-01', cat: '계약·채용', title: '학교폭력업무경감 시간제 강사 채용 계약 및 교통안전교육 강사 전력 조회', note: '서무 · 전자 · 3건 통합', star: true, lastYear: true },
+      { id: 'k12_2', date: '2027-12-02', cat: '일반행정', title: '시간제 강사 채용 서류 송부 요청(홍천고) 및 새암예술제 강사 전력 조회', note: '교육행정서무관리 · 전자 · 3건 통합', star: false, lastYear: true },
+      { id: 'k12_3', date: '2027-12-03', cat: '시설·안전', title: '12월 안전보건관리 자체점검 결과 보고', note: '교육행정서무관리 · 전자 · 내부결재', star: true, lastYear: true },
+      { id: 'k12_4', date: '2027-12-08', cat: '시설·안전', title: '공공부문 휴게시설 현황 제출', note: '산업안전보건관리 · 전자 · 춘천교육지원청', star: true, lastYear: true },
+      { id: 'k12_5', date: '2027-12-09', cat: '일반행정', title: '교육공무직원 표창 심사위 구성 및 교육장 공적상 추천 (12/10 제출)', note: '교육행정서무관리 · 전자 · 3건 통합', star: true, lastYear: true },
+      { id: 'k12_6', date: '2027-12-14', cat: '시설·안전', title: '근골격계질환 예방관리 지원 사업 집행결과 제출', note: '산업안전보건관리 · 전자 · 춘천교육지원청', star: true, lastYear: true }
+    ];
+
+    /* ------------------------------------------------------------ 상태 저장 */
+    function getCustomIds() {
+      try {
+        const raw = localStorage.getItem('mc_custom_ids');
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function saveCustomIds(ids) {
+      try { localStorage.setItem('mc_custom_ids', JSON.stringify(ids)); } catch (e) {}
+    }
+
+    function getTaskState(id) {
+      try {
+        const raw = localStorage.getItem('mc_task_' + id);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function setTaskState(id, obj) {
+      try { localStorage.setItem('mc_task_' + id, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    function storedKeys() {
+      const out = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf('mc_task_') === 0) out.push(k);
+        }
+      } catch (e) {}
+      return out;
+    }
+
+    /* ------------------------------------------------------------ 화면 상태 */
+    let viewYear = TODAY_INFO.year;
+    let viewMonth = TODAY_INFO.month;
+    let selectedDate = TODAY_STR;
+    let currentView = 'calendar';
+    let filter = { source: 'all', cat: 'all', state: 'all', q: '' };
+    let monthlyOpen = true;
+    let editingId = null;
+
+    function lastDay(y, m) { return new Date(y, m, 0).getDate(); }
+
+    function nthWeekday(y, m, nth, wd) {
+      const firstDow = new Date(y, m - 1, 1).getDay();
+      const day = 1 + ((wd - firstDow + 7) % 7) + (nth - 1) * 7;
+      return day <= lastDay(y, m) ? day : null;
+    }
+
+    function ruleDays(rule, y, m) {
+      if (!rule) return [];
+      if (rule.kind === 'day') {
+        return rule.days.map(d => Math.min(d, lastDay(y, m)));
+      }
+      if (rule.kind === 'nth') {
+        const d = nthWeekday(y, m, rule.nth, rule.wd);
+        return d ? [d] : [];
+      }
+      return [];
+    }
+
+    function withState(t) {
+      const saved = getTaskState(t.id);
+      if (saved && saved.deleted) return null;
+      const out = Object.assign({}, t);
+      if (saved) {
+        if (saved.date) out.date = saved.date;
+        if (saved.cat) out.cat = saved.cat;
+        if (saved.title) out.title = saved.title;
+        if (saved.note !== undefined) out.note = saved.note;
+        out.done = !!saved.done;
+        out.star = (saved.star !== undefined) ? !!saved.star : !!t.star;
+      } else {
+        out.done = false;
+        out.star = !!t.star;
+      }
+      return out;
+    }
+
+    /* 월별 편람 업무 (해당 연/월) */
+    function handbookTasksFor(y, m) {
+      const ym = `${y}-${pad2(m)}`;
+      const out = [];
+      HB_MONTHS.forEach(it => {
+        if (it.m !== m) return;
+        let day = it.day === 'last' ? lastDay(y, m) : it.day;
+        if (typeof day === 'number' && day > lastDay(y, m)) day = lastDay(y, m);
+        out.push({
+          id: it.id,
+          date: `${ym}-${pad2(day)}`,
+          cat: it.cat,
+          title: it.title,
+          desc: it.desc,
+          note: it.note || '',
+          source: 'handbook',
+          hbUnit: it.unit,
+          hbPage: it.page,
+          dateLabel: it.label,
+          periodOnly: !!it.mid,
+          star: false
+        });
+      });
+      HB_MONTHLY.forEach(it => {
+        const days = ruleDays(it.rule, y, m);
+        if (days.length) {
+          days.forEach(d => {
+            out.push({
+              id: `${it.id}@${ym}-${pad2(d)}`,
+              date: `${ym}-${pad2(d)}`,
+              cat: it.cat,
+              title: it.title,
+              desc: it.desc,
+              note: it.note || '',
+              source: 'handbook',
+              hbUnit: it.unit,
+              hbPage: it.page,
+              dateLabel: `${it.label} (${d}일)`,
+              monthly: true,
+              masterId: it.id,
+              star: false
+            });
+          });
+        } else {
+          out.push({
+            id: `${it.id}@${ym}`,
+            date: `${ym}-01`,
+            cat: it.cat,
+            title: it.title,
+            desc: it.desc,
+            note: it.note || '',
+            source: 'handbook',
+            hbUnit: it.unit,
+            hbPage: it.page,
+            dateLabel: it.label,
+            monthly: true,
+            periodOnly: true,
+            masterId: it.id,
+            star: false
+          });
+        }
+      });
+      return out;
+    }
+
+    /* 고정 날짜 업무 (기본·전년도 + 직접 추가 + 매월 1일 고정) */
+    function fixedTasks() {
+      const list = [];
+      const ymSet = new Set([`${viewYear}-${pad2(viewMonth)}`, selectedDate.slice(0, 7)]);
+      ymSet.forEach(ym => {
+        const d1 = `${ym}-01`;
+        [
+          { id: `m1_${ym}_1`, date: d1, cat: '회계·세무', title: '학교장 직책급업무추진비', note: '매월 1일 정기 지급·집행', star: true },
+          { id: `m1_${ym}_2`, date: d1, cat: '회계·세무', title: '수석교사 연구활동비', note: '매월 1일 정기 지급·집행', star: true }
+        ].forEach(t => {
+          const o = withState(Object.assign({ source: 'base' }, t));
+          if (o) list.push(o);
+        });
+      });
+
+      BASE_TASKS.forEach(t => {
+        const o = withState(Object.assign({ source: 'base' }, t));
+        if (o) list.push(o);
+      });
+
+      getCustomIds().forEach(id => {
+        const saved = getTaskState(id);
+        if (!saved || saved.deleted) return;
+        let dateStr = saved.date;
+        if (!dateStr) {
+          const m = String(saved.month || '12').padStart(2, '0');
+          dateStr = (m === '01' || m === '02' || m === '03') ? `2027-${m}-15` : `2026-${m === 'always' ? '12' : m}-15`;
+        }
+        list.push({
+          id,
+          date: dateStr,
+          cat: saved.cat || '일반행정',
+          title: saved.title || '',
+          note: saved.note || '',
+          source: 'custom',
+          done: !!saved.done,
+          star: !!saved.star
+        });
+      });
+      return list;
+    }
+
+    function tasksForMonth(y, m) {
+      const ym = `${y}-${pad2(m)}`;
+      const out = [];
+      fixedTasks().forEach(t => { if (String(t.date).slice(0, 7) === ym) out.push(t); });
+      handbookTasksFor(y, m).forEach(t => {
+        const o = withState(t);
+        if (o) out.push(o);
+      });
+      return out;
+    }
+
+    function tasksForYear(y) {
+      const out = [];
+      fixedTasks().forEach(t => { if (String(t.date).slice(0, 4) === String(y)) out.push(t); });
+      for (let m = 1; m <= 12; m++) {
+        handbookTasksFor(y, m).forEach(t => {
+          const o = withState(t);
+          if (o) out.push(o);
+        });
+      }
+      return out;
+    }
+
+    /* ------------------------------------------------------------ 필터 */
+    function matches(t) {
+      if (filter.source === 'handbook' && t.source !== 'handbook') return false;
+      if (filter.source === 'base' && t.source !== 'base') return false;
+      if (filter.source === 'custom' && t.source !== 'custom') return false;
+      if (filter.cat !== 'all' && t.cat !== filter.cat) return false;
+      if (filter.state === 'todo' && t.done) return false;
+      if (filter.state === 'done' && !t.done) return false;
+      if (filter.state === 'star' && !t.star) return false;
+      const q = filter.q.trim().toLowerCase();
+      if (q) {
+        const hay = [t.title, t.note, t.hbUnit, (t.desc || []).join(' '), t.dateLabel]
+          .join(' ').toLowerCase();
+        const words = q.split(/\s+/).filter(Boolean);
+        for (let i = 0; i < words.length; i++) {
+          if (hay.indexOf(words[i]) === -1) return false;
+        }
+      }
+      return true;
+    }
+
+    function isFiltering() {
+      return filter.source !== 'all' || filter.cat !== 'all' || filter.state !== 'all' || filter.q.trim() !== '';
+    }
+
+    /* ------------------------------------------------------------ 렌더 */
+    function renderAll() {
+      renderToolbar();
+      renderCalendar();
+      renderSide();
+      renderMonthly();
+      renderList();
+      saveViewPos();
+    }
+
+    function saveViewPos() {
+      try {
+        sessionStorage.setItem('mc_view', JSON.stringify({ y: viewYear, m: viewMonth, d: selectedDate, v: currentView }));
+      } catch (e) {}
+    }
+
+    function loadViewPos() {
+      try {
+        const s = JSON.parse(sessionStorage.getItem('mc_view') || 'null');
+        if (s && s.y && s.m) {
+          viewYear = s.y;
+          viewMonth = s.m;
+          if (s.d) selectedDate = s.d;
+          if (s.v === 'list' || s.v === 'calendar') currentView = s.v;
+        }
+      } catch (e) {}
+    }
+
+    function renderToolbar() {
+      const sources = [
+        ['all', '전체'],
+        ['handbook', '편람 19-1'],
+        ['base', '기본·전년도'],
+        ['custom', '직접 추가']
+      ];
+      document.getElementById('sourceChips').innerHTML = sources.map(([k, label]) =>
+        `<button class="chip ${filter.source === k ? 'on' : ''}" onclick="setFilter('source','${k}')">${label}</button>`
+      ).join('') + ['todo', 'done', 'star'].map((k, i) => {
+        const labels = { todo: '미완료', done: '완료', star: '⭐중요' };
+        return `<button class="chip ${filter.state === k ? 'on' : ''}" onclick="setFilter('state','${k}')">${labels[k]}</button>`;
+      }).join('') ;
+
+      document.getElementById('catChips').innerHTML =
+        `<button class="chip ${filter.cat === 'all' ? 'on' : ''}" onclick="setFilter('cat','all')">구분 전체</button>` +
+        CATS.map(c => `<button class="chip ${filter.cat === c ? 'on' : ''}" onclick="setFilter('cat','${c}')">${c}</button>`).join('');
+    }
+
+    function renderMonthlyImportant() {
+      const box = document.getElementById('monthlyImportant');
+      let html = `<span class="mi-label">${viewMonth}월 중요일정</span>`;
+      html += `<span>• 매월 소득자료 제출 (매월 초) · <strong style="font-weight:900;">국세청홈택스</strong></span>`;
+      html += `<span>• 강사 월보수액신고 · <strong style="font-weight:900;">고용산재보험 토탈서비스</strong></span>`;
+      if (viewMonth === 1 || viewMonth === 7) {
+        html += `<span>• 반기별(${viewMonth}월) 근로소득 간이지급명세서 · <strong style="font-weight:900;">국세청홈택스</strong></span>`;
+      }
+      if (viewMonth === 1 || viewMonth === 2) {
+        html += `<span class="mi-blink">🚨 ${viewMonth}월 강사 교체시기: 상실신고·등록(취득)신고 꼭 챙기기!</span>`;
+      }
+      if (viewMonth === 3) {
+        html += `<span>• <strong style="font-weight:900;">3월</strong>: 교육공무직·특수운영직군 연가일수 산출 및 통보서 내부결재 후 전달</span>`;
+      }
+      box.innerHTML = html;
+    }
+
+    function sortTasks(a, b) {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      if (a.star !== b.star) return b.star ? 1 : -1;
+      return 0;
+    }
+
+    function renderCalendar() {
+      document.getElementById('calTitle').textContent = `${viewYear}년 ${viewMonth}월`;
+      document.getElementById('todayBtn').textContent = `오늘 (${TODAY_INFO.month}월)`;
+      renderMonthlyImportant();
+
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+
+      const tasks = tasksForMonth(viewYear, viewMonth).filter(matches);
+      const byDate = {};
+      tasks.forEach(t => {
+        if (t.periodOnly) return;
+        (byDate[t.date] = byDate[t.date] || []).push(t);
+      });
+
+      const firstDay = new Date(viewYear, viewMonth - 1, 1).getDay();
+      const days = lastDay(viewYear, viewMonth);
+
+      for (let i = 0; i < firstDay; i++) {
+        const blank = document.createElement('div');
+        blank.className = 'day-cell empty';
+        grid.appendChild(blank);
+      }
+
+      for (let d = 1; d <= days; d++) {
+        const dateStr = `${viewYear}-${pad2(viewMonth)}-${pad2(d)}`;
+        const dow = (firstDay + d - 1) % 7;
+        const cell = document.createElement('div');
+        let cls = 'day-cell';
+        if (dow === 0) cls += ' sun';
+        if (dow === 6) cls += ' sat';
+        if (dateStr === TODAY_STR) cls += ' today';
+        if (dateStr === selectedDate) cls += ' selected';
+        cell.className = cls;
+        cell.onclick = () => selectDate(dateStr);
+
+        const numEl = document.createElement('div');
+        numEl.className = 'day-num';
+        numEl.textContent = d;
+        cell.appendChild(numEl);
+
+        const list = (byDate[dateStr] || []).slice().sort(sortTasks);
+        const shown = list.slice(0, 2);
+        if (list.length > 2) {
+          shown.forEach(t => {
+            const pill = document.createElement('div');
+            let pc = 'mini-pill';
+            if (t.done) pc += ' done';
+            if (t.source === 'handbook') pc += ' hb';
+            else if (t.source === 'custom') pc += ' usr';
+            else if (t.lastYear && !t.done) pc += ' lastyear';
+            else if (t.star && !t.done) pc += ' star';
+            pill.className = pc;
+            pill.textContent = (t.star ? '★' : '') + t.title;
+            pill.title = t.title;
+            cell.appendChild(pill);
+          });
+          const more = document.createElement('div');
+          more.className = 'more-cnt';
+          more.textContent = `+${list.length - shown.length}`;
+          cell.appendChild(more);
+        } else {
+          const dots = document.createElement('div');
+          dots.className = 'dots';
+          list.forEach(t => {
+            const d = document.createElement('div');
+            let dc = 'dot';
+            if (t.source === 'handbook') dc += ' hb';
+            else if (t.source === 'custom') dc += ' usr';
+            if (t.done) dc += ' doney';
+            if (t.star) dc += ' star';
+            d.className = dc;
+            d.title = (t.star ? '⭐ ' : '') + t.title + (t.done ? ' (완료)' : '');
+            dots.appendChild(d);
+          });
+          cell.appendChild(dots);
+        }
+        const repCount = list.filter(t => t.monthly).length;
+        if (repCount) {
+          const rep = document.createElement('div');
+          rep.className = 'rep-badge';
+          rep.textContent = `↻ 매월 ${repCount}`;
+          cell.appendChild(rep);
+        }
+        grid.appendChild(cell);
+      }
+    }
+
+    function badgeFor(t) {
+      const tags = [`<span class="tag">${escapeHTML(t.cat)}</span>`];
+      if (t.source === 'handbook') {
+        tags.push(`<span class="tag tag-hb">${escapeHTML(HB_SOURCE_SHORT)} p.${t.hbPage} · ${escapeHTML(t.hbUnit || '')}</span>`);
+        if (t.dateLabel && !t.monthly) tags.push(`<span class="tag tag-date">${escapeHTML(t.dateLabel)}</span>`);
+      } else if (t.source === 'custom') {
+        tags.push('<span class="tag tag-usr">직접 추가</span>');
+      } else if (t.lastYear) {
+        tags.push('<span class="tag tag-lastyear">작년문서</span>');
+      } else {
+        tags.push('<span class="tag">기본</span>');
+      }
+      if (t.monthly) tags.push(`<span class="tag tag-date">매월 ${escapeHTML(t.dateLabel || '')}</span>`);
+      if (t.star) tags.push('<span class="tag tag-star">⭐ 중요</span>');
+      return tags.join('');
+    }
+
+    function sideItemHtml(t) {
+      const cls = 'task-item' + (t.done ? ' done' : '') + (t.source === 'handbook' ? ' hb-item' : (t.source === 'custom' ? ' usr-item' : ''));
+      const desc = (t.desc && t.desc.length)
+        ? `<div class="t-note desc">${t.desc.map(x => '· ' + escapeHTML(x)).join('<br>')}</div>` : '';
+      const note = t.note ? `<div class="t-note">${escapeHTML(t.note)}</div>` : '';
+      return `<div class="${cls}">
+        <button class="chk" onclick="toggleDone('${t.id}')" aria-label="완료">${t.done ? '✓' : ''}</button>
+        <div class="t-body">
+          <div class="t-tags">${badgeFor(t)}</div>
+          <div class="t-title">${escapeHTML(t.title)}</div>
+          ${desc}${note}
+        </div>
+        <div class="t-tools">
+          <button class="icon-btn" onclick="toggleStar('${t.id}')" title="중요">${t.star ? '★' : '☆'}</button>
+          <button class="icon-btn" onclick="openEdit('${t.id}')" title="수정">✏️</button>
+          <button class="icon-btn" onclick="deleteTask('${t.id}')" title="삭제">🗑️</button>
+        </div>
+      </div>`;
+    }
+
+    function renderSide() {
+      document.getElementById('sideDateLabel').textContent = formatDateKor(selectedDate);
+      document.getElementById('bulkTargetLabel').textContent = selectedDate;
+
+      const selY = Number(selectedDate.slice(0, 4));
+      const selM = Number(selectedDate.slice(5, 7));
+      const dayTasks = tasksForMonth(selY, selM)
+        .filter(t => !t.periodOnly && t.date === selectedDate)
+        .filter(matches)
+        .sort(sortTasks);
+
+      document.getElementById('sideCountLabel').textContent = `${dayTasks.length}건`;
+      const listEl = document.getElementById('dayTaskList');
+      if (dayTasks.length === 0) {
+        listEl.innerHTML = '<div class="empty-day">이 날짜에 등록된 업무가 없어요.<br>위 입력칸에 바로 추가해 보세요!</div>';
+        return;
+      }
+      listEl.innerHTML = dayTasks.map(sideItemHtml).join('');
+    }
+
+    function renderMonthly() {
+      document.getElementById('mMonthLabel').textContent = `${viewYear}년 ${viewMonth}월`;
+      const body = document.getElementById('monthlyBody');
+      const ym = `${viewYear}-${pad2(viewMonth)}`;
+      const rows = [];
+      HB_MONTHLY.forEach(it => {
+        const days = ruleDays(it.rule, viewYear, viewMonth);
+        if (days.length) {
+          days.forEach(d => rows.push({ it, id: `${it.id}@${ym}-${pad2(d)}`, label: `${d}일` }));
+        } else {
+          rows.push({ it, id: `${it.id}@${ym}`, label: it.label });
+        }
+      });
+      let doneCount = 0;
+      const html = rows.map(r => {
+        const saved = getTaskState(r.id);
+        const deleted = saved && saved.deleted;
+        const done = !!(saved && saved.done);
+        const star = !!(saved && saved.star);
+        if (done) doneCount++;
+        const badge = (star && !done) ? '<span class="tag tag-star">⭐</span>' : '';
+        return `<div class="mrow ${done ? 'done' : ''}" style="${deleted ? 'opacity:.4' : ''}">
+          <button class="chk" onclick="toggleMonthly('${r.id}')" aria-label="완료">${done ? '✓' : ''}</button>
+          <div class="t-body">
+            <div class="mline">
+              <span class="t-title">${escapeHTML(r.it.title)}</span>
+              ${(r.it.desc && r.it.desc.length) ? `<span class="t-note">${r.it.desc.map(escapeHTML).join(' · ')}</span>` : ''}
+            </div>
+          </div>
+          <div class="t-tags" style="flex-shrink:0;">
+            <span class="tag tag-date">${escapeHTML(r.label)}</span>
+            <span class="tag tag-hb">${escapeHTML(r.it.unit)}</span>
+            ${badge}
+          </div>
+        </div>`;
+      }).join('');
+      document.getElementById('mProg').textContent = `${doneCount}/${rows.length}`;
+      body.innerHTML = html;
+      body.style.display = monthlyOpen ? 'block' : 'none';
+      document.getElementById('mToggleBtn').textContent = monthlyOpen ? '접기' : '펼치기';
+    }
+
+    function listRowHtml(t) {
+      const cls = 'list-row' + (t.done ? ' done' : '');
+      const desc = (t.desc && t.desc.length)
+        ? `<div class="t-note desc">${t.desc.map(x => '· ' + escapeHTML(x)).join('<br>')}</div>` : '';
+      const note = t.note ? `<div class="t-note">${escapeHTML(t.note)}</div>` : '';
+      return `<div class="${cls}">
+        <button class="chk" onclick="toggleDone('${t.id}')" aria-label="완료">${t.done ? '✓' : ''}</button>
+        <div class="t-body">
+          <div class="t-tags">${badgeFor(t)}</div>
+          <div class="t-title">${escapeHTML(t.title)}</div>
+          ${desc}${note}
+        </div>
+        <div class="t-tools">
+          <button class="icon-btn" onclick="toggleStar('${t.id}')" title="중요">${t.star ? '★' : '☆'}</button>
+          <button class="icon-btn" onclick="openEdit('${t.id}')" title="수정">✏️</button>
+          <button class="icon-btn" onclick="deleteTask('${t.id}')" title="삭제">🗑️</button>
+        </div>
+      </div>`;
+    }
+
+    function renderList() {
+      const searching = filter.q.trim() !== '';
+      const source = searching ? tasksForYear(viewYear) : tasksForMonth(viewYear, viewMonth);
+      const list = source.filter(matches).slice();
+      document.getElementById('listTitle').textContent = searching
+        ? `${viewYear}년 전체 검색`
+        : `${viewYear}년 ${viewMonth}월`;
+      document.getElementById('listCount').textContent = `${list.length}건 · 완료 ${list.filter(t => t.done).length}건`;
+
+      const body = document.getElementById('listBody');
+      if (!list.length) {
+        body.innerHTML = '<div class="empty-day">조건에 맞는 업무가 없어요. 검색어나 필터를 바꿔 보세요.</div>';
+        return;
+      }
+
+      const dated = list.filter(t => !t.periodOnly);
+      const undated = list.filter(t => t.periodOnly);
+      dated.sort((a, b) => (a.date === b.date) ? 0 : (a.date < b.date ? -1 : 1));
+
+      let html = '';
+      let curDate = '';
+      let buf = [];
+      const flush = () => {
+        if (!buf.length) return;
+        const cnt = buf.length;
+        const done = buf.filter(t => t.done).length;
+        html += `<div class="list-day"><div class="list-dayhead">${escapeHTML(formatDateKor(curDate))}<span>${done}/${cnt}</span></div>${buf.join('')}</div>`;
+        buf = [];
+      };
+      dated.forEach(t => {
+        if (t.date !== curDate) { flush(); curDate = t.date; }
+        buf.push(listRowHtml(t));
+      });
+      flush();
+
+      if (undated.length) {
+        html += `<div class="list-day"><div class="list-dayhead">날짜 미정 (월중·분기·반기)<span>${undated.length}건</span></div>
+          <div class="list-hint">편람에서 ‘월중·분기·반기’로만 적힌 항목입니다. 해당 기간 안에 하시면 됩니다.</div>
+          ${undated.map(listRowHtml).join('')}</div>`;
+      }
+      body.innerHTML = html;
+    }
+
+    /* ------------------------------------------------------------ 동작 */
+    function formatDateKor(dateStr) {
+      const parts = String(dateStr).split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return `${parts[0]}년 ${parts[1]}월 ${parts[2]}일 (${WEEK_NAMES[d.getDay()]})`;
+    }
+
+    function moveMonth(delta) {
+      viewMonth += delta;
+      if (viewMonth > 12) { viewMonth = 1; viewYear++; }
+      else if (viewMonth < 1) { viewMonth = 12; viewYear--; }
+      renderAll();
+    }
+
+    function goToday() {
+      const t = getKstToday();
+      viewYear = t.year;
+      viewMonth = t.month;
+      selectedDate = t.str;
+      renderAll();
+    }
+
+    function onJump(sel) {
+      if (!sel.value) return;
+      const [y, m, d] = sel.value.split('-').map(Number);
+      viewYear = y;
+      viewMonth = m;
+      selectedDate = sel.value;
+      sel.value = '';
+      renderAll();
+    }
+
+    function selectDate(dateStr) {
+      selectedDate = dateStr;
+      renderAll();
+    }
+
+    function setView(v) {
+      currentView = v;
+      document.getElementById('calendarView').style.display = v === 'calendar' ? 'block' : 'none';
+      document.getElementById('listView').style.display = v === 'list' ? 'block' : 'none';
+      document.getElementById('tabCalendar').classList.toggle('active', v === 'calendar');
+      document.getElementById('tabList').classList.toggle('active', v === 'list');
+      renderAll();
+    }
+
+    function setFilter(key, value) {
+      if (key === 'source' && filter.source === value) filter.source = 'all';
+      else if (key === 'cat' && filter.cat === value) filter.cat = 'all';
+      else if (key === 'state' && filter.state === value) filter.state = 'all';
+      else filter[key] = value;
+      renderAll();
+    }
+
+    function onSearch(v) {
+      filter.q = v;
+      renderAll();
+    }
+
+    function resetFilters() {
+      filter = { source: 'all', cat: 'all', state: 'all', q: '' };
+      document.getElementById('searchInput').value = '';
+      renderAll();
+    }
+
+    function togglePanel(id) {
+      document.getElementById(id).classList.toggle('open');
+      if (id === 'backupPanel') renderDeleted();
+    }
+
+    function toggleFilters() {
+      document.getElementById('filterBox').classList.toggle('open');
+    }
+
+    function toggleMonthlyBody() {
+      monthlyOpen = !monthlyOpen;
+      renderMonthly();
+    }
+
+    function toggleMonthly(id) {
+      const prev = getTaskState(id) || { id };
+      setTaskState(id, Object.assign({}, prev, { done: !prev.done }));
+      renderAll();
+    }
+
+    function toggleMonthlyStar(id) {
+      const prev = getTaskState(id) || { id };
+      setTaskState(id, Object.assign({}, prev, { star: !prev.star }));
+      renderAll();
+    }
+
+    function currentTask(id) {
+      const selY = Number(selectedDate.slice(0, 4));
+      const selM = Number(selectedDate.slice(5, 7));
+      let all = tasksForMonth(viewYear, viewMonth).concat(tasksForMonth(selY, selM));
+      let hit = all.filter(t => t.id === id)[0];
+      if (!hit) {
+        for (let m = 1; m <= 12 && !hit; m++) {
+          hit = tasksForMonth(viewYear, m).filter(t => t.id === id)[0];
+        }
+      }
+      if (!hit) {
+        const saved = getTaskState(id) || {};
+        hit = { id, date: saved.date || selectedDate, cat: saved.cat || '일반행정', title: saved.title || '', note: saved.note || '', done: !!saved.done, star: !!saved.star, source: 'custom' };
+      }
+      return hit;
+    }
+
+    function persist(id, t) {
+      const prev = getTaskState(id) || {};
+      setTaskState(id, Object.assign({}, prev, {
+        id,
+        date: t.date,
+        cat: t.cat,
+        title: t.title,
+        note: t.note || '',
+        star: !!t.star,
+        done: !!t.done
+      }));
+    }
+
+    function toggleDone(id) {
+      const t = currentTask(id);
+      if (!t) return;
+      persist(id, Object.assign({}, t, { done: !t.done }));
+      renderAll();
+    }
+
+    function toggleStar(id) {
+      const t = currentTask(id);
+      if (!t) return;
+      persist(id, Object.assign({}, t, { star: !t.star }));
+      renderAll();
+    }
+
+    function deleteTask(id) {
+      const t = currentTask(id);
+      const prev = getTaskState(id) || {};
+      setTaskState(id, Object.assign({}, prev, { id, deleted: true, title: (t && t.title) || prev.title || '', date: (t && t.date) || prev.date || '' }));
+      renderAll();
+      showToast('삭제했어요 · 백업에서 되돌릴 수 있어요');
+    }
+
+    function restoreTask(id) {
+      const prev = getTaskState(id) || {};
+      setTaskState(id, Object.assign({}, prev, { deleted: false }));
+      renderAll();
+      renderDeleted();
+      showToast('되돌렸어요');
+    }
+
+    function renderDeleted() {
+      const box = document.getElementById('deletedBox');
+      const rows = [];
+      storedKeys().forEach(k => {
+        const id = k.slice('mc_task_'.length);
+        let s;
+        try { s = JSON.parse(localStorage.getItem(k)); } catch (e) { s = null; }
+        if (s && s.deleted) rows.push({ id, title: s.title || id, date: s.date || '' });
+      });
+      if (!rows.length) {
+        box.innerHTML = '<p class="list-hint" style="margin-top:8px;">숨긴(삭제한) 항목이 없습니다.</p>';
+        return;
+      }
+      box.innerHTML = `<div style="margin-top:10px; font-size:12px; font-weight:700; color:var(--muted);">숨긴 항목 ${rows.length}건</div>` +
+        rows.map(r => `<div class="del-row"><span>${escapeHTML(r.date)} · ${escapeHTML(r.title)}</span>
+          <button class="btn" onclick="restoreTask('${r.id}')">되돌리기</button></div>`).join('');
+    }
+
+    /* 추가 */
+    function addTaskForSelectedDate() {
+      const titleEl = document.getElementById('newTitle');
+      const noteEl = document.getElementById('newNote');
+      const cat = document.getElementById('newCat').value;
+      const star = document.getElementById('newStar').checked;
+      const title = titleEl.value.trim();
+      if (!title) { showToast('업무 내용을 입력해 주세요!'); return; }
+
+      const id = 'c_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      const ids = getCustomIds();
+      ids.unshift(id);
+      saveCustomIds(ids);
+      setTaskState(id, { id, date: selectedDate, cat, title, note: noteEl.value.trim(), star, done: false });
+
+      titleEl.value = '';
+      noteEl.value = '';
+      document.getElementById('newStar').checked = false;
+      renderAll();
+      showToast('달력에 추가했어요!');
+    }
+
+    function parseLineDate(line, fallback) {
+      const iso = line.match(/(20\d{2})[-./](\d{1,2})[-./](\d{1,2})/);
+      if (iso) return `${iso[1]}-${pad2(iso[2])}-${pad2(iso[3])}`;
+      const md = line.match(/\b(\d{1,2})[-./](\d{1,2})\b/);
+      if (md) {
+        const m = parseInt(md[1], 10);
+        const y = m <= 6 ? 2027 : 2026;
+        return `${y}-${pad2(m)}-${pad2(md[2])}`;
+      }
+      return fallback;
+    }
+
+    function addBulk() {
+      const raw = document.getElementById('bulkText').value;
+      const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (!lines.length) { showToast('붙여넣을 내용을 입력해 주세요!'); return; }
+
+      const ids = getCustomIds();
+      const base = Date.now();
+      lines.forEach((line, idx) => {
+        const dateStr = parseLineDate(line, selectedDate);
+        const cleanTitle = line.replace(/^(?:20\d{2}[-./])?\d{1,2}[-./]\d{1,2}\s*/, '').trim() || line;
+        const id = 'c_' + base + '_' + idx;
+        ids.unshift(id);
+        setTaskState(id, { id, date: dateStr, cat: '일반행정', title: cleanTitle, note: '', star: false, done: false });
+      });
+      saveCustomIds(ids);
+      document.getElementById('bulkText').value = '';
+      document.getElementById('bulkPanel').classList.remove('open');
+      renderAll();
+      showToast(`${lines.length}건 달력에 등록했어요!`);
+    }
+
+    /* 수정 모달 */
+    function openEdit(id) {
+      const t = currentTask(id);
+      if (!t) return;
+      editingId = id;
+      document.getElementById('modalTitle').textContent = (t.source === 'handbook') ? `일정 수정 · ${HB_SOURCE_SHORT} p.${t.hbPage}` : '일정 수정';
+      document.getElementById('editDate').value = t.date || selectedDate;
+      document.getElementById('editCat').value = CATS.indexOf(t.cat) >= 0 ? t.cat : '일반행정';
+      document.getElementById('editTitle').value = t.title || '';
+      document.getElementById('editNote').value = t.note || ((t.desc || []).join('\n'));
+      document.getElementById('editStar').checked = !!t.star;
+      document.getElementById('editDone').checked = !!t.done;
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('editModal').classList.remove('open');
+      editingId = null;
+    }
+
+    function saveEdit() {
+      if (!editingId) return;
+      const id = editingId;
+      const t = currentTask(id);
+      const date = document.getElementById('editDate').value || (t && t.date) || selectedDate;
+      const cat = document.getElementById('editCat').value;
+      const title = document.getElementById('editTitle').value.trim() || (t ? t.title : '');
+      const note = document.getElementById('editNote').value.trim();
+      const star = document.getElementById('editStar').checked;
+      const done = document.getElementById('editDone').checked;
+      persist(id, { date, cat, title, note, star, done });
+      closeModal();
+      renderAll();
+      showToast('수정했어요');
+    }
+
+    /* 백업 */
+    function download(name, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const a = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+
+    function exportJSON() {
+      const data = { app: '만천초 행정실 업무 달력', savedAt: TODAY_STR, items: {} };
+      storedKeys().forEach(k => { data.items[k] = localStorage.getItem(k); });
+      data.customIds = localStorage.getItem('mc_custom_ids') || '[]';
+      download(`만천초_업무달력_백업_${TODAY_STR}.json`, JSON.stringify(data, null, 1), 'application/json');
+      showToast('JSON 백업을 내려받았어요');
+    }
+
+    function exportCSV() {
+      const list = (filter.q.trim() ? tasksForYear(viewYear) : tasksForMonth(viewYear, viewMonth)).filter(matches);
+      const rows = [['날짜', '구분', '업무', '메모', '출처', '완료', '중요']];
+      list.slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)).forEach(t => {
+        rows.push([
+          t.date + (t.periodOnly ? ` (${t.dateLabel})` : ''),
+          t.cat,
+          t.title,
+          (t.note || '') + ((t.desc || []).length ? ' | ' + t.desc.join(' / ') : ''),
+          t.source === 'handbook' ? `편람19-1 p.${t.hbPage} ${t.hbUnit}` : (t.source === 'custom' ? '직접 추가' : '기본'),
+          t.done ? 'O' : '',
+          t.star ? 'O' : ''
+        ]);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+      download(`만천초_업무달력_${viewYear}-${pad2(viewMonth)}.csv`, '\ufeff' + csv, 'text/csv;charset=utf-8');
+      showToast('CSV를 내려받았어요');
+    }
+
+    function importJSON(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          const items = data.items || {};
+          let n = 0;
+          Object.keys(items).forEach(k => {
+            if (k.indexOf('mc_task_') !== 0 && k !== 'mc_custom_ids') return;
+            localStorage.setItem(k, items[k]);
+            n++;
+          });
+          if (Array.isArray(data.customIds)) localStorage.setItem('mc_custom_ids', JSON.stringify(data.customIds));
+          else if (data.customIds) localStorage.setItem('mc_custom_ids', data.customIds);
+          renderAll();
+          renderDeleted();
+          showToast(`${n}개 항목을 불러왔어요`);
+        } catch (e) {
+          showToast('백업 파일을 읽을 수 없어요');
+        }
+        input.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    /* ------------------------------------------------------------ 공통 */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    document.getElementById('newTitle').addEventListener('keydown', e => {
+      if (e.key === 'Enter') addTaskForSelectedDate();
+    });
+
+    loadViewPos();
+    setView(currentView);
+  </script>
+</body>
+</html>
